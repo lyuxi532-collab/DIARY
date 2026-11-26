@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>PageLog · UI 设计稿 v0.14</title>
+<title>PageLog · UI 设计稿 v0.15</title>
 <style>
 /* ============================================================
    PageLog UI 设计稿 v0.1  —— 依据 设计规范.md v1.3 §7
@@ -910,6 +910,14 @@ p{text-wrap:pretty}
 }
 .app[data-w="mobile"] .tab-new .ico{width:25px; height:25px}
 
+/* --- 新图标是 24 网格，四周有留白，实际视觉尺寸要放大一档 --- */
+.nav-item .ico{width:21px; height:21px; flex-basis:21px}
+.tool .ico{width:20px; height:20px}
+.icon-btn .ico{width:20px; height:20px}
+.search-field .ico{width:19px; height:19px}
+.app[data-w="mobile"] .tab-capsule .tab .ico{width:24px; height:24px}
+.app[data-w="mobile"] .tab-new .ico{width:34px; height:34px}
+
 /* --- 手机端紧凑修正 --- */
 .app[data-w="mobile"] .mh-date{font-size:30px; line-height:40px}
 .app[data-w="mobile"] .list-head{padding-top:26px}
@@ -966,6 +974,24 @@ p{text-wrap:pretty}
 
 <!-- 手绘线稿母版（单色、等线宽、圆头线帽） -->
 <svg width="0" height="0" style="position:absolute;left:-9999px" aria-hidden="true">
+  <symbol id="ic-today" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3.3v2.3M12 18.4v2.3M3.3 12h2.3M18.4 12h2.3M5.9 5.9l1.6 1.6M16.5 16.5l1.6 1.6M18.1 5.9l-1.6 1.6M7.5 16.5l-1.6 1.6"/></g></symbol>
+  <symbol id="ic-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5.2" width="16.8" height="15" rx="2.6"/><path d="M3.6 9.7h16.8M8 3.4v3.4M16 3.4v3.4"/></g></symbol>
+  <symbol id="ic-archive" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="4.6" width="16.8" height="4.2" rx="1.4"/><path d="M5.3 8.8v10.6h13.4V8.8M9.9 12.6h4.2"/></g></symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.5 15.5L20.2 20.2"/></g></symbol>
+  <symbol id="ic-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3.6 7.3h4.2M11.4 7.3h9M3.6 12h7.2M14.4 12h6M3.6 16.7h1.8M8.4 16.7h12"/><circle cx="9.6" cy="7.3" r="2.1"/><circle cx="12.6" cy="12" r="2.1"/><circle cx="6.6" cy="16.7" r="2.1"/></g></symbol>
+  <symbol id="ic-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5.2v13.6M5.2 12h13.6"/></g></symbol>
+  <symbol id="ic-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5.6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.4" cy="12" r="1.6"/></g></symbol>
+  <symbol id="ic-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.3 6.3l11.4 11.4M17.7 6.3L6.3 17.7"/></g></symbol>
+  <symbol id="ic-chevron-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 5.4L8 12l6.6 6.6"/></g></symbol>
+  <symbol id="ic-chevron-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 5.4L16 12l-6.6 6.6"/></g></symbol>
+  <symbol id="ic-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9.6 7h10.8M9.6 12h10.8M9.6 17h10.8"/><g fill="currentColor" stroke="none"><circle cx="5.2" cy="7" r="1.35"/><circle cx="5.2" cy="12" r="1.35"/><circle cx="5.2" cy="17" r="1.35"/></g></g></symbol>
+  <symbol id="ic-quote" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5.4 5.4v13.2M9.8 7.2h9.2M9.8 12h9.2M9.8 16.8h5.4"/></g></symbol>
+  <symbol id="ic-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="4.6" width="17.2" height="14.8" rx="2.6"/><circle cx="16" cy="9.2" r="1.7"/><path d="M3.9 16.3l4.7-4.1 3.6 3.1 3-2.5 4.3 3.7"/></g></symbol>
+  <symbol id="ic-undo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 6.6L4.5 11.3l4.7 4.7"/><path d="M4.5 11.3h8.3a5.1 5.1 0 0 1 0 10.2h-2"/></g></symbol>
+  <symbol id="ic-redo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.8 6.6l4.7 4.7-4.7 4.7"/><path d="M19.5 11.3h-8.3a5.1 5.1 0 0 0 0 10.2h2"/></g></symbol>
+</svg>
+
+<svg width="0" height="0" style="position:absolute;left:-9999px" aria-hidden="true">
   <symbol id="il-desk" viewBox="0 0 260 200">
     <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
       <path d="M28 150 C 78 148.6, 182 148.6, 232 150"/>
@@ -990,7 +1016,7 @@ p{text-wrap:pretty}
 <!-- 评审外框（不属于产品 UI） -->
 <header class="review">
   <span class="rb-tag">DESIGN PREVIEW</span>
-  <span class="rb-title">PageLog · UI 设计稿 v0.14 · 依据 PRD v1.3 §7</span>
+  <span class="rb-title">PageLog · UI 设计稿 v0.15 · 依据 PRD v1.3 §7</span>
   <span class="rb-spacer"></span>
   <span class="rb-label">界面</span>
   <div class="seg" id="screen-tabs">
@@ -1046,26 +1072,26 @@ p{text-wrap:pretty}
 
           <div class="nav-items">
             <button class="nav-item" data-nav="today">
-                  <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M9 2.2v1.9M9 13.9v1.9M2.2 9h1.9M13.9 9h1.9M4.2 4.2l1.3 1.3M12.5 12.5l1.3 1.3M13.8 4.2l-1.3 1.3M5.5 12.5l-1.3 1.3"/></svg>
+                  <svg class="ico"><use href="#ic-today"/></svg>
               <span class="nav-label">今天</span>
             </button>
             <button class="nav-item" data-nav="calendar">
-                  <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2.8" y="4" width="12.4" height="11.2" rx="1.2"/><path d="M2.8 7.4h12.4M6.2 2.4v3M11.8 2.4v3"/></svg>
+                  <svg class="ico"><use href="#ic-calendar"/></svg>
               <span class="nav-label">日历</span>
             </button>
             <button class="nav-item" data-nav="archive">
-                  <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 5.4h13.2M3.4 5.4v9.2h11.2V5.4"/><path d="M2.4 2.9h13.2v2.5H2.4zM7 8.6h4"/></svg>
+                  <svg class="ico"><use href="#ic-archive"/></svg>
               <span class="nav-label">归档</span>
             </button>
             <button class="nav-item" data-nav="search">
-                  <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="4.6"/><path d="M11.4 11.4L15 15"/></svg>
+                  <svg class="ico"><use href="#ic-search"/></svg>
               <span class="nav-label">搜索</span>
             </button>
           </div>
 
           <div class="nav-foot">
             <button class="nav-item" data-nav="settings">
-                  <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="2.5"/><path d="M9 2.2v1.7M9 14.1v1.7M2.2 9h1.7M14.1 9h1.7M4.2 4.2l1.2 1.2M12.6 12.6l1.2 1.2M13.8 4.2l-1.2 1.2M5.4 12.6l-1.2 1.2"/></svg>
+                  <svg class="ico"><use href="#ic-settings"/></svg>
               <span class="nav-label">设置</span>
             </button>
           </div>
@@ -1087,7 +1113,7 @@ p{text-wrap:pretty}
                 <div class="mh-rule"></div>
                 <div class="mh-meta"><span>今天 3 篇</span><span>本月 12 篇</span></div>
                 <button class="btn-new" data-goto="editor">
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 2.4v9.2M2.4 7h9.2"/></svg>
+                  <svg class="ico" width="16" height="16"><use href="#ic-plus"/></svg>
                   写一篇
                 </button>
               </div>
@@ -1125,7 +1151,7 @@ p{text-wrap:pretty}
                 <span class="pane-spacer"></span>
                 <button class="btn-ghost">编辑</button>
                 <button class="icon-btn" aria-label="更多操作">
-                  <svg class="ico" viewBox="0 0 18 18" fill="currentColor"><circle cx="4" cy="9" r="1.3"/><circle cx="9" cy="9" r="1.3"/><circle cx="14" cy="9" r="1.3"/></svg>
+                  <svg class="ico"><use href="#ic-more"/></svg>
                 </button>
               </div>
               <div class="scroll">
@@ -1138,7 +1164,7 @@ p{text-wrap:pretty}
                   <p>下午三点多的时候阳光斜进来，落在桌角那摞没拆的信上。我没有拆，只是看着。信封的边缘被照得发白，像一张曝光过度的照片。</p>
                   <figure>
                     <div class="imgph">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.6" y="2.8" width="12.8" height="10.4" rx="1.4"/><path d="M1.6 10.2l3.4-3 3 2.6 2.2-1.8 3.2 2.6"/><circle cx="11" cy="5.8" r="1"/></svg>
+                  <svg class="ico" width="16" height="16"><use href="#ic-image"/></svg>
                       <span>IMG_0412.jpg · 已附加</span>
                     </div>
                     <figcaption>窗台上的光，23:02。</figcaption>
@@ -1184,13 +1210,13 @@ p{text-wrap:pretty}
             <div class="main">
               <div class="pane-bar">
                 <button class="icon-btn m-back" data-back aria-label="返回列表">
-                  <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5L5.5 9l5.5 5.5"/></svg>
+                  <svg class="ico"><use href="#ic-chevron-left"/></svg>
                 </button>
                 
                 <span class="pane-spacer"></span>
                 <button class="btn-ghost" data-goto="editor">编辑</button>
                 <button class="icon-btn" aria-label="更多操作">
-                  <svg class="ico" viewBox="0 0 18 18" fill="currentColor"><circle cx="4" cy="9" r="1.3"/><circle cx="9" cy="9" r="1.3"/><circle cx="14" cy="9" r="1.3"/></svg>
+                  <svg class="ico"><use href="#ic-more"/></svg>
                 </button>
               </div>
               <div class="scroll">
@@ -1203,7 +1229,7 @@ p{text-wrap:pretty}
                   <p>下午三点多的时候阳光斜进来，落在桌角那摞没拆的信上。我没有拆，只是看着。信封的边缘被照得发白，像一张曝光过度的照片。</p>
                   <figure>
                     <div class="imgph">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.6" y="2.8" width="12.8" height="10.4" rx="1.4"/><path d="M1.6 10.2l3.4-3 3 2.6 2.2-1.8 3.2 2.6"/><circle cx="11" cy="5.8" r="1"/></svg>
+                  <svg class="ico" width="16" height="16"><use href="#ic-image"/></svg>
                       <span>IMG_0412.jpg · 已附加</span>
                     </div>
                     <figcaption>窗台上的光，23:02。</figcaption>
@@ -1250,12 +1276,12 @@ p{text-wrap:pretty}
             <div class="main">
               <div class="pane-bar">
                 <button class="icon-btn" data-back aria-label="返回">
-                  <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5L5.5 9l5.5 5.5"/></svg>
+                  <svg class="ico"><use href="#ic-chevron-left"/></svg>
                 </button>
                 <button class="btn-ghost" aria-label="修改归属日期" data-layer="date">11月26日 星期四</button>
                 <span class="save"><span class="dot"></span>已保存</span>
                 <button class="icon-btn" aria-label="更多操作" data-layer="more">
-                  <svg class="ico" viewBox="0 0 18 18" fill="currentColor"><circle cx="4" cy="9" r="1.3"/><circle cx="9" cy="9" r="1.3"/><circle cx="14" cy="9" r="1.3"/></svg>
+                  <svg class="ico"><use href="#ic-more"/></svg>
                 </button>
               </div>
               <div class="scroll">
@@ -1275,20 +1301,20 @@ p{text-wrap:pretty}
                 <button class="tool u" aria-label="下划线" aria-pressed="false">U</button>
                 <span class="divider"></span>
                 <button class="tool" aria-label="无序列表">
-                  <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6.6 5h8.2M6.6 9h8.2M6.6 13h8.2"/><circle cx="3.6" cy="5" r="1"/><circle cx="3.6" cy="9" r="1"/><circle cx="3.6" cy="13" r="1"/></svg>
+                  <svg class="ico"><use href="#ic-list"/></svg>
                 </button>
                 <button class="tool" aria-label="引用">
-                  <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 4.2v9.6M7 5.4h7.4M7 9h7.4M7 12.6h4.6"/></svg>
+                  <svg class="ico"><use href="#ic-quote"/></svg>
                 </button>
                 <button class="tool" aria-label="插入图片">
-                  <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.2" y="3.4" width="13.6" height="11.2" rx="1.4"/><path d="M2.2 11.4l3.6-3.2 3.2 2.8 2.4-2 3.8 3"/><circle cx="12" cy="6.4" r="1"/></svg>
+                  <svg class="ico"><use href="#ic-image"/></svg>
                 </button>
                 <span class="divider"></span>
                 <button class="tool" aria-label="撤销">
-                  <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5.4L2.8 8.6 6 11.8"/><path d="M2.8 8.6h7.4c2.8 0 5 2 5 4.4"/></svg>
+                  <svg class="ico"><use href="#ic-undo"/></svg>
                 </button>
                 <button class="tool" aria-label="重做">
-                  <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.4l3.2 3.2L12 11.8"/><path d="M15.2 8.6H7.8c-2.8 0-5 2-5 4.4"/></svg>
+                  <svg class="ico"><use href="#ic-redo"/></svg>
                 </button>
                 <span class="sp"></span>
                 <button class="tool" aria-label="更多格式">⋯</button>
@@ -1301,13 +1327,13 @@ p{text-wrap:pretty}
             <div class="listcol">
               <div class="list-head">
                 <button class="icon-btn m-back" data-calback aria-label="返回月历" style="margin-left:-8px;margin-bottom:4px">
-                  <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5L5.5 9l5.5 5.5"/></svg>
+                  <svg class="ico"><use href="#ic-chevron-left"/></svg>
                 </button>
                 <h1 class="masthead"><span class="mh-date">11月26日</span><span class="mh-dow">星期四</span></h1>
                 <div class="mh-rule"></div>
                 <div class="mh-meta"><span>选中日期</span><span>3 篇</span></div>
                 <button class="btn-new" data-goto="editor">
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 2.4v9.2M2.4 7h9.2"/></svg>
+                  <svg class="ico" width="16" height="16"><use href="#ic-plus"/></svg>
                   补写这一天
                 </button>
               </div>
@@ -1334,10 +1360,10 @@ p{text-wrap:pretty}
                     <h1 class="cal-title">2026年11月</h1>
                     <span class="sp"></span>
                     <button class="icon-btn" aria-label="上个月">
-                  <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5L5.5 9l5.5 5.5"/></svg>
+                  <svg class="ico"><use href="#ic-chevron-left"/></svg>
                     </button>
                     <button class="icon-btn" aria-label="下个月">
-                  <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5L12.5 9 7 14.5"/></svg>
+                  <svg class="ico"><use href="#ic-chevron-right"/></svg>
                     </button>
                     <button class="btn-ghost">今天</button>
                   </div>
@@ -1392,10 +1418,10 @@ p{text-wrap:pretty}
               <div class="scroll">
                 <div class="search-wrap">
                   <div class="search-field">
-                  <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="4.6"/><path d="M11.4 11.4L15 15"/></svg>
+                  <svg class="ico"><use href="#ic-search"/></svg>
                     <input value="咖啡" aria-label="搜索日记" />
                     <button class="icon-btn" aria-label="清除关键词">
-                  <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 5l8 8M13 5l-8 8"/></svg>
+                  <svg class="ico"><use href="#ic-close"/></svg>
                     </button>
                   </div>
                   <div class="result-tools">
@@ -1524,7 +1550,7 @@ p{text-wrap:pretty}
                 <div class="wide">
                   <div class="cal-head" style="padding:28px 0 6px">
                     <button class="icon-btn m-back" data-goto="settings" aria-label="返回设置">
-                      <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5L5.5 9l5.5 5.5"/></svg>
+                      <svg class="ico"><use href="#ic-chevron-left"/></svg>
                     </button>
                     <h1 class="cal-title">最近删除</h1>
                     <span class="sp"></span>
@@ -1568,7 +1594,7 @@ p{text-wrap:pretty}
                 <div class="settings" style="max-width:720px">
                   <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px">
                     <button class="icon-btn" data-goto="settings" aria-label="返回设置">
-                      <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5L5.5 9l5.5 5.5"/></svg>
+                      <svg class="ico"><use href="#ic-chevron-left"/></svg>
                     </button>
                     <h1 style="margin:0">备份与恢复</h1>
                   </div>
@@ -1608,7 +1634,7 @@ p{text-wrap:pretty}
                 <div class="settings" style="max-width:720px">
                   <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px">
                     <button class="icon-btn" data-goto="settings" aria-label="返回设置">
-                      <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5L5.5 9l5.5 5.5"/></svg>
+                      <svg class="ico"><use href="#ic-chevron-left"/></svg>
                     </button>
                     <h1 style="margin:0">导入</h1>
                   </div>
@@ -1690,16 +1716,16 @@ p{text-wrap:pretty}
                       <div>
                         <div class="kit-label" style="margin-bottom:12px;min-width:0">A · 几何线性（当前采用）</div>
                         <div class="icon-line">
-                          <svg viewBox="0 0 18 18" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M9 2.2v1.9M9 13.9v1.9M2.2 9h1.9M13.9 9h1.9M4.2 4.2l1.3 1.3M12.5 12.5l1.3 1.3M13.8 4.2l-1.3 1.3M5.5 12.5l-1.3 1.3"/></svg>
-                          <svg viewBox="0 0 18 18" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"><rect x="2.8" y="4" width="12.4" height="11.2" rx="1.2"/><path d="M2.8 7.4h12.4M6.2 2.4v3M11.8 2.4v3"/></svg>
-                          <svg viewBox="0 0 18 18" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 5.4h13.2M3.4 5.4v9.2h11.2V5.4"/><path d="M2.4 2.9h13.2v2.5H2.4zM7 8.6h4"/></svg>
-                          <svg viewBox="0 0 18 18" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="4.6"/><path d="M11.4 11.4L15 15"/></svg>
+                          <svg class="ico"><use href="#ic-today"/></svg>
+                          <svg class="ico"><use href="#ic-calendar"/></svg>
+                          <svg class="ico"><use href="#ic-archive"/></svg>
+                          <svg class="ico"><use href="#ic-search"/></svg>
                         </div>
                         <div class="icon-line" style="margin-top:14px">
-                          <svg viewBox="0 0 18 18" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="2.5"/><path d="M9 2.2v1.7M9 14.1v1.7M2.2 9h1.7M14.1 9h1.7M4.2 4.2l1.2 1.2M12.6 12.6l1.2 1.2M13.8 4.2l-1.2 1.2M5.4 12.6l-1.2 1.2"/></svg>
-                          <svg viewBox="0 0 18 18" fill="currentColor"><circle cx="4" cy="9" r="1.3"/><circle cx="9" cy="9" r="1.3"/><circle cx="14" cy="9" r="1.3"/></svg>
-                          <svg viewBox="0 0 18 18" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5L5.5 9l5.5 5.5"/></svg>
-                          <svg viewBox="0 0 18 18" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"><path d="M5 5l8 8M13 5l-8 8"/></svg>
+                          <svg class="ico"><use href="#ic-settings"/></svg>
+                          <svg class="ico"><use href="#ic-more"/></svg>
+                          <svg class="ico"><use href="#ic-chevron-left"/></svg>
+                          <svg class="ico"><use href="#ic-close"/></svg>
                         </div>
                       </div>
                       <div>
@@ -1771,15 +1797,15 @@ p{text-wrap:pretty}
         <nav class="tabbar" aria-label="主导航">
           <div class="tab-capsule">
             <button class="tab" data-nav="today">
-              <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M9 2.2v1.9M9 13.9v1.9M2.2 9h1.9M13.9 9h1.9M4.2 4.2l1.3 1.3M12.5 12.5l1.3 1.3M13.8 4.2l-1.3 1.3M5.5 12.5l-1.3 1.3"/></svg>
+              <svg class="ico"><use href="#ic-today"/></svg>
               今天
             </button>
             <button class="tab" data-nav="calendar">
-              <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2.8" y="4" width="12.4" height="11.2" rx="1.2"/><path d="M2.8 7.4h12.4M6.2 2.4v3M11.8 2.4v3"/></svg>
+              <svg class="ico"><use href="#ic-calendar"/></svg>
               日历
             </button>
             <button class="tab" data-nav="search">
-              <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="4.6"/><path d="M11.4 11.4L15 15"/></svg>
+              <svg class="ico"><use href="#ic-search"/></svg>
               搜索
             </button>
           </div>
