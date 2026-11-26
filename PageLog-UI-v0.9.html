@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>PageLog · UI 设计稿 v0.8</title>
+<title>PageLog · UI 设计稿 v0.9</title>
 <style>
 /* ============================================================
    PageLog UI 设计稿 v0.1  —— 依据 设计规范.md v1.3 §7
@@ -770,6 +770,28 @@ p{text-wrap:pretty}
 .app[data-w="mobile"] #s-today .entry{padding:18px 0}
 .app[data-w="mobile"] #s-today .entry::before{left:-20px}
 
+/* =================================================================
+   v0.9 选中态：去掉贴边的整条竖线，改为贴着标题的短标记
+   ================================================================= */
+.entry::before, .entry:hover::before, .entry[aria-current="true"]::before{
+  content:none; display:none;
+}
+.entry[aria-current="true"] .e-title,
+.arch-entry[aria-current="true"] .t,
+.result[aria-current="true"] .t{position:relative; font-weight:700}
+
+/* 取消所有竖线标记：选中改为「字重 + 时间转黑 + 该行分隔线转黑」 */
+.entry[aria-current="true"] .e-title::before{content:none}
+.entry[aria-current="true"] .e-excerpt{color:#4A4A4A}
+
+/* 悬停只留极浅底色，不再画线 */
+@media (hover:hover){
+  .entry:hover{background:#FAFAFA}
+}
+
+/* 未选中的时间列压一档，让选中项自然浮出来 */
+.entry[aria-current="true"] .e-time{color:var(--text)}
+
 /* --- 手机端紧凑修正 --- */
 .app[data-w="mobile"] .mh-date{font-size:30px; line-height:40px}
 .app[data-w="mobile"] .list-head{padding-top:26px}
@@ -850,7 +872,7 @@ p{text-wrap:pretty}
 <!-- 评审外框（不属于产品 UI） -->
 <header class="review">
   <span class="rb-tag">DESIGN PREVIEW</span>
-  <span class="rb-title">PageLog · UI 设计稿 v0.8 · 依据 PRD v1.3 §7</span>
+  <span class="rb-title">PageLog · UI 设计稿 v0.9 · 依据 PRD v1.3 §7</span>
   <span class="rb-spacer"></span>
   <span class="rb-label">界面</span>
   <div class="seg" id="screen-tabs">
