@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>PageLog · UI 设计稿 v0.10</title>
+<title>PageLog · UI 设计稿 v0.12</title>
 <style>
 /* ============================================================
    PageLog UI 设计稿 v0.1  —— 依据 设计规范.md v1.3 §7
@@ -824,6 +824,44 @@ p{text-wrap:pretty}
 .app[data-w="mobile"] .cal-title{font-size:24px; line-height:34px; letter-spacing:-.02em}
 .app[data-w="mobile"] .cal-head .btn-ghost{height:30px; padding:0 10px; font-size:12.5px}
 
+/* --- 胶囊首项：新建（动作，不是目的地） --- */
+.app[data-w="mobile"] .tab-new{color:var(--text)}
+.app[data-w="mobile"] .tab-new .ico{width:21px; height:21px}
+.app[data-w="mobile"] .tab-new:active .ico{transform:scale(.92)}
+.app[data-w="mobile"] .tab-new .ico{transition:transform .12s ease}
+/* 五项时把字号与图标压一点，保证 360dp 也放得下 */
+@media (max-width:400px){}
+.app[data-w="mobile"] .tab{font-size:10px; line-height:13px}
+.app[data-w="mobile"] .tab .ico{width:18px; height:18px}
+.app[data-w="mobile"] .tab-new .ico{width:20px; height:20px}
+
+/* =================================================================
+   v0.12 胶囊：3 个目的地 + 右侧黑色「写」
+   - 归档移到日历页底部（按年查看），胶囊只留高频入口
+   - 当前项改浅底，把「最黑」让给新建动作
+   ================================================================= */
+.app[data-w="mobile"] .tabbar{gap:4px}
+.app[data-w="mobile"] .tab[aria-current="page"]{
+  background:#EFEFEF; color:var(--text); font-weight:600;
+}
+.app[data-w="mobile"] .tab-new{
+  flex:0 0 44px; width:44px; height:44px; padding:0; margin-left:2px;
+  border-radius:50%; background:var(--accent); color:#fff;
+  align-items:center; justify-content:center; gap:0;
+  transition:transform .12s ease, opacity .12s ease;
+}
+.app[data-w="mobile"] .tab-new .ico{width:21px; height:21px}
+.app[data-w="mobile"] .tab-new:active{opacity:.82; transform:scale(.96)}
+
+/* 日历页的归档入口 */
+.cal-arch{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  margin-top:10px; padding:14px 0; border-top:1px solid var(--border);
+  font-size:14px; line-height:22px; color:var(--text); cursor:pointer;
+}
+.cal-arch .chev{color:var(--muted); font-size:17px; line-height:1}
+.cal-arch:active{opacity:.65}
+
 /* --- 手机端紧凑修正 --- */
 .app[data-w="mobile"] .mh-date{font-size:30px; line-height:40px}
 .app[data-w="mobile"] .list-head{padding-top:26px}
@@ -904,7 +942,7 @@ p{text-wrap:pretty}
 <!-- 评审外框（不属于产品 UI） -->
 <header class="review">
   <span class="rb-tag">DESIGN PREVIEW</span>
-  <span class="rb-title">PageLog · UI 设计稿 v0.10 · 依据 PRD v1.3 §7</span>
+  <span class="rb-title">PageLog · UI 设计稿 v0.12 · 依据 PRD v1.3 §7</span>
   <span class="rb-spacer"></span>
   <span class="rb-label">界面</span>
   <div class="seg" id="screen-tabs">
@@ -1262,6 +1300,9 @@ p{text-wrap:pretty}
                   </div>
                   <div class="cal-grid" id="cal-grid"></div>
                   <p class="cal-foot">圆点表示当天有记录，不表示连续或中断。点击日期查看当天全部日记。</p>
+                  <a class="cal-arch" data-goto="archive" role="button" tabindex="0">
+                    <span>按年查看全部日记</span><span class="chev">›</span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -1681,20 +1722,19 @@ p{text-wrap:pretty}
         <!-- 手机底部 Tab -->
         <nav class="tabbar" aria-label="主导航">
           <button class="tab" data-nav="today">
-                  <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M9 2.2v1.9M9 13.9v1.9M2.2 9h1.9M13.9 9h1.9M4.2 4.2l1.3 1.3M12.5 12.5l1.3 1.3M13.8 4.2l-1.3 1.3M5.5 12.5l-1.3 1.3"/></svg>
+            <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M9 2.2v1.9M9 13.9v1.9M2.2 9h1.9M13.9 9h1.9M4.2 4.2l1.3 1.3M12.5 12.5l1.3 1.3M13.8 4.2l-1.3 1.3M5.5 12.5l-1.3 1.3"/></svg>
             今天
           </button>
           <button class="tab" data-nav="calendar">
-                  <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2.8" y="4" width="12.4" height="11.2" rx="1.2"/><path d="M2.8 7.4h12.4M6.2 2.4v3M11.8 2.4v3"/></svg>
+            <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2.8" y="4" width="12.4" height="11.2" rx="1.2"/><path d="M2.8 7.4h12.4M6.2 2.4v3M11.8 2.4v3"/></svg>
             日历
           </button>
-          <button class="tab" data-nav="archive">
-                  <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 5.4h13.2M3.4 5.4v9.2h11.2V5.4"/><path d="M2.4 2.9h13.2v2.5H2.4zM7 8.6h4"/></svg>
-            归档
-          </button>
           <button class="tab" data-nav="search">
-                  <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="4.6"/><path d="M11.4 11.4L15 15"/></svg>
+            <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="4.6"/><path d="M11.4 11.4L15 15"/></svg>
             搜索
+          </button>
+          <button class="tab tab-new" data-goto="editor" aria-label="新建日记">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 5.6v12.8M5.6 12h12.8" stroke-width="1.6"/></svg>
           </button>
         </nav>
 
