@@ -1036,6 +1036,25 @@ p{text-wrap:pretty}
   border-top:1px solid var(--border);
 }
 
+/* --- 顶栏：左日记名，右用户图标 --- */
+.app[data-w="mobile"] #s-today .appbar{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px; padding:12px 16px 8px;
+}
+.appbar-title{
+  margin:0; font-size:21px; line-height:30px; font-weight:700; letter-spacing:-.02em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.avatar-btn{
+  flex:0 0 36px; width:36px; height:36px; border-radius:50%;
+  border:1px solid var(--border); background:var(--bg); color:var(--text-2);
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  transition:background-color .14s ease, color .14s ease;
+}
+.avatar-btn:hover{background:var(--surface); color:var(--text)}
+.avatar-btn:active{background:#EFEFEF}
+.avatar-btn .ic-user{width:20px; height:20px}
+
 /* --- 手机端紧凑修正 --- */
 .app[data-w="mobile"] .mh-date{font-size:30px; line-height:40px}
 .app[data-w="mobile"] .list-head{padding-top:26px}
@@ -1224,10 +1243,10 @@ p{text-wrap:pretty}
           <section class="screen" id="s-today">
             <div class="listcol">
               <header class="appbar">
-                <button class="icon-btn" data-layer="menu" aria-label="打开菜单">
-                  <svg class="ico"><use href="#ic-menu"/></svg>
+                <h1 class="appbar-title">我的日记</h1>
+                <button class="avatar-btn" data-layer="menu" aria-label="打开菜单">
+                  <svg class="ic-user"><use href="#ic-user"/></svg>
                 </button>
-                <div class="appbar-name">Liu</div>
               </header>
               <div class="list-head">
                 <h1 class="masthead"><span class="mh-date">11月26日</span><span class="mh-dow">星期四</span></h1>
