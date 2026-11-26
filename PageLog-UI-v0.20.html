@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>PageLog · UI 设计稿 v0.19</title>
+<title>PageLog · UI 设计稿 v0.20</title>
 <style>
 /* ============================================================
    PageLog UI 设计稿 v0.1  —— 依据 设计规范.md v1.3 §7
@@ -1093,6 +1093,35 @@ p{text-wrap:pretty}
 }
 .app[data-w="mobile"] #s-today .appbar{padding:14px 16px 6px}
 
+/* =================================================================
+   v0.20 三个主页面共用同一顶栏；日历当天条目下展
+   ================================================================= */
+.appbar{display:none}
+.app[data-w="mobile"] .appbar{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:14px 16px 6px; flex:0 0 auto;
+}
+
+/* 日历：不再切页，日期条目直接排在月历下方 */
+.cal-day{display:none}
+.app[data-w="mobile"] .cal-day{display:block; margin-top:22px; padding-top:4px}
+.cal-day-head{
+  display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+  padding-bottom:10px; border-bottom:1px solid var(--border);
+  font-size:12px; line-height:18px; color:var(--text-2);
+  font-variant-numeric:tabular-nums;
+}
+.cal-day-new{margin:14px 0 6px; height:38px}
+.cal-day .entry:last-child{border-bottom:0}
+
+.app[data-w="mobile"][data-screen="calendar"] .listcol{display:none !important}
+.app[data-w="mobile"][data-screen="calendar"] .main{display:flex !important}
+.app[data-w="mobile"][data-screen="calendar"] .cal-wrap{padding-top:0}
+
+/* 搜索页顶栏下留白 */
+.app[data-w="mobile"] #s-search .search-wrap{padding-top:10px}
+.app[data-w="mobile"] #s-calendar .cal-wrap{padding-left:16px; padding-right:16px}
+
 /* --- 手机端紧凑修正 --- */
 .app[data-w="mobile"] .mh-date{font-size:30px; line-height:40px}
 .app[data-w="mobile"] .list-head{padding-top:26px}
@@ -1194,7 +1223,7 @@ p{text-wrap:pretty}
 <!-- 评审外框（不属于产品 UI） -->
 <header class="review">
   <span class="rb-tag">DESIGN PREVIEW</span>
-  <span class="rb-title">PageLog · UI 设计稿 v0.19 · 依据 PRD v1.3 §7</span>
+  <span class="rb-title">PageLog · UI 设计稿 v0.20 · 依据 PRD v1.3 §7</span>
   <span class="rb-spacer"></span>
   <span class="rb-label">界面</span>
   <div class="seg" id="screen-tabs">
@@ -1561,6 +1590,16 @@ p{text-wrap:pretty}
             </div>
 
             <div class="main">
+              <header class="appbar">
+                <h1 class="wordmark">
+                  <span class="wm-cn">页痕</span>
+                  <span class="wm-rule"></span>
+                  <span class="wm-en">PageLog</span>
+                </h1>
+                <button class="avatar-btn" data-layer="user" aria-label="个人菜单">
+                  <svg class="ic-user"><use href="#ic-user"/></svg>
+                </button>
+              </header>
               <div class="scroll">
                 <div class="cal-wrap">
                   <div class="cal-head">
@@ -1581,6 +1620,40 @@ p{text-wrap:pretty}
                   </div>
                   <div class="cal-grid" id="cal-grid"></div>
                   <p class="cal-foot">圆点表示当天有记录，不表示连续或中断。点击日期查看当天全部日记。</p>
+
+                  <div class="cal-day">
+                    <div class="cal-day-head">
+                      <span>11月26日 星期四</span>
+                      <span class="cal-day-count">3 篇</span>
+                    </div>
+                    <button class="btn-new cal-day-new" data-goto="editor">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 2.4v9.2M2.4 7h9.2"/></svg>
+                      补写这一天
+                    </button>
+
+                    <article class="entry" data-open="reader">
+                      <div class="e-time">23:14</div>
+                      <div class="e-body">
+                        <div class="e-title">十一月的最后一个星期四</div>
+                        <p class="e-excerpt">夜里把窗开了一条缝，风进来的时候带着楼下早点铺的味道。</p>
+                      </div>
+                    </article>
+                    <article class="entry" data-open="reader">
+                      <div class="e-time">14:30</div>
+                      <div class="e-body">
+                        <div class="e-title">午后</div>
+                        <p class="e-excerpt">阳光斜进来了半小时，正好落在桌角那摞没拆的信上。</p>
+                      </div>
+                    </article>
+                    <article class="entry" data-open="reader">
+                      <div class="e-time">08:02</div>
+                      <div class="e-body">
+                        <div class="e-title">清晨</div>
+                        <p class="e-excerpt">六点半醒，天还没亮透。煮了咖啡，豆子是上周买的。</p>
+                      </div>
+                    </article>
+                  </div>
+
                   <a class="cal-arch" data-goto="archive" role="button" tabindex="0">
                     <span>按年查看全部日记</span><span class="chev">›</span>
                   </a>
@@ -1622,6 +1695,16 @@ p{text-wrap:pretty}
           <!-- ============ 搜索 ============ -->
           <section class="screen no-list" id="s-search">
             <div class="main">
+              <header class="appbar">
+                <h1 class="wordmark">
+                  <span class="wm-cn">页痕</span>
+                  <span class="wm-rule"></span>
+                  <span class="wm-en">PageLog</span>
+                </h1>
+                <button class="avatar-btn" data-layer="user" aria-label="个人菜单">
+                  <svg class="ic-user"><use href="#ic-user"/></svg>
+                </button>
+              </header>
               <div class="scroll">
                 <div class="search-wrap">
                   <div class="search-field">
