@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>PageLog · UI 设计稿 v0.16</title>
+<title>PageLog · UI 设计稿 v0.17</title>
 <style>
 /* ============================================================
    PageLog UI 设计稿 v0.1  —— 依据 设计规范.md v1.3 §7
@@ -975,6 +975,67 @@ p{text-wrap:pretty}
   mask-image:linear-gradient(to bottom, #000 calc(100% - 92px), transparent 100%);
 }
 
+/* =================================================================
+   v0.17 手机首页：去掉写作块，顶部改为「菜单 + 名字」
+   ================================================================= */
+.appbar{display:none}
+.app[data-w="mobile"] #s-today .appbar{
+  display:flex; align-items:center; gap:10px; padding:12px 16px 6px;
+}
+.appbar-name{font-size:20px; line-height:28px; font-weight:700; letter-spacing:-.01em}
+.app[data-w="mobile"] #s-today .appbar .icon-btn{width:36px; height:36px; margin-left:-8px}
+.app[data-w="mobile"] #s-today .appbar .ico{width:22px; height:22px}
+
+/* 左侧抽屉 */
+.drawer{
+  position:absolute; left:0; top:0; bottom:0; width:78%; max-width:300px;
+  background:var(--bg); border-right:1px solid var(--border);
+  padding:calc(var(--safe-top) + 22px) 0 24px;
+  display:flex; flex-direction:column;
+}
+.drawer-head{display:flex; align-items:center; gap:12px; padding:0 20px 22px}
+.avatar{
+  width:44px; height:44px; border-radius:50%; background:var(--accent); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-size:15px; font-weight:600; letter-spacing:.02em;
+}
+.drawer-name{font-size:16px; line-height:24px; font-weight:600}
+.drawer-sub{font-size:12px; line-height:18px; color:var(--text-2)}
+.drawer-item{
+  display:flex; align-items:center; width:100%; padding:14px 20px;
+  border:0; background:none; font:inherit; font-size:15px; line-height:22px;
+  color:var(--text); text-align:left; cursor:pointer;
+}
+.drawer-item:hover{background:var(--surface)}
+.drawer-item:active{background:#EFEFEF}
+
+/* --- 顶部栏与信息流的呼吸 --- */
+.app[data-w="mobile"] #s-today .appbar{padding:10px 16px 2px}
+.app[data-w="mobile"] #s-today .feed{padding-top:0}
+
+.feed-day{
+  display:flex; align-items:baseline; gap:12px; padding:10px 0 8px;
+  font-size:12px; line-height:18px; color:var(--text-2);
+  font-variant-numeric:tabular-nums; letter-spacing:.02em;
+  border-bottom:1px solid var(--border);
+}
+.feed-day .sp{flex:1}
+.post:first-of-type{border-top:0; padding-top:14px}
+
+/* 抽屉条目：图标 + 分隔线 */
+.drawer-item{gap:12px; padding:13px 20px; border-bottom:1px solid var(--border)}
+.drawer-item:last-child{border-bottom:0}
+.drawer-item .ico{width:20px; height:20px; color:var(--text-2)}
+.drawer-item:hover .ico{color:var(--text)}
+.drawer .avatar{font-size:16px}
+
+/* 抽屉底部信息 */
+.drawer-foot{
+  margin-top:auto; padding:18px 20px 0;
+  font-size:11.5px; line-height:17px; color:var(--text-2);
+  border-top:1px solid var(--border);
+}
+
 /* --- 手机端紧凑修正 --- */
 .app[data-w="mobile"] .mh-date{font-size:30px; line-height:40px}
 .app[data-w="mobile"] .list-head{padding-top:26px}
@@ -1037,6 +1098,9 @@ p{text-wrap:pretty}
   <symbol id="ic-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.5 15.5L20.2 20.2"/></g></symbol>
   <symbol id="ic-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3.6 7.3h4.2M11.4 7.3h9M3.6 12h7.2M14.4 12h6M3.6 16.7h1.8M8.4 16.7h12"/><circle cx="9.6" cy="7.3" r="2.1"/><circle cx="12.6" cy="12" r="2.1"/><circle cx="6.6" cy="16.7" r="2.1"/></g></symbol>
   <symbol id="ic-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5.2v13.6M5.2 12h13.6"/></g></symbol>
+  <symbol id="ic-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.6" r="3.9"/><path d="M4.8 20.2c1.1-3.6 3.9-5.5 7.2-5.5s6.1 1.9 7.2 5.5"/></g></symbol>
+  <symbol id="ic-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 11v5.4M12 7.9v.1"/></g></symbol>
+  <symbol id="ic-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></g></symbol>
   <symbol id="ic-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5.6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.4" cy="12" r="1.6"/></g></symbol>
   <symbol id="ic-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.3 6.3l11.4 11.4M17.7 6.3L6.3 17.7"/></g></symbol>
   <symbol id="ic-chevron-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 5.4L8 12l6.6 6.6"/></g></symbol>
@@ -1073,7 +1137,7 @@ p{text-wrap:pretty}
 <!-- 评审外框（不属于产品 UI） -->
 <header class="review">
   <span class="rb-tag">DESIGN PREVIEW</span>
-  <span class="rb-title">PageLog · UI 设计稿 v0.16 · 依据 PRD v1.3 §7</span>
+  <span class="rb-title">PageLog · UI 设计稿 v0.17 · 依据 PRD v1.3 §7</span>
   <span class="rb-spacer"></span>
   <span class="rb-label">界面</span>
   <div class="seg" id="screen-tabs">
@@ -1159,12 +1223,12 @@ p{text-wrap:pretty}
           <!-- ============ 今天 ============ -->
           <section class="screen" id="s-today">
             <div class="listcol">
-              <div class="composer" data-goto="editor" role="button" tabindex="0" aria-label="写今天的日记">
-                <div class="cmp-meta"><span>11月26日 星期四</span><span>本月 12 篇</span></div>
-                <div class="cmp-invite"><span class="cmp-ph">今天想写点什么</span><span class="caret"></span></div>
-                <div class="cmp-rule"></div>
-                <div class="cmp-sub"><span>今天 3 篇</span><span>停手即保存</span></div>
-              </div>
+              <header class="appbar">
+                <button class="icon-btn" data-layer="menu" aria-label="打开菜单">
+                  <svg class="ico"><use href="#ic-menu"/></svg>
+                </button>
+                <div class="appbar-name">Liu</div>
+              </header>
               <div class="list-head">
                 <h1 class="masthead"><span class="mh-date">11月26日</span><span class="mh-dow">星期四</span></h1>
                 <div class="mh-rule"></div>
@@ -1175,6 +1239,7 @@ p{text-wrap:pretty}
                 </button>
               </div>
               <div class="feed">
+                <div class="feed-day"><span>11月26日 星期四</span><span class="sp"></span><span>3 篇</span></div>
                 <article class="post">
                   <div class="post-meta"><span>23:14</span><span class="sp"></span><span>1,240 字</span></div>
                   <h2 class="post-title">十一月的最后一个星期四</h2>
@@ -1897,6 +1962,36 @@ p{text-wrap:pretty}
 
 
         <!-- ============ 浮层 ============ -->
+        <div class="layer" id="layer-menu">
+          <div class="scrim" data-close></div>
+          <div class="drawer" role="menu">
+            <div class="drawer-head">
+              <div class="avatar">L</div>
+              <div>
+                <div class="drawer-name">Liu</div>
+                <div class="drawer-sub">只保存在本机</div>
+              </div>
+            </div>
+            <button class="drawer-item" data-goto="settings">
+              <svg class="ico"><use href="#ic-settings"/></svg>设置
+            </button>
+            <button class="drawer-item">
+              <svg class="ico"><use href="#ic-user"/></svg>好友
+            </button>
+            <button class="drawer-item" data-goto="backup">
+              <svg class="ico"><use href="#ic-archive"/></svg>备份与恢复
+            </button>
+            <button class="drawer-item">
+              <svg class="ico"><use href="#ic-info"/></svg>关于
+            </button>
+            <div class="drawer-foot">
+              <div>PageLog 0.17</div>
+              <div>日记保存在本机 · 42.6 MB</div>
+            </div>
+          </div>
+        </div>
+
+
         <div class="layer" id="layer-more">
           <div class="scrim" data-close></div>
           <div class="menu" role="menu">
@@ -2122,7 +2217,7 @@ p{text-wrap:pretty}
 
 
   // ---- 浮层：菜单 / 删除确认 / 日期 sheet / 撤销条 ----
-  const LAYER_IDS = ['layer-more','layer-delete','layer-date','layer-undo','layer-restore'];
+  const LAYER_IDS = ['layer-more','layer-delete','layer-date','layer-undo','layer-restore','layer-menu'];
   function closeLayers(){ LAYER_IDS.forEach(id => document.getElementById(id).classList.remove('on')); }
   function openLayer(id){ closeLayers(); document.getElementById(id).classList.add('on'); }
 
