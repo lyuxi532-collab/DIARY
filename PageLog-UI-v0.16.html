@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>PageLog · UI 设计稿 v0.15</title>
+<title>PageLog · UI 设计稿 v0.16</title>
 <style>
 /* ============================================================
    PageLog UI 设计稿 v0.1  —— 依据 设计规范.md v1.3 §7
@@ -918,6 +918,63 @@ p{text-wrap:pretty}
 .app[data-w="mobile"] .tab-capsule .tab .ico{width:24px; height:24px}
 .app[data-w="mobile"] .tab-new .ico{width:34px; height:34px}
 
+/* =================================================================
+   v0.16 手机首页：朋友圈式信息流
+   - 时间在上、正文完整、图片九宫格、条目之间不画线
+   ================================================================= */
+.feed{display:none}
+.app[data-w="mobile"] #s-today .feed{display:block; flex:1; min-height:0; overflow-y:auto; padding:14px 20px 24px}
+.app[data-w="mobile"] #s-today .listcol{overflow:hidden}
+.app[data-w="mobile"] #s-today .entries{display:none}
+
+.post{padding:22px 0 20px; border-top:1px solid var(--border)}
+.post:first-child{border-top:0; padding-top:2px}
+
+.post-meta{
+  display:flex; align-items:baseline; gap:10px;
+  font-size:12px; line-height:18px; color:var(--text-2);
+  font-variant-numeric:tabular-nums; letter-spacing:.02em;
+}
+.post-meta .sp{flex:1}
+
+.post-title{
+  margin:8px 0 0; font-size:19px; line-height:29px; font-weight:600;
+  letter-spacing:-.01em; text-wrap:pretty;
+}
+.post-text{
+  margin:8px 0 0; font-size:16px; line-height:27px; color:#1A1A1A;
+  text-wrap:pretty;
+}
+.post:not(:has(.post-title)) .post-text{margin-top:6px}
+
+.post-media{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:4px; margin-top:12px;
+}
+.post-media .ph{
+  aspect-ratio:1; border-radius:4px;
+  background:#F4F4F4; border:1px solid #EDEDED;
+}
+.post-media.one{grid-template-columns:1fr}
+.post-media.one .ph{aspect-ratio:16/10}
+
+/* --- 底栏真正浮起：内容从下面滚过，不再被硬切在导航上沿 --- */
+.app[data-w="mobile"] .tabbar{
+  position:absolute; left:16px; right:16px; bottom:6px;
+  margin:0; z-index:20;
+}
+.app[data-w="mobile"] #s-today .feed{padding-bottom:104px}
+.app[data-w="mobile"] .cal-wrap{padding-bottom:110px}
+.app[data-w="mobile"] .settings,
+.app[data-w="mobile"] .wide,
+.app[data-w="mobile"] .search-wrap,
+.app[data-w="mobile"] .kit{padding-bottom:110px}
+
+/* --- 滚到导航下方时渐隐，避免文字被胶囊硬切 --- */
+.app[data-w="mobile"] #s-today .feed{
+  -webkit-mask-image:linear-gradient(to bottom, #000 calc(100% - 92px), transparent 100%);
+  mask-image:linear-gradient(to bottom, #000 calc(100% - 92px), transparent 100%);
+}
+
 /* --- 手机端紧凑修正 --- */
 .app[data-w="mobile"] .mh-date{font-size:30px; line-height:40px}
 .app[data-w="mobile"] .list-head{padding-top:26px}
@@ -1016,7 +1073,7 @@ p{text-wrap:pretty}
 <!-- 评审外框（不属于产品 UI） -->
 <header class="review">
   <span class="rb-tag">DESIGN PREVIEW</span>
-  <span class="rb-title">PageLog · UI 设计稿 v0.15 · 依据 PRD v1.3 §7</span>
+  <span class="rb-title">PageLog · UI 设计稿 v0.16 · 依据 PRD v1.3 §7</span>
   <span class="rb-spacer"></span>
   <span class="rb-label">界面</span>
   <div class="seg" id="screen-tabs">
@@ -1116,6 +1173,30 @@ p{text-wrap:pretty}
                   <svg class="ico" width="16" height="16"><use href="#ic-plus"/></svg>
                   写一篇
                 </button>
+              </div>
+              <div class="feed">
+                <article class="post">
+                  <div class="post-meta"><span>23:14</span><span class="sp"></span><span>1,240 字</span></div>
+                  <h2 class="post-title">十一月的最后一个星期四</h2>
+                  <p class="post-text">夜里把窗开了一条缝，风进来的时候带着楼下早点铺的味道——不是现在这个时间该有的味道，是清晨六点的。今天没什么特别的事，只是把书读完了。</p>
+                  <div class="post-media">
+                    <div class="ph"></div><div class="ph"></div><div class="ph"></div>
+                  </div>
+                </article>
+
+                <article class="post">
+                  <div class="post-meta"><span>14:30</span><span class="sp"></span><span>186 字</span></div>
+                  <p class="post-text">阳光斜进来了半小时，正好落在桌角那摞没拆的信上。我没有拆，只是看着。</p>
+                </article>
+
+                <article class="post">
+                  <div class="post-meta"><span>08:02</span><span class="sp"></span><span>1 张图片</span></div>
+                  <h2 class="post-title">清晨</h2>
+                  <p class="post-text">六点半醒，天还没亮透。煮了咖啡，豆子是上周在旧书店旁边那家买的，有点酸。</p>
+                  <div class="post-media one">
+                    <div class="ph"></div>
+                  </div>
+                </article>
               </div>
               <div class="entries">
                 <article class="entry" data-open="reader" aria-current="true">
