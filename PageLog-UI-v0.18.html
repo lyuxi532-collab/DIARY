@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>PageLog · UI 设计稿 v0.17</title>
+<title>PageLog · UI 设计稿 v0.18</title>
 <style>
 /* ============================================================
    PageLog UI 设计稿 v0.1  —— 依据 设计规范.md v1.3 §7
@@ -1055,6 +1055,26 @@ p{text-wrap:pretty}
 .avatar-btn:active{background:#EFEFEF}
 .avatar-btn .ic-user{width:20px; height:20px}
 
+/* --- 右上角个人菜单 --- */
+.user-pop{
+  position:absolute; right:16px; top:calc(var(--safe-top) + 54px);
+  width:232px; padding:6px 0;
+  background:var(--bg); border:1px solid var(--border); border-radius:12px;
+}
+.user-pop-head{display:flex; align-items:center; gap:12px; padding:12px 16px 12px}
+.user-pop .avatar{width:38px; height:38px; font-size:15px}
+.pop-name{font-size:15px; line-height:22px; font-weight:600}
+.pop-sub{font-size:12px; line-height:18px; color:var(--text-2)}
+.pop-sep{height:1px; background:var(--border); margin:2px 0 4px}
+.user-pop .menu-item{border-radius:0; padding:12px 16px; gap:12px}
+.user-pop .menu-item .ico{width:19px; height:19px; color:var(--text-2)}
+.user-pop .menu-item:hover{background:var(--surface)}
+
+/* --- 设置页返回 --- */
+.page-head{display:flex; align-items:center; gap:10px; margin-bottom:24px}
+.page-head h1{margin:0}
+.page-head .icon-btn{margin-left:-8px}
+
 /* --- 手机端紧凑修正 --- */
 .app[data-w="mobile"] .mh-date{font-size:30px; line-height:40px}
 .app[data-w="mobile"] .list-head{padding-top:26px}
@@ -1156,7 +1176,7 @@ p{text-wrap:pretty}
 <!-- 评审外框（不属于产品 UI） -->
 <header class="review">
   <span class="rb-tag">DESIGN PREVIEW</span>
-  <span class="rb-title">PageLog · UI 设计稿 v0.17 · 依据 PRD v1.3 §7</span>
+  <span class="rb-title">PageLog · UI 设计稿 v0.18 · 依据 PRD v1.3 §7</span>
   <span class="rb-spacer"></span>
   <span class="rb-label">界面</span>
   <div class="seg" id="screen-tabs">
@@ -1243,8 +1263,8 @@ p{text-wrap:pretty}
           <section class="screen" id="s-today">
             <div class="listcol">
               <header class="appbar">
-                <h1 class="appbar-title">我的日记</h1>
-                <button class="avatar-btn" data-layer="menu" aria-label="打开菜单">
+                <h1 class="appbar-title">三角</h1>
+                <button class="avatar-btn" data-layer="user" aria-label="个人菜单">
                   <svg class="ic-user"><use href="#ic-user"/></svg>
                 </button>
               </header>
@@ -1632,7 +1652,12 @@ p{text-wrap:pretty}
             <div class="main">
               <div class="scroll">
                 <div class="settings">
-                  <h1>设置</h1>
+                  <div class="page-head">
+                    <button class="icon-btn" data-goto="today" aria-label="返回">
+                      <svg class="ico"><use href="#ic-chevron-left"/></svg>
+                    </button>
+                    <h1>设置</h1>
+                  </div>
 
                   <div class="set-group">
                     <h2>外观</h2>
@@ -1981,34 +2006,35 @@ p{text-wrap:pretty}
 
 
         <!-- ============ 浮层 ============ -->
-        <div class="layer" id="layer-menu">
+        <div class="layer" id="layer-user">
           <div class="scrim" data-close></div>
-          <div class="drawer" role="menu">
-            <div class="drawer-head">
+          <div class="user-pop" role="menu">
+            <div class="user-pop-head">
               <div class="avatar">L</div>
               <div>
-                <div class="drawer-name">Liu</div>
-                <div class="drawer-sub">只保存在本机</div>
+                <div class="pop-name">Liu</div>
+                <div class="pop-sub">只保存在本机</div>
               </div>
             </div>
-            <button class="drawer-item" data-goto="settings">
+            <div class="pop-sep"></div>
+            <button class="menu-item" data-goto="settings">
               <svg class="ico"><use href="#ic-settings"/></svg>设置
             </button>
-            <button class="drawer-item">
-              <svg class="ico"><use href="#ic-user"/></svg>好友
-            </button>
-            <button class="drawer-item" data-goto="backup">
+            <button class="menu-item" data-goto="backup">
               <svg class="ico"><use href="#ic-archive"/></svg>备份与恢复
             </button>
-            <button class="drawer-item">
+            <button class="menu-item">
+              <svg class="ico"><use href="#ic-user"/></svg>好友
+            </button>
+            <button class="menu-item">
               <svg class="ico"><use href="#ic-info"/></svg>关于
             </button>
-            <div class="drawer-foot">
-              <div>PageLog 0.17</div>
-              <div>日记保存在本机 · 42.6 MB</div>
-            </div>
           </div>
         </div>
+
+
+        
+            
 
 
         <div class="layer" id="layer-more">
@@ -2236,7 +2262,7 @@ p{text-wrap:pretty}
 
 
   // ---- 浮层：菜单 / 删除确认 / 日期 sheet / 撤销条 ----
-  const LAYER_IDS = ['layer-more','layer-delete','layer-date','layer-undo','layer-restore','layer-menu'];
+  const LAYER_IDS = ['layer-more','layer-delete','layer-date','layer-undo','layer-restore','layer-user'];
   function closeLayers(){ LAYER_IDS.forEach(id => document.getElementById(id).classList.remove('on')); }
   function openLayer(id){ closeLayers(); document.getElementById(id).classList.add('on'); }
 
