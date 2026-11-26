@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>PageLog · UI 设计稿 v0.9</title>
+<title>PageLog · UI 设计稿 v0.10</title>
 <style>
 /* ============================================================
    PageLog UI 设计稿 v0.1  —— 依据 设计规范.md v1.3 §7
@@ -792,6 +792,38 @@ p{text-wrap:pretty}
 /* 未选中的时间列压一档，让选中项自然浮出来 */
 .entry[aria-current="true"] .e-time{color:var(--text)}
 
+/* =================================================================
+   v0.10 手机导航：悬浮胶囊
+   - 去掉横贯全宽的顶线与高亮条
+   - 外层胶囊容器（1px 描边，无阴影），当前项为黑色实心胶囊
+   ================================================================= */
+.app[data-w="mobile"] .tabbar{
+  height:auto; flex:0 0 auto;
+  margin:6px 16px 0; padding:5px;
+  border:1px solid var(--border); border-radius:28px;
+  background:var(--bg); gap:2px;
+}
+.app[data-w="mobile"] .tab{
+  padding:6px 0 5px; border-top:0 !important; border-radius:23px;
+  gap:2px; color:var(--muted);
+  transition:background-color .16s ease, color .16s ease;
+}
+.app[data-w="mobile"] .tab[aria-current="page"]{
+  background:var(--accent); color:#fff; font-weight:600;
+}
+.app[data-w="mobile"] .tab:active{opacity:.72}
+.app[data-w="mobile"] .tab .ico{width:19px; height:19px}
+
+/* 胶囊浮起后，列表底部留一点回落空间 */
+.app[data-w="mobile"] #s-today .entries{padding-bottom:8px}
+
+/* --- 日历页头在窄屏不换行 --- */
+.cal-title{white-space:nowrap}
+.btn-ghost{white-space:nowrap}
+.app[data-w="mobile"] .cal-head{gap:8px; flex-wrap:nowrap}
+.app[data-w="mobile"] .cal-title{font-size:24px; line-height:34px; letter-spacing:-.02em}
+.app[data-w="mobile"] .cal-head .btn-ghost{height:30px; padding:0 10px; font-size:12.5px}
+
 /* --- 手机端紧凑修正 --- */
 .app[data-w="mobile"] .mh-date{font-size:30px; line-height:40px}
 .app[data-w="mobile"] .list-head{padding-top:26px}
@@ -872,7 +904,7 @@ p{text-wrap:pretty}
 <!-- 评审外框（不属于产品 UI） -->
 <header class="review">
   <span class="rb-tag">DESIGN PREVIEW</span>
-  <span class="rb-title">PageLog · UI 设计稿 v0.9 · 依据 PRD v1.3 §7</span>
+  <span class="rb-title">PageLog · UI 设计稿 v0.10 · 依据 PRD v1.3 §7</span>
   <span class="rb-spacer"></span>
   <span class="rb-label">界面</span>
   <div class="seg" id="screen-tabs">
