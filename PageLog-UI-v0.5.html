@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>PageLog · UI 设计稿 v0.4</title>
+<title>PageLog · UI 设计稿 v0.5</title>
 <style>
 /* ============================================================
    PageLog UI 设计稿 v0.1  —— 依据 设计规范.md v1.3 §7
@@ -230,6 +230,8 @@ button{font-family:inherit}
 .app[data-screen="settings"] #s-settings,
 .app[data-screen="empty"]    #s-empty,
 .app[data-screen="kit"]      #s-kit{display:flex}
+.app[data-screen="welcome"]    #s-welcome,
+.app[data-screen="trash"]      #s-trash{display:flex}
 
 /* 底部 Tab（仅手机） */
 .tabbar{display:none; height:56px; flex:0 0 56px; border-top:1px solid var(--border); background:var(--bg)}
@@ -492,7 +494,7 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
 .kit-group h2{font-size:var(--fs-label); line-height:var(--lh-label); font-weight:600; color:var(--text-2); margin:0 0 16px}
 .kit-row{display:flex; flex-wrap:wrap; align-items:center; gap:12px}
 .kit-label{font-size:var(--fs-caption); color:var(--text-2); min-width:88px}
-.btn{
+.btn, .btn-primary, .btn-secondary, .btn-ghost2, .btn-danger, .btn-loading{
   height:40px; padding:0 18px; border-radius:6px; font-size:13.5px; line-height:20px;
   display:inline-flex; align-items:center; justify-content:center; gap:8px; cursor:pointer;
 }
@@ -523,6 +525,69 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
   border:1px solid var(--border); font-size:var(--fs-caption); color:var(--text-2); background:#fff;
 }
 .tag.on{background:var(--accent); border-color:var(--accent); color:#fff}
+
+/* ---------- 浮层：菜单 / 对话框 / 底部 sheet / 撤销条 ---------- */
+.layer{position:absolute; inset:0; z-index:30; display:none}
+.layer.on{display:block}
+.layer.plain{pointer-events:none}
+.layer.plain .snackbar{pointer-events:auto}
+.scrim{position:absolute; inset:0; background:rgba(17,17,17,.32)}
+.menu{
+  position:absolute; right:16px; top:calc(var(--safe-top) + 48px); width:228px; padding:6px 0;
+  background:#fff; border:1px solid var(--border); border-radius:8px;
+  box-shadow:0 8px 24px rgba(0,0,0,.10);
+}
+.menu-item{
+  display:flex; align-items:center; gap:10px; width:100%; padding:11px 16px; border:0; background:none;
+  font:inherit; font-size:14px; line-height:20px; color:var(--text); text-align:left; cursor:pointer;
+}
+.menu-item:hover{background:var(--surface)}
+.menu-item.danger{font-weight:600}
+.menu-sep{height:1px; background:var(--border); margin:6px 0}
+.dialog{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:min(340px, calc(100% - 40px)); padding:24px; background:#fff; border-radius:12px;
+  box-shadow:0 12px 40px rgba(0,0,0,.14);
+}
+.dialog h3{margin:0 0 8px; font-size:18px; line-height:28px; font-weight:600}
+.dialog p{margin:0 0 24px; font-size:14px; line-height:22px; color:var(--text-2)}
+.dialog-actions{display:flex; justify-content:flex-end; gap:8px}
+.sheet{
+  position:absolute; left:0; right:0; bottom:0; background:#fff; border-radius:12px 12px 0 0;
+  padding:16px 20px calc(16px + var(--safe-bottom));
+  box-shadow:0 -8px 32px rgba(0,0,0,.10);
+}
+.sheet-head{display:flex; align-items:center; gap:8px; margin-bottom:12px}
+.sheet-head h3{margin:0; font-size:16px; line-height:24px; font-weight:600}
+.sheet-head .sp{flex:1}
+.sheet .cell{height:44px; padding:5px 7px; font-size:12.5px}
+.sheet .cell .dot{left:7px; bottom:6px}
+.snackbar{
+  position:absolute; left:12px; width:calc(100% - 24px); max-width:420px;
+  bottom:calc(12px + var(--safe-bottom));
+  display:flex; align-items:center; gap:12px; padding:12px 16px; border-radius:8px;
+  background:var(--accent); color:#fff; font-size:14px; line-height:20px;
+}
+.snackbar .sp{flex:1}
+.snackbar button{
+  background:none; border:0; color:#fff; font:inherit; font-weight:600; cursor:pointer;
+  text-decoration:underline; text-underline-offset:3px;
+}
+
+/* ---------- 欢迎页 / 回收站 ---------- */
+.brand-hero{font-size:40px; line-height:52px; font-weight:700; letter-spacing:-.02em; margin-bottom:6px}
+.welcome-sub{margin:0 0 28px; font-size:13px; line-height:20px; color:var(--text-2); letter-spacing:.02em}
+.welcome-points{display:flex; flex-direction:column; gap:10px; margin-bottom:32px; text-align:left}
+.welcome-points div{display:flex; gap:10px; align-items:baseline; font-size:14px; line-height:22px; color:var(--text-2)}
+.welcome-points b{color:var(--text); font-weight:600}
+.welcome-actions{display:flex; flex-direction:column; gap:10px; width:min(280px, 100%)}
+.welcome-note{margin:20px 0 0; font-size:12px; line-height:18px; color:var(--text-2)}
+.trash-row{display:flex; align-items:center; gap:16px; padding:16px 0; border-bottom:1px solid var(--border)}
+.trash-row:last-child{border-bottom:0}
+.trash-main{min-width:0; flex:1}
+.trash-actions{display:flex; gap:8px; flex:0 0 auto}
+.trash-actions .btn-ghost{height:30px; padding:0 10px; font-size:12.5px}
+.trash-actions .btn-ghost.danger{border-color:var(--text); font-weight:600}
 
 /* 手机：列表/详情单栏切换 */
 .app[data-w="mobile"]{flex-direction:column}
@@ -599,7 +664,7 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
 <!-- 评审外框（不属于产品 UI） -->
 <header class="review">
   <span class="rb-tag">DESIGN PREVIEW</span>
-  <span class="rb-title">PageLog · UI 设计稿 v0.4 · 依据 PRD v1.3 §7</span>
+  <span class="rb-title">PageLog · UI 设计稿 v0.5 · 依据 PRD v1.3 §7</span>
   <span class="rb-spacer"></span>
   <span class="rb-label">界面</span>
   <div class="seg" id="screen-tabs">
@@ -612,6 +677,8 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
     <button data-s="settings">设置</button>
     <button data-s="empty">空态</button>
     <button data-s="kit">组件</button>
+    <button data-s="welcome">欢迎</button>
+    <button data-s="trash">回收站</button>
   </div>
   <span class="rb-label">设备</span>
   <div class="seg" id="device-tabs">
@@ -851,9 +918,9 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
                 <button class="icon-btn" data-back aria-label="返回">
                   <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5L5.5 9l5.5 5.5"/></svg>
                 </button>
-                <button class="btn-ghost" aria-label="修改归属日期">11月26日 星期四</button>
+                <button class="btn-ghost" aria-label="修改归属日期" data-layer="date">11月26日 星期四</button>
                 <span class="save"><span class="dot"></span>已保存</span>
-                <button class="icon-btn" aria-label="更多操作">
+                <button class="icon-btn" aria-label="更多操作" data-layer="more">
                   <svg class="ico" viewBox="0 0 18 18" fill="currentColor"><circle cx="4" cy="9" r="1.3"/><circle cx="9" cy="9" r="1.3"/><circle cx="14" cy="9" r="1.3"/></svg>
                 </button>
               </div>
@@ -1053,7 +1120,7 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
                     <div class="set-row"><span class="label">恢复</span><span class="value">从备份文件…</span></div>
                     <div class="set-row"><span class="label">导出</span><span class="value">Markdown / JSON</span></div>
                     <div class="set-row"><span class="label">导入</span><span class="value">Markdown 文件夹</span></div>
-                    <div class="set-row"><span class="label">回收站</span><span class="value">2 篇 · 保留 30 天</span></div>
+                    <div class="set-row" data-goto="trash"><span class="label">回收站</span><span class="value">2 篇 · 保留 30 天</span></div>
                     <div class="set-row"><span class="label">数据位置<span class="desc">C:\Users\Liu\AppData\Roaming\PageLog</span></span><span class="value">1.2 GB</span></div>
                     <div class="set-row danger"><span class="label">清空回收站<span class="desc">将永久删除这 2 篇日记及其图片，无法撤销。</span></span></div>
                   </div>
@@ -1082,6 +1149,70 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
                 <h1>今天还空着</h1>
                 <p>不必写完整，一句话也算。<br/>想到什么就从这里开始。</p>
                 <button class="btn-primary" data-goto="editor">写第一篇</button>
+              </div>
+            </div>
+          </section>
+
+
+          <!-- ============ 欢迎 ============ -->
+          <section class="screen no-list" id="s-welcome">
+            <div class="main">
+              <div class="empty-center">
+                <div class="brand-hero">PageLog</div>
+                <p class="welcome-sub">YOUR LIFE, WRITTEN IN PAGES.</p>
+                <div class="welcome-points">
+                  <div><b>按日期写</b><span>同一天可以有多篇，不合并</span></div>
+                  <div><b>自动保存</b><span>停手 0.8 秒即写入本机</span></div>
+                  <div><b>数据在你手里</b><span>随时导出，随时恢复</span></div>
+                </div>
+                <div class="welcome-actions">
+                  <button class="btn-primary" data-goto="today">开始写第一篇</button>
+                  <button class="btn-ghost2" data-goto="settings">从备份恢复</button>
+                </div>
+                <p class="welcome-note">日记与图片只保存在本机，首次启动不联网。</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 回收站 ============ -->
+          <section class="screen no-list" id="s-trash">
+            <div class="main">
+              <div class="scroll">
+                <div class="wide">
+                  <div class="cal-head" style="padding:28px 0 6px">
+                    <button class="icon-btn m-back" data-goto="settings" aria-label="返回设置">
+                      <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5L5.5 9l5.5 5.5"/></svg>
+                    </button>
+                    <h1 class="cal-title">最近删除</h1>
+                    <span class="sp"></span>
+                    <button class="btn-ghost danger">清空</button>
+                  </div>
+                  <p class="set-note" style="margin-bottom:20px">保留 30 天。到期后连同图片一起清除，无法恢复。</p>
+
+                  <div class="trash-row">
+                    <div class="trash-main">
+                      <div class="e-title">十月的最后一天</div>
+                      <div class="e-meta" style="margin-top:4px">10月31日 23:40 删除 · 还剩 4 天</div>
+                    </div>
+                    <div class="trash-actions">
+                      <button class="btn-ghost">恢复</button>
+                      <button class="btn-ghost danger">永久删除</button>
+                    </div>
+                  </div>
+
+                  <div class="trash-row">
+                    <div class="trash-main">
+                      <div class="e-title">无题</div>
+                      <div class="e-meta" style="margin-top:4px">11月12日 09:02 删除 · 还剩 16 天</div>
+                    </div>
+                    <div class="trash-actions">
+                      <button class="btn-ghost">恢复</button>
+                      <button class="btn-ghost danger">永久删除</button>
+                    </div>
+                  </div>
+
+                  <p class="set-note" style="margin-top:24px">删除只是标记，附件在此期间不会失效。清空后不可撤销。</p>
+                </div>
               </div>
             </div>
           </section>
@@ -1235,6 +1366,58 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
           </button>
         </nav>
 
+
+        <!-- ============ 浮层 ============ -->
+        <div class="layer" id="layer-more">
+          <div class="scrim" data-close></div>
+          <div class="menu" role="menu">
+            <button class="menu-item" data-layer="date">修改归属日期</button>
+            <button class="menu-item">导出这一篇</button>
+            <button class="menu-item">复制引用</button>
+            <div class="menu-sep"></div>
+            <button class="menu-item danger" data-layer="delete">删除这一篇</button>
+          </div>
+        </div>
+
+        <div class="layer" id="layer-delete">
+          <div class="scrim" data-close></div>
+          <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="del-title">
+            <h3 id="del-title">删除这一篇？</h3>
+            <p>会移入「最近删除」并保留 30 天，期间可以随时恢复。到期后连同图片一起清除。</p>
+            <div class="dialog-actions">
+              <button class="btn btn-ghost2" data-close>取消</button>
+              <button class="btn btn-danger" data-confirm-delete>移入回收站</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="layer" id="layer-date">
+          <div class="scrim" data-close></div>
+          <div class="sheet">
+            <div class="sheet-head">
+              <h3>归属日期</h3>
+              <span class="sp"></span>
+              <button class="btn-ghost" data-close>取消</button>
+              <button class="btn-ghost" data-close style="border-color:var(--accent); font-weight:600">确定</button>
+            </div>
+            <div class="cal-dows">
+              <div class="cal-dow">一</div><div class="cal-dow">二</div><div class="cal-dow">三</div>
+              <div class="cal-dow">四</div><div class="cal-dow">五</div><div class="cal-dow">六</div>
+              <div class="cal-dow">日</div>
+            </div>
+            <div class="cal-grid" id="date-grid"></div>
+            <p class="set-note">改成过去的日期就是补写，创建时间不会改变。</p>
+          </div>
+        </div>
+
+        <div class="layer plain" id="layer-undo">
+          <div class="snackbar">
+            <span>已移入「最近删除」</span>
+            <span class="sp"></span>
+            <button data-close>撤销</button>
+          </div>
+        </div>
+
       </div><!-- /app -->
 
       <div class="homebar" aria-hidden="true"></div>
@@ -1253,7 +1436,7 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
   const wrap   = document.querySelector('.device-wrap');
   const hint   = document.getElementById('hint');
 
-  const NO_LIST = ['archive','search','settings','kit'];
+  const NO_LIST = ['archive','search','settings','kit','welcome','trash'];
 
   // 设备目录：尺寸取各机型逻辑分辨率（pt / dp），与机身装饰一起决定画布
   const MODELS = {
@@ -1390,6 +1573,43 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
   }
   grid.innerHTML = html;
 
+
+  // ---- 浮层：菜单 / 删除确认 / 日期 sheet / 撤销条 ----
+  const LAYER_IDS = ['layer-more','layer-delete','layer-date','layer-undo'];
+  function closeLayers(){ LAYER_IDS.forEach(id => document.getElementById(id).classList.remove('on')); }
+  function openLayer(id){ closeLayers(); document.getElementById(id).classList.add('on'); }
+
+  app.addEventListener('click', e => {
+    const open = e.target.closest('[data-layer]');
+    if(open){ openLayer('layer-' + open.dataset.layer); return; }
+
+    if(e.target.closest('[data-close]')){ closeLayers(); return; }
+
+    if(e.target.closest('[data-confirm-delete]')){
+      closeLayers();
+      state.s = 'today'; state.detail = '0'; render();
+      setTimeout(() => openLayer('layer-undo'), 80);
+      return;
+    }
+  }, true);
+
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLayers(); });
+
+  // 日期 sheet 的月历（与主日历同一套数据，仅展示 11 月）
+  (function buildDateGrid(){
+    const g = document.getElementById('date-grid');
+    if(!g) return;
+    let html = '';
+    for(let i = 0; i < 42; i++){
+      if(i < 6){ html += '<div class="cell out">' + (26 + i) + '</div>'; continue; }
+      const d = i - 5;
+      if(d > 30){ html += '<div class="cell out">' + (d - 30) + '</div>'; continue; }
+      const sel = d === 26 ? ' today sel' : '';
+      html += '<div class="cell' + sel + '">' + d + (d === 26 ? '<span class="dot"></span>' : '') + '</div>';
+    }
+    g.innerHTML = html;
+  })();
+
   window.addEventListener('resize', fit);
 
   // 支持 ?m=iphone15&s=reader 直接定位，便于截图与分享
@@ -1397,6 +1617,7 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
   if(q.get('m') && MODELS[q.get('m')]) state.m = q.get('m');
   if(q.get('s')) state.s = q.get('s');
   state.detail = (NO_LIST.includes(state.s) || state.s === 'reader' || state.s === 'editor') ? '1' : '0';
+  if(q.get('layer')) setTimeout(() => openLayer('layer-' + q.get('layer')), 0);
   render();
 })();
 </script>
