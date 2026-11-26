@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>PageLog · UI 设计稿 v0.7</title>
+<title>PageLog · UI 设计稿 v0.8</title>
 <style>
 /* ============================================================
    PageLog UI 设计稿 v0.1  —— 依据 设计规范.md v1.3 §7
@@ -735,6 +735,41 @@ p{text-wrap:pretty}
   font-size:var(--fs-body-l); line-height:var(--lh-body-l);
 }
 
+/* =================================================================
+   v0.8 手机首屏：先写，再看
+   参考 memos 的顺序（composer → timeline），但落在「一天一页」上：
+   日期退成小字，空行成为首屏最大的东西。
+   ================================================================= */
+.composer{display:none}
+
+.app[data-w="mobile"] #s-today .composer{
+  display:block; padding:22px 20px 0; cursor:text;
+}
+.app[data-w="mobile"] #s-today .composer:active .cmp-invite{opacity:.6}
+.app[data-w="mobile"] #s-today .list-head{display:none}
+
+.cmp-meta{
+  display:flex; justify-content:space-between; gap:12px;
+  font-size:12px; line-height:18px; color:var(--text-2);
+  font-variant-numeric:tabular-nums; letter-spacing:.02em;
+}
+.cmp-invite{
+  display:flex; align-items:center; gap:2px; margin-top:20px;
+  font-size:27px; line-height:40px; letter-spacing:-.01em; color:#A6A6A6;
+  font-weight:400;
+}
+.cmp-invite .caret{height:26px}
+.cmp-rule{height:1px; background:var(--text); margin-top:14px}
+.cmp-sub{
+  display:flex; justify-content:space-between; gap:12px;
+  padding:10px 0 2px; font-size:12px; line-height:18px; color:var(--text-2);
+  font-variant-numeric:tabular-nums;
+}
+/* 有条目时给列表一点下沉呼吸 */
+.app[data-w="mobile"] #s-today .entries{padding-top:6px}
+.app[data-w="mobile"] #s-today .entry{padding:18px 0}
+.app[data-w="mobile"] #s-today .entry::before{left:-20px}
+
 /* --- 手机端紧凑修正 --- */
 .app[data-w="mobile"] .mh-date{font-size:30px; line-height:40px}
 .app[data-w="mobile"] .list-head{padding-top:26px}
@@ -815,7 +850,7 @@ p{text-wrap:pretty}
 <!-- 评审外框（不属于产品 UI） -->
 <header class="review">
   <span class="rb-tag">DESIGN PREVIEW</span>
-  <span class="rb-title">PageLog · UI 设计稿 v0.7 · 依据 PRD v1.3 §7</span>
+  <span class="rb-title">PageLog · UI 设计稿 v0.8 · 依据 PRD v1.3 §7</span>
   <span class="rb-spacer"></span>
   <span class="rb-label">界面</span>
   <div class="seg" id="screen-tabs">
@@ -901,6 +936,12 @@ p{text-wrap:pretty}
           <!-- ============ 今天 ============ -->
           <section class="screen" id="s-today">
             <div class="listcol">
+              <div class="composer" data-goto="editor" role="button" tabindex="0" aria-label="写今天的日记">
+                <div class="cmp-meta"><span>11月26日 星期四</span><span>本月 12 篇</span></div>
+                <div class="cmp-invite"><span class="cmp-ph">今天想写点什么</span><span class="caret"></span></div>
+                <div class="cmp-rule"></div>
+                <div class="cmp-sub"><span>今天 3 篇</span><span>停手即保存</span></div>
+              </div>
               <div class="list-head">
                 <h1 class="masthead"><span class="mh-date">11月26日</span><span class="mh-dow">星期四</span></h1>
                 <div class="mh-rule"></div>
