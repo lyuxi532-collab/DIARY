@@ -1,0 +1,21 @@
+# Generated / build output
+.dart_tool/
+build/
+
+# Vendored skills and local tooling state
+.skills-vendor/
+.dsh/
+
+# Scratch files and design-review screenshots
+tmp/
+.shots/
+
+# Editor / OS noise
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
