@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>PageLog · UI 设计稿 v0.6</title>
+<title>PageLog · UI 设计稿 v0.7</title>
 <style>
 /* ============================================================
    PageLog UI 设计稿 v0.1  —— 依据 设计规范.md v1.3 §7
@@ -502,7 +502,7 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
 }
 .btn-primary{background:var(--accent); color:#fff; border:1px solid var(--accent)}
 .btn-secondary{background:#fff; color:var(--text); border:1px solid var(--accent)}
-.btn-ghost2{background:#fff; color:var(--text); border:1px solid var(--border)}
+.btn-ghost2{background:#fff; color:var(--text); border:1px solid #D9D9D9}
 .btn-danger{background:#fff; color:var(--text); border:1px solid var(--text); font-weight:600}
 .btn[disabled]{opacity:.38; cursor:not-allowed}
 .btn-loading{background:var(--accent); color:#fff; border:1px solid var(--accent)}
@@ -610,6 +610,136 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
 .search-wrap.no-results .result-tools{display:none}
 .search-wrap.no-results #search-empty{display:block}
 
+/* =================================================================
+   v0.7 工艺层（pixel pass）
+   - 一个记忆点：报头下的黑色通栏线
+   - 数字全部等宽；分隔符比正文浅一档
+   - 全站可见焦点、按下反馈、减少动态、细滚动条
+   ================================================================= */
+
+/* --- 报头 --- */
+.masthead{display:flex; align-items:baseline; gap:14px; margin:0; padding:0}
+.mh-date{
+  font-size:34px; line-height:44px; font-weight:700; letter-spacing:-.025em;
+  font-variant-numeric:tabular-nums;
+}
+.mh-dow{font-size:14px; line-height:22px; color:var(--text-2); letter-spacing:.04em}
+.mh-rule{height:1px; background:var(--text); margin:12px 0 8px}
+.mh-meta{
+  display:flex; justify-content:space-between; gap:16px;
+  font-size:12px; line-height:18px; color:var(--text-2);
+  font-variant-numeric:tabular-nums; letter-spacing:.02em;
+}
+
+/* --- 元信息 --- */
+.sep{color:#C4C4C4; padding:0 1px}
+.byline, .article footer, .list-sub, .e-meta, .cal-foot, .set-note{
+  font-variant-numeric:tabular-nums;
+}
+
+/* --- 文本排印 --- */
+p{text-wrap:pretty}
+.article p, .ed-body p{margin:0 0 20px}
+.article blockquote{margin:28px 0; padding-left:18px}
+.e-title, .arch-entry .t, .result .t{text-wrap:pretty}
+
+/* --- 列表：选中条与分隔线同起点 --- */
+.entry{padding:20px 0}
+.entry::before{left:-24px; top:0; bottom:0}
+.entries{padding:4px 24px 20px}
+.list-foot{border-top:1px solid var(--border); padding:14px 24px 18px}
+
+/* --- 图片位：更轻的底 + 更细的边 --- */
+.imgph{
+  height:300px; border:1px solid #EDEDED; background:#FAFAFA;
+  color:#9A9A9A; gap:6px; letter-spacing:.02em;
+}
+.article figcaption{margin-top:8px; padding-left:2px}
+
+/* --- 按钮与工具 --- */
+.btn-new{height:42px; letter-spacing:.01em}
+.btn-ghost, .btn{border-radius:6px}
+.icon-btn{border-radius:6px}
+.pane-bar{padding:0 24px; gap:10px}
+.save{gap:6px; letter-spacing:.02em}
+
+/* --- 焦点 / 按下 / 选中文本 --- */
+:where(button, input, [tabindex], a, .cell):focus-visible{
+  outline:2px solid var(--accent); outline-offset:2px; border-radius:4px;
+}
+.entry:active, .arch-entry:active, .result:active, .tab:active, .nav-item:active{opacity:.62}
+.article ::selection, .article::selection{background:#111; color:#fff}
+::selection{background:#111; color:#fff}
+
+/* --- 细滚动条（桌面） --- */
+.scroll, .entries, .cal-wrap, .wide, .settings, .kit, .search-wrap{
+  scrollbar-width:thin; scrollbar-color:#D6D6D6 transparent;
+}
+::-webkit-scrollbar{width:10px; height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#DCDCDC; border:3px solid #fff; border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:#C2C2C2}
+
+/* --- 悬停只在指针设备上发生 --- */
+@media (hover:hover){
+  .entry:hover{background:#FCFCFC}
+  .arch-entry:hover .t{text-decoration-thickness:1px}
+}
+
+/* --- 欢迎页：标语改为衬线斜体（品牌级），节奏收紧 --- */
+.welcome-sub{
+  font-family:Georgia,"Times New Roman","Songti SC",serif;
+  font-style:italic; font-size:15px; line-height:24px; letter-spacing:.01em;
+  color:var(--text-2); margin:0 0 30px;
+}
+.brand-hero{font-size:38px; line-height:48px; letter-spacing:-.03em}
+.welcome-points{gap:12px; margin-bottom:30px}
+
+/* --- 减少动态 --- */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration:.001ms !important; animation-iteration-count:1 !important;
+    transition-duration:.001ms !important; scroll-behavior:auto !important;
+  }
+  .caret{animation:none; opacity:1}
+}
+
+/* --- 跨列基线：报头与正文标题对齐 --- */
+@media (min-width:600px){
+  .list-head{padding-top:40px}
+  #s-reader .pane-bar,
+  #s-editor .pane-bar{height:40px; flex-basis:40px}
+  #s-reader .article{padding-top:6px}
+  #s-editor .editor{padding-top:6px}
+}
+
+/* --- 图片位：把文件名放到左下角，像图注而不是居中的占位 --- */
+.imgph{position:relative; justify-content:center; align-items:center}
+.imgph svg{width:22px; height:22px; opacity:.55}
+.imgph span{
+  position:absolute; left:14px; bottom:12px;
+  font-size:11px; line-height:16px; letter-spacing:.02em; color:#9A9A9A;
+}
+
+/* --- 日历：月份是页面标题，选中日期降一级 --- */
+.cal-title{font-size:34px; line-height:44px; letter-spacing:-.02em}
+#s-calendar .mh-date{font-size:26px; line-height:36px}
+#s-calendar .masthead{gap:10px}
+.cal-dows{padding-top:6px}
+.cal-dow{letter-spacing:.06em}
+
+/* --- 编辑器里的引用块与阅读态一致 --- */
+.ed-body blockquote{
+  margin:26px 0; padding:2px 0 2px 16px;
+  border-left:2px solid var(--accent);
+  font-size:var(--fs-body-l); line-height:var(--lh-body-l);
+}
+
+/* --- 手机端紧凑修正 --- */
+.app[data-w="mobile"] .mh-date{font-size:30px; line-height:40px}
+.app[data-w="mobile"] .list-head{padding-top:26px}
+.app[data-w="mobile"] .entry{padding:18px 0}
+
 /* 手机：列表/详情单栏切换 */
 .app[data-w="mobile"]{flex-direction:column}
 .app[data-w="mobile"] .screen{flex-direction:column}
@@ -685,7 +815,7 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
 <!-- 评审外框（不属于产品 UI） -->
 <header class="review">
   <span class="rb-tag">DESIGN PREVIEW</span>
-  <span class="rb-title">PageLog · UI 设计稿 v0.6 · 依据 PRD v1.3 §7</span>
+  <span class="rb-title">PageLog · UI 设计稿 v0.7 · 依据 PRD v1.3 §7</span>
   <span class="rb-spacer"></span>
   <span class="rb-label">界面</span>
   <div class="seg" id="screen-tabs">
@@ -772,8 +902,9 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
           <section class="screen" id="s-today">
             <div class="listcol">
               <div class="list-head">
-                <h1 class="list-date">11月26日</h1>
-                <div class="list-sub">星期四 · 今天 3 篇</div>
+                <h1 class="masthead"><span class="mh-date">11月26日</span><span class="mh-dow">星期四</span></h1>
+                <div class="mh-rule"></div>
+                <div class="mh-meta"><span>今天 3 篇</span><span>本月 12 篇</span></div>
                 <button class="btn-new" data-goto="editor">
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 2.4v9.2M2.4 7h9.2"/></svg>
                   写一篇
@@ -805,12 +936,11 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
                   </div>
                 </article>
               </div>
-              <div class="list-foot">本月已写 12 篇 · 最早 2024年3月2日</div>
             </div>
 
             <div class="main">
               <div class="pane-bar">
-                <span class="pane-meta">11月26日 · 23:14</span>
+                
                 <span class="pane-spacer"></span>
                 <button class="btn-ghost">编辑</button>
                 <button class="icon-btn" aria-label="更多操作">
@@ -820,7 +950,7 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
               <div class="scroll">
                 <article class="article">
                   <h1>十一月的最后一个星期四</h1>
-                  <div class="byline"><span>11月26日 星期四</span><span>·</span><span>1,240 字</span><span>·</span><span>3 张图片</span></div>
+                  <div class="byline"><span class="byline-date">11月26日 星期四</span><span class="byline-date sep">·</span><span>1,240 字</span><span class="sep">·</span><span>3 张图片</span></div>
                   <p>夜里把窗开了一条缝，风进来的时候带着楼下早点铺的味道——不是现在这个时间该有的味道，是清晨六点的、混着面粉和蒸汽的味道。十一月的风已经凉了，但还不到冷的程度。</p>
                   <p>今天没什么特别的事。上午改了两页稿子，中午煮了一碗面，把上周没读完的那本书读完了。书里有一句话被划了线，我抄在这里：</p>
                   <blockquote>人不是靠记住活下来的，是靠反复回到同一个地方。</blockquote>
@@ -835,7 +965,7 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
                   <p>晚上一直坐到很晚，没有开大灯，只留了桌边那盏。写到这里的时候已经过了十二点，手机显示明天会降温。我想着明天要不要把那件厚外套拿出来。</p>
                   <p>其实也没什么要说的。只是今天过得还不错。</p>
                   <footer>
-                    <span>创建 08:02</span><span>·</span><span>最后修改 23:41</span>
+                    <span>创建 08:02</span><span class="sep">·</span><span>最后修改 23:41</span>
                     <span class="sp"></span>
                     <span>← → 切换上一篇 / 下一篇</span>
                   </footer>
@@ -848,9 +978,9 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
           <section class="screen" id="s-reader">
             <div class="listcol">
               <div class="list-head">
-                <div class="list-sub" style="margin:0 0 6px">今天</div>
-                <h1 class="list-date">11月26日</h1>
-                <div class="list-sub">星期四 · 3 篇</div>
+                <h1 class="masthead"><span class="mh-date">11月26日</span><span class="mh-dow">星期四</span></h1>
+                <div class="mh-rule"></div>
+                <div class="mh-meta"><span>今天 3 篇</span><span>第 1 / 3 篇</span></div>
               </div>
               <div class="entries">
                 <article class="entry" data-open="reader" aria-current="true">
@@ -875,7 +1005,7 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
                 <button class="icon-btn m-back" data-back aria-label="返回列表">
                   <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5L5.5 9l5.5 5.5"/></svg>
                 </button>
-                <span class="pane-meta">11月26日 · 23:14</span>
+                
                 <span class="pane-spacer"></span>
                 <button class="btn-ghost" data-goto="editor">编辑</button>
                 <button class="icon-btn" aria-label="更多操作">
@@ -885,7 +1015,7 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
               <div class="scroll">
                 <article class="article">
                   <h1>十一月的最后一个星期四</h1>
-                  <div class="byline"><span>11月26日 星期四</span><span>·</span><span>1,240 字</span><span>·</span><span>3 张图片</span></div>
+                  <div class="byline"><span class="byline-date">11月26日 星期四</span><span class="byline-date sep">·</span><span>1,240 字</span><span class="sep">·</span><span>3 张图片</span></div>
                   <p>夜里把窗开了一条缝，风进来的时候带着楼下早点铺的味道——不是现在这个时间该有的味道，是清晨六点的、混着面粉和蒸汽的味道。十一月的风已经凉了，但还不到冷的程度。</p>
                   <p>今天没什么特别的事。上午改了两页稿子，中午煮了一碗面，把上周没读完的那本书读完了。书里有一句话被划了线，我抄在这里：</p>
                   <blockquote>人不是靠记住活下来的，是靠反复回到同一个地方。</blockquote>
@@ -900,7 +1030,7 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
                   <p>晚上一直坐到很晚，没有开大灯，只留了桌边那盏。写到这里的时候已经过了十二点，手机显示明天会降温。我想着明天要不要把那件厚外套拿出来。</p>
                   <p>其实也没什么要说的。只是今天过得还不错。</p>
                   <footer>
-                    <span>创建 08:02</span><span>·</span><span>最后修改 23:41</span><span class="sp"></span><span>Esc 返回</span>
+                    <span>创建 08:02</span><span class="sep">·</span><span>最后修改 23:41</span><span class="sp"></span><span>Esc 返回</span>
                   </footer>
                 </article>
               </div>
@@ -911,9 +1041,9 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
           <section class="screen" id="s-editor">
             <div class="listcol">
               <div class="list-head">
-                <div class="list-sub" style="margin:0 0 6px">正在编辑</div>
-                <h1 class="list-date">11月26日</h1>
-                <div class="list-sub">星期四 · 今天 3 篇</div>
+                <h1 class="masthead"><span class="mh-date">11月26日</span><span class="mh-dow">星期四</span></h1>
+                <div class="mh-rule"></div>
+                <div class="mh-meta"><span>今天 3 篇</span><span>正在编辑</span></div>
               </div>
               <div class="entries">
                 <article class="entry" aria-current="true">
@@ -992,9 +1122,9 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
                 <button class="icon-btn m-back" data-calback aria-label="返回月历" style="margin-left:-8px;margin-bottom:4px">
                   <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5L5.5 9l5.5 5.5"/></svg>
                 </button>
-                <div class="list-sub" style="margin:0 0 6px">已选日期</div>
-                <h1 class="list-date">11月26日</h1>
-                <div class="list-sub">星期四 · 3 篇</div>
+                <h1 class="masthead"><span class="mh-date">11月26日</span><span class="mh-dow">星期四</span></h1>
+                <div class="mh-rule"></div>
+                <div class="mh-meta"><span>选中日期</span><span>3 篇</span></div>
                 <button class="btn-new" data-goto="editor">
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 2.4v9.2M2.4 7h9.2"/></svg>
                   补写这一天
@@ -1188,7 +1318,7 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
             <div class="main">
               <div class="empty-center">
                 <div class="brand-hero">PageLog</div>
-                <p class="welcome-sub">YOUR LIFE, WRITTEN IN PAGES.</p>
+                <p class="welcome-sub">Your life, written in pages.</p>
                 <div class="welcome-points">
                   <div><b>按日期写</b><span>同一天可以有多篇，不合并</span></div>
                   <div><b>自动保存</b><span>停手 0.8 秒即写入本机</span></div>
