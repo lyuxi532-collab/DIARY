@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>PageLog · UI 设计稿 v0.5</title>
+<title>PageLog · UI 设计稿 v0.6</title>
 <style>
 /* ============================================================
    PageLog UI 设计稿 v0.1  —— 依据 设计规范.md v1.3 §7
@@ -232,6 +232,8 @@ button{font-family:inherit}
 .app[data-screen="kit"]      #s-kit{display:flex}
 .app[data-screen="welcome"]    #s-welcome,
 .app[data-screen="trash"]      #s-trash{display:flex}
+.app[data-screen="backup"]     #s-backup,
+.app[data-screen="import"]     #s-import{display:flex}
 
 /* 底部 Tab（仅手机） */
 .tabbar{display:none; height:56px; flex:0 0 56px; border-top:1px solid var(--border); background:var(--bg)}
@@ -589,6 +591,25 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
 .trash-actions .btn-ghost{height:30px; padding:0 10px; font-size:12.5px}
 .trash-actions .btn-ghost.danger{border-color:var(--text); font-weight:600}
 
+/* ---------- 数据管理页 ---------- */
+.info-block{border:1px solid var(--border); border-radius:8px; padding:16px 18px; margin:4px 0 24px}
+.info-block .k{font-size:12px; line-height:18px; color:var(--text-2)}
+.info-block .v{font-size:16px; line-height:26px; margin-top:2px; font-variant-numeric:tabular-nums}
+.kv{display:flex; justify-content:space-between; gap:16px; padding:5px 0; font-size:13px; line-height:20px; color:var(--text-2)}
+.kv b{color:var(--text); font-weight:500}
+.import-row{display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--border); font-size:14px; line-height:22px}
+.import-row:last-child{border-bottom:0}
+.import-row .sp{flex:1}
+.badge{font-size:12px; line-height:18px; padding:1px 8px; border-radius:999px; border:1px solid var(--border); color:var(--text-2)}
+.badge.ok{border-color:var(--text); color:var(--text); font-weight:600}
+/*
+  搜索空态：清除关键词后隐藏结果、显示空态
+*/
+#search-empty{display:none}
+.search-wrap.no-results .result,
+.search-wrap.no-results .result-tools{display:none}
+.search-wrap.no-results #search-empty{display:block}
+
 /* 手机：列表/详情单栏切换 */
 .app[data-w="mobile"]{flex-direction:column}
 .app[data-w="mobile"] .screen{flex-direction:column}
@@ -664,7 +685,7 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
 <!-- 评审外框（不属于产品 UI） -->
 <header class="review">
   <span class="rb-tag">DESIGN PREVIEW</span>
-  <span class="rb-title">PageLog · UI 设计稿 v0.5 · 依据 PRD v1.3 §7</span>
+  <span class="rb-title">PageLog · UI 设计稿 v0.6 · 依据 PRD v1.3 §7</span>
   <span class="rb-spacer"></span>
   <span class="rb-label">界面</span>
   <div class="seg" id="screen-tabs">
@@ -679,6 +700,8 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
     <button data-s="kit">组件</button>
     <button data-s="welcome">欢迎</button>
     <button data-s="trash">回收站</button>
+    <button data-s="backup">备份恢复</button>
+    <button data-s="import">导入</button>
   </div>
   <span class="rb-label">设备</span>
   <div class="seg" id="device-tabs">
@@ -1088,6 +1111,12 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
                       <p class="s">下午三点，<mark>咖啡</mark>凉了，我才想起还没吃午饭。</p>
                     </div>
                   </div>
+
+                  <div class="no-result" id="search-empty">
+                    <svg class="il" width="200" height="150" aria-hidden="true"><use href="#il-desk"/></svg>
+                    <h3>输入关键词开始搜索</h3>
+                    <p>可以搜标题、正文，也可以直接找某个日期。</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1116,10 +1145,10 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
 
                   <div class="set-group">
                     <h2>数据管理</h2>
-                    <div class="set-row"><span class="label">备份</span><span class="value">昨天 23:10</span></div>
-                    <div class="set-row"><span class="label">恢复</span><span class="value">从备份文件…</span></div>
-                    <div class="set-row"><span class="label">导出</span><span class="value">Markdown / JSON</span></div>
-                    <div class="set-row"><span class="label">导入</span><span class="value">Markdown 文件夹</span></div>
+                    <div class="set-row" data-goto="backup"><span class="label">备份</span><span class="value">昨天 23:10</span></div>
+                    <div class="set-row" data-goto="backup"><span class="label">恢复</span><span class="value">从备份文件…</span></div>
+                    <div class="set-row" data-goto="backup"><span class="label">导出</span><span class="value">Markdown / JSON</span></div>
+                    <div class="set-row" data-goto="import"><span class="label">导入</span><span class="value">Markdown 文件夹</span></div>
                     <div class="set-row" data-goto="trash"><span class="label">回收站</span><span class="value">2 篇 · 保留 30 天</span></div>
                     <div class="set-row"><span class="label">数据位置<span class="desc">C:\Users\Liu\AppData\Roaming\PageLog</span></span><span class="value">1.2 GB</span></div>
                     <div class="set-row danger"><span class="label">清空回收站<span class="desc">将永久删除这 2 篇日记及其图片，无法撤销。</span></span></div>
@@ -1212,6 +1241,84 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
                   </div>
 
                   <p class="set-note" style="margin-top:24px">删除只是标记，附件在此期间不会失效。清空后不可撤销。</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+
+          <!-- ============ 备份与恢复 ============ -->
+          <section class="screen no-list" id="s-backup">
+            <div class="main">
+              <div class="scroll">
+                <div class="settings" style="max-width:720px">
+                  <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px">
+                    <button class="icon-btn" data-goto="settings" aria-label="返回设置">
+                      <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5L5.5 9l5.5 5.5"/></svg>
+                    </button>
+                    <h1 style="margin:0">备份与恢复</h1>
+                  </div>
+                  <p class="set-note" style="margin-bottom:20px">备份包包含日记结构、标签、附件与 manifest（含 schema 版本和每张图片的校验值）。恢复前会先校验版本与完整性。</p>
+
+                  <div class="info-block">
+                    <div class="k">上次备份</div>
+                    <div class="v">昨天 23:10 · 42.6 MB</div>
+                    <div class="kv" style="margin-top:8px"><span>日记 312 篇</span><span>图片 318 张</span></div>
+                  </div>
+
+                  <div class="set-group">
+                    <h2>备份</h2>
+                    <div class="set-row"><span class="label">立即备份<span class="desc">打包到本地，不经过网络</span></span><span class="value">›</span></div>
+                    <div class="set-row" data-layer="restore"><span class="label">从备份文件恢复<span class="desc">先校验，再整体替换</span></span><span class="value">›</span></div>
+                  </div>
+
+                  <div class="set-group">
+                    <h2>导出</h2>
+                    <div class="set-row"><span class="label">Markdown<span class="desc">每篇一个 .md，图片放同目录</span></span><span class="value">›</span></div>
+                    <div class="set-row"><span class="label">JSON<span class="desc">含元数据，可再导入</span></span><span class="value">›</span></div>
+                  </div>
+
+                  <div class="set-group">
+                    <h2>位置</h2>
+                    <div class="set-row"><span class="label">备份默认位置<span class="desc">C:\Users\Liu\Documents\PageLog\Backups</span></span><span class="value">打开</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 导入 ============ -->
+          <section class="screen no-list" id="s-import">
+            <div class="main">
+              <div class="scroll">
+                <div class="settings" style="max-width:720px">
+                  <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px">
+                    <button class="icon-btn" data-goto="settings" aria-label="返回设置">
+                      <svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5L5.5 9l5.5 5.5"/></svg>
+                    </button>
+                    <h1 style="margin:0">导入</h1>
+                  </div>
+                  <p class="set-note" style="margin-bottom:16px">支持 Markdown 文件夹与 PageLog 的 JSON 备份。导入前会先生成报告，确认后才写入。</p>
+
+                  <div class="info-block">
+                    <div class="k">已选择</div>
+                    <div class="v">D:\日记备份\2024-2025</div>
+                    <div class="kv" style="margin-top:8px"><span>文件 46 个</span><span>可导入 <b>44 篇</b></span><span>跳过 2 个</span></div>
+                  </div>
+
+                  <div class="set-group">
+                    <h2>预检报告</h2>
+                    <div class="import-row"><span>2024-03-02 散步.md</span><span class="sp"></span><span class="badge ok">可导入</span></div>
+                    <div class="import-row"><span>2024-03-05 无题.md</span><span class="sp"></span><span class="badge ok">可导入</span></div>
+                    <div class="import-row"><span>草稿_未命名.md</span><span class="sp"></span><span class="badge">跳过 · 文件名无日期</span></div>
+                    <div class="import-row"><span>笔记副本.md</span><span class="sp"></span><span class="badge">跳过 · 编码不是 UTF-8</span></div>
+                  </div>
+
+                  <p class="set-note" style="margin-bottom:20px">导入会逐篇创建新日记并保留原日期；中途取消不会留下半成品。</p>
+                  <div style="display:flex; gap:10px">
+                    <button class="btn-primary">导入 44 篇</button>
+                    <button class="btn-ghost2">重新选择</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1410,6 +1517,24 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
           </div>
         </div>
 
+
+        <div class="layer" id="layer-restore">
+          <div class="scrim" data-close></div>
+          <div class="dialog" role="dialog" aria-modal="true" style="width:min(400px, calc(100% - 40px))">
+            <h3>从备份恢复？</h3>
+            <p style="margin-bottom:16px">备份包校验通过，可以恢复。</p>
+            <div class="kv"><span>备份时间</span><b>2026-11-25 23:10</b></div>
+            <div class="kv"><span>应用版本</span><b>0.6 → 当前 0.6</b></div>
+            <div class="kv"><span>内容</span><b>312 篇日记 · 318 张图片</b></div>
+            <div class="kv" style="margin-bottom:20px"><span>校验</span><b>sha256 全部通过</b></div>
+            <p style="margin:0 0 20px">恢复会先写入临时库，校验通过后整体替换。当前数据会被覆盖，建议先做一次备份。</p>
+            <div class="dialog-actions">
+              <button class="btn btn-ghost2" data-close>取消</button>
+              <button class="btn btn-danger" data-close>开始恢复</button>
+            </div>
+          </div>
+        </div>
+
         <div class="layer plain" id="layer-undo">
           <div class="snackbar">
             <span>已移入「最近删除」</span>
@@ -1436,7 +1561,7 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
   const wrap   = document.querySelector('.device-wrap');
   const hint   = document.getElementById('hint');
 
-  const NO_LIST = ['archive','search','settings','kit','welcome','trash'];
+  const NO_LIST = ['archive','search','settings','kit','welcome','trash','backup','import'];
 
   // 设备目录：尺寸取各机型逻辑分辨率（pt / dp），与机身装饰一起决定画布
   const MODELS = {
@@ -1575,7 +1700,7 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
 
 
   // ---- 浮层：菜单 / 删除确认 / 日期 sheet / 撤销条 ----
-  const LAYER_IDS = ['layer-more','layer-delete','layer-date','layer-undo'];
+  const LAYER_IDS = ['layer-more','layer-delete','layer-date','layer-undo','layer-restore'];
   function closeLayers(){ LAYER_IDS.forEach(id => document.getElementById(id).classList.remove('on')); }
   function openLayer(id){ closeLayers(); document.getElementById(id).classList.add('on'); }
 
@@ -1610,6 +1735,27 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
     g.innerHTML = html;
   })();
 
+
+  // ---- 搜索：清除关键词 → 空态
+  app.addEventListener('click', e => {
+    if(e.target.closest('[aria-label="清除关键词"]')){
+      const wrap = e.target.closest('.search-wrap');
+      const input = wrap.querySelector('input');
+      if(input) input.value = '';
+      wrap.classList.add('no-results');
+    }
+  }, true);
+
+  // ---- 保存状态变体：?save=failed|saving
+  const saveMode = new URLSearchParams(location.search).get('save');
+  if(saveMode){
+    const el = document.querySelector('#s-editor .save');
+    if(el){
+      el.classList.toggle('warn', saveMode !== 'saved');
+      el.innerHTML = '<span class="dot"></span>' + (saveMode === 'failed' ? '保存失败 · 重试' : '保存中…');
+    }
+  }
+
   window.addEventListener('resize', fit);
 
   // 支持 ?m=iphone15&s=reader 直接定位，便于截图与分享
@@ -1618,6 +1764,10 @@ mark{background:#EDEDED; color:var(--text); font-weight:600; padding:0 1px; bord
   if(q.get('s')) state.s = q.get('s');
   state.detail = (NO_LIST.includes(state.s) || state.s === 'reader' || state.s === 'editor') ? '1' : '0';
   if(q.get('layer')) setTimeout(() => openLayer('layer-' + q.get('layer')), 0);
+  if(q.get('empty')){
+    document.querySelector('.search-wrap').classList.add('no-results');
+    document.querySelector('.search-field input').value = '';
+  }
   render();
 })();
 </script>
