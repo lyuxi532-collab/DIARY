@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>页痕 · 主屏测试</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#EDEDED;font-family:"Inter","PingFang SC","Microsoft YaHei",sans-serif;color:#111;padding:28px 34px}
+  h1{font-size:19px;font-weight:700;margin:0 0 4px}
+  p.sub{margin:0 0 22px;font-size:12px;color:#666}
+  .row{display:flex;gap:40px;align-items:flex-start}
+
+  /* 手机 */
+  .phone{width:372px;height:748px;border-radius:52px;background:#0B0B0B;padding:12px;flex:0 0 auto}
+  .screen{width:100%;height:100%;border-radius:42px;overflow:hidden;position:relative;
+          background:linear-gradient(160deg,#F7F5F2 0%,#EDE9E3 46%,#DFDBD4 100%)}
+  .status{display:flex;justify-content:space-between;padding:16px 26px 0;font-size:13px;font-weight:600;color:#111}
+  .wall-label{position:absolute;left:0;right:0;top:96px;text-align:center;font-size:11px;color:#8C8782;letter-spacing:.16em}
+  .apps{position:absolute;left:26px;right:26px;top:128px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px 18px}
+  .app{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .tile{width:60px;height:60px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+        font-size:22px;font-weight:700;color:#fff}
+  .cap{font-size:9.5px;color:#5D5852;white-space:nowrap}
+  .ours{outline:2px solid #111;outline-offset:4px;border-radius:14px}
+  .dock{position:absolute;left:22px;right:22px;bottom:22px;height:84px;border-radius:26px;
+        background:rgba(255,255,255,.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:space-around;padding:0 14px}
+  .dock .tile{width:56px;height:56px}
+
+  /* 候选 */
+  .cands{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;flex:1}
+  .cand{background:#fff;border:1px solid #E5E5E5;border-radius:12px;padding:14px;display:flex;gap:14px;align-items:center}
+  .cand .ico{width:64px;height:64px;border-radius:14px;flex:0 0 64px;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+  .cand .txt{min-width:0}
+  .cand b{display:block;font-size:12.5px;margin-bottom:2px}
+  .cand span{font-size:11px;line-height:16px;color:#666;display:block}
+  .small{display:flex;gap:8px;margin-top:7px;align-items:flex-end}
+  .small svg{border-radius:5px;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+</style></head>
+<body>
+<h1>主屏测试</h1>
+<p class="sub">左：按 60px 真尺寸放进主屏（四个候选轮流占位，带黑框）。右：四个候选与 29px 通知栏尺寸。</p>
+
+<div class="row">
+  <div class="phone">
+    <div class="screen">
+      <div class="status"><span>9:41</span><span>▲ ● ▮</span></div>
+      <div class="wall-label">9月 · 星期三</div>
+      <div class="apps" id="apps"></div>
+      <div class="dock">
+        <div class="tile" style="background:#3B7BF6">✆</div>
+        <div class="tile" style="background:#2FBF71">✉</div>
+        <div class="tile" style="background:#F0A03C">◎</div>
+        <div class="tile" style="background:#8C8C8C">♪</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cands" id="cands"></div>
+</div>
+
+<script>
+const P = '#111', W = '#fff';
+
+function pageIcon(bg, page, border, corner, fold, radius){
+  const X0=44,Y0=44,X1=980,Y1=980,r=radius;
+  let d;
+  if(corner==='tr') d=`M${X0+r} ${Y0} H${X1-fold} L${X1} ${Y0+fold} V${Y1-r} A${r} ${r} 0 0 1 ${X1-r} ${Y1} H${X0+r} A${r} ${r} 0 0 1 ${X0} ${Y1-r} V${Y0+r} A${r} ${r} 0 0 1 ${X0+r} ${Y0} Z`;
+  else d=`M${X0+r} ${Y0} H${X1-r} A${r} ${r} 0 0 1 ${X1} ${Y0+r} V${Y1-r} A${r} ${r} 0 0 1 ${X1-r} ${Y1} H${X0+r} A${r} ${r} 0 0 1 ${X0} ${Y1-r} V${Y0+r} A${r} ${r} 0 0 1 ${X0+r} ${Y0} Z`;
+  const flap = corner==='tr' ? `<path d="M${X1-fold} ${Y0} L${X1} ${Y0+fold} L${X1-fold} ${Y0+fold} Z" fill="${bg}" stroke="${page==='#fff'?'#111':'#fff'}" stroke-width="18" stroke-linejoin="round"/>` : '';
+  return `<rect width="1024" height="1024" fill="${bg}"/>`
+    + `<path d="${d}" fill="${page}" ${border?`stroke="#111" stroke-width="${border}" stroke-linejoin="round"`:''}/>`
+    + flap;
+}
+
+const glyph = (ch, color, size=600) =>
+  `<text x="512" y="720" font-size="${size}" text-anchor="middle" fill="${color}" font-family="Songti SC, Noto Serif SC, SimSun, serif" font-weight="700">${ch}</text>`;
+
+const CANDS = [
+  { id:'A', name:'A · 黑底白「页」', why:'汉字做轮廓，最跳', svg:`<rect width="1024" height="1024" fill="#111"/>` + glyph('页', '#fff', 620) },
+  { id:'B', name:'B · 白页折角（02）', why:'最像 Notion，纸感强', svg: pageIcon('#fff','#fff',20,'tr',220,190) },
+  { id:'C', name:'C · 黑章', why:'像盖在纸上的私印', svg:`<rect width="1024" height="1024" fill="#111"/>` +
+      `<rect x="70" y="70" width="884" height="884" rx="140" fill="none" stroke="#fff" stroke-width="26"/>` + glyph('页','#fff',520) },
+  { id:'D', name:'D · 黑页白边翻折（16）', why:'重量最足，远看最清楚', svg:`<rect width="1024" height="1024" fill="#fff"/>` +
+      `<path d="M234 44 H716 L980 308 V980 H234 A190 190 0 0 1 44 790 V234 A190 190 0 0 1 234 44 Z" fill="#111" stroke="#111" stroke-width="20"/>` +
+      `<path d="M716 44 L980 308 L716 308 Z" fill="#fff" stroke="#fff" stroke-width="18" stroke-linejoin="round"/>` }
+];
+
+// 主屏：把四个候选插进格子
+const grid = [];
+const others = [
+  ['#2FBF71','微'],['#3B7BF6','相'],['#F0A03C','备'],['#E75A5A','日'],
+  ['#7A6CF0','邮'],['#2AB3C0','图'],['#C9C4BC','笔'],['#111','音'],
+  [null,null,null,null],          // 候选占位 ×4（第二行）
+  ['#5B8DEF','☰'],['#EDEDED','⌘'],['#8E8E93','◔'],['#D9D2C7','◇']
+];
+// 四个候选放在第一行，其余填灰块
+let html = '';
+CANDS.forEach(c => {
+  html += `<div class="app"><div class="tile ours" style="padding:0;overflow:hidden">${svgTile(c.svg)}</div><div class="cap">${c.id} 页痕</div></div>`;
+});
+[['#2FBF71','微'],['#3B7BF6','相'],['#F0A03C','备'],['#E75A5A','日'],
+ ['#7A6CF0','邮'],['#2AB3C0','图'],['#C9C4BC','笔'],['#111','音'],
+ ['#5B8DEF','☰'],['#E9E5DF','◦'],['#8E8E93','◔'],['#D9D2C7','◇']].forEach(([bg,ch]) => {
+  html += `<div class="app"><div class="tile" style="background:${bg};${ch==='◦'?'color:#B9B3AA':''}">${ch}</div><div class="cap"> </div></div>`;
+});
+document.getElementById('apps').innerHTML = html;
+
+function svgTile(inner){
+  return `<svg viewBox="0 0 1024 1024" width="60" height="60" style="display:block">${inner}</svg>`;
+}
+
+document.getElementById('cands').innerHTML = CANDS.map(c => `
+  <div class="cand">
+    <div class="ico" style="overflow:hidden">${svgTile(c.svg)}</div>
+    <div class="txt">
+      <b>${c.name}</b><span>${c.why}</span>
+      <div class="small">
+        <svg width="60" height="60" viewBox="0 0 1024 1024">${c.svg}</svg>
+        <svg width="29" height="29" viewBox="0 0 1024 1024">${c.svg}</svg>
+      </div>
+    </div>
+  </div>`).join('');
+</script>
+</body></html>
