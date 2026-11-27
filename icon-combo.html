@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>页痕 · 折角 + 中间元素</title>
+<style>
+  body{margin:0;background:#F2F2F2;font-family:"Inter","PingFang SC","Microsoft YaHei",sans-serif;color:#111;padding:36px 44px}
+  h1{font-size:20px;font-weight:700;margin:0 0 6px}
+  p.sub{margin:0 0 26px;font-size:13px;color:#666}
+  .grid{display:flex;gap:32px;align-items:flex-start}
+  .card{background:#fff;border:1px solid #E5E5E5;border-radius:14px;padding:20px;width:280px}
+  .big{width:100%;aspect-ratio:1;border-radius:22%;display:block}
+  .sizes{display:flex;align-items:flex-end;gap:14px;margin-top:16px}
+  .sizes svg{border-radius:22%;display:block}
+  .name{font-size:13.5px;font-weight:600;margin:14px 0 4px}
+  .why{font-size:12px;line-height:18px;color:#666;margin:0}
+  .tag{display:inline-block;font-size:11px;color:#666;border:1px solid #E0E0E0;border-radius:999px;padding:2px 8px;margin-bottom:9px}
+  .rec{outline:2px solid #111;outline-offset:2px}
+</style></head>
+<body>
+<h1>折角 + 中间元素：C 的痕、D 的线</h1>
+<p class="sub">同一枚折角，中间分别加「一道痕」「页边线」，看 29px 时是加分还是糊成一片。</p>
+
+<div class="grid">
+
+  <div class="card">
+    <span class="tag">基准 · A2</span>
+    <svg class="big" viewBox="0 0 1024 1024">
+      <rect width="1024" height="1024" fill="#111"/>
+      <path d="M1024 0 V226 H798 Z" fill="#fff"/>
+      <path d="M798 226 H1024" stroke="#111" stroke-width="10" opacity=".22"/>
+    </svg>
+    <div class="sizes">
+      <svg width="110" height="110" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><path d="M1024 0 V226 H798 Z" fill="#fff"/><path d="M798 226 H1024" stroke="#111" stroke-width="10" opacity=".22"/></svg>
+      <svg width="60" height="60" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><path d="M1024 0 V226 H798 Z" fill="#fff"/></svg>
+      <svg width="29" height="29" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><path d="M1024 0 V226 H798 Z" fill="#fff"/></svg>
+    </div>
+    <p class="name">只有折角</p>
+    <p class="why">29px 时是一枚清楚的「翻角方块」。留白最多，最像成品。</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">A2 + C · 一道痕</span>
+    <svg class="big" viewBox="0 0 1024 1024">
+      <rect width="1024" height="1024" fill="#111"/>
+      <path d="M1024 0 V226 H798 Z" fill="#fff"/>
+      <path d="M798 226 H1024" stroke="#111" stroke-width="10" opacity=".22"/>
+      <path d="M300 760 C 350 690, 430 610, 520 520" stroke="#fff" stroke-width="44" stroke-linecap="round" fill="none"/>
+    </svg>
+    <div class="sizes">
+      <svg width="110" height="110" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><path d="M1024 0 V226 H798 Z" fill="#fff"/><path d="M798 226 H1024" stroke="#111" stroke-width="10" opacity=".22"/><path d="M300 760 C 350 690, 430 610, 520 520" stroke="#fff" stroke-width="44" stroke-linecap="round" fill="none"/></svg>
+      <svg width="60" height="60" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><path d="M1024 0 V226 H798 Z" fill="#fff"/><path d="M300 760 C 350 690, 430 610, 520 520" stroke="#fff" stroke-width="44" stroke-linecap="round" fill="none"/></svg>
+      <svg width="29" height="29" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><path d="M1024 0 V226 H798 Z" fill="#fff"/><path d="M300 760 C 350 690, 430 610, 520 520" stroke="#fff" stroke-width="44" stroke-linecap="round" fill="none"/></svg>
+    </div>
+    <p class="name">折角 + 痕</p>
+    <p class="why">「页」与「痕」都在。60px 有故事；29px 两条对角线打架，变成一团白点。</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">A2 + D · 页边线</span>
+    <svg class="big" viewBox="0 0 1024 1024">
+      <rect width="1024" height="1024" fill="#111"/>
+      <path d="M1024 0 V226 H798 Z" fill="#fff"/>
+      <path d="M798 226 H1024" stroke="#111" stroke-width="10" opacity=".22"/>
+      <path d="M300 400 V780" stroke="#fff" stroke-width="26" stroke-linecap="round"/>
+      <path d="M420 470 H700 M420 590 H700 M420 710 H600" stroke="#fff" stroke-width="26" stroke-linecap="round"/>
+    </svg>
+    <div class="sizes">
+      <svg width="110" height="110" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><path d="M1024 0 V226 H798 Z" fill="#fff"/><path d="M798 226 H1024" stroke="#111" stroke-width="10" opacity=".22"/><path d="M300 400 V780" stroke="#fff" stroke-width="26" stroke-linecap="round"/><path d="M420 470 H700 M420 590 H700 M420 710 H600" stroke="#fff" stroke-width="26" stroke-linecap="round"/></svg>
+      <svg width="60" height="60" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><path d="M1024 0 V226 H798 Z" fill="#fff"/><path d="M798 226 H1024" stroke="#111" stroke-width="10" opacity=".22"/><path d="M300 400 V780" stroke="#fff" stroke-width="26" stroke-linecap="round"/><path d="M420 470 H700 M420 590 H700 M420 710 H600" stroke="#fff" stroke-width="26" stroke-linecap="round"/></svg>
+      <svg width="29" height="29" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><path d="M1024 0 V226 H798 Z" fill="#fff"/><path d="M798 226 H1024" stroke="#111" stroke-width="10" opacity=".22"/><path d="M300 400 V780" stroke="#fff" stroke-width="26" stroke-linecap="round"/><path d="M420 470 H700 M420 590 H700 M420 710 H600" stroke="#fff" stroke-width="26" stroke-linecap="round"/></svg>
+    </div>
+    <p class="name">折角 + 线</p>
+    <p class="why">最像「一页写了字的纸」。60px 好看，但 29px 只剩灰糊，且有列表图标的既视感。</p>
+  </div>
+
+  <div class="card rec">
+    <span class="tag">A2 + C · 痕收短</span>
+    <svg class="big" viewBox="0 0 1024 1024">
+      <rect width="1024" height="1024" fill="#111"/>
+      <path d="M1024 0 V226 H798 Z" fill="#fff"/>
+      <path d="M798 226 H1024" stroke="#111" stroke-width="10" opacity=".22"/>
+      <path d="M380 700 L560 520" stroke="#fff" stroke-width="52" stroke-linecap="round"/>
+    </svg>
+    <div class="sizes">
+      <svg width="110" height="110" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><path d="M1024 0 V226 H798 Z" fill="#fff"/><path d="M798 226 H1024" stroke="#111" stroke-width="10" opacity=".22"/><path d="M380 700 L560 520" stroke="#fff" stroke-width="52" stroke-linecap="round"/></svg>
+      <svg width="60" height="60" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><path d="M1024 0 V226 H798 Z" fill="#fff"/><path d="M380 700 L560 520" stroke="#fff" stroke-width="52" stroke-linecap="round"/></svg>
+      <svg width="29" height="29" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><path d="M1024 0 V226 H798 Z" fill="#fff"/><path d="M380 700 L560 520" stroke="#fff" stroke-width="52" stroke-linecap="round"/></svg>
+    </div>
+    <p class="name">折角 + 短痕（短、粗、不碰折角）</p>
+    <p class="why">痕与折角形成一条虚线感，29px 仍能读出「斜杠 + 折角」两个元素。我的推荐。</p>
+  </div>
+
+</div>
+</body></html>
