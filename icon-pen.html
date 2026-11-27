@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>页痕 · 钢笔方向 10 稿</title>
+<style>
+  body{margin:0;background:#F2F2F2;font-family:"Inter","PingFang SC","Microsoft YaHei",sans-serif;color:#111;padding:32px 40px}
+  h1{font-size:20px;font-weight:700;margin:0 0 4px}
+  p.sub{margin:0 0 24px;font-size:12.5px;color:#666}
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+  .card{background:#fff;border:1px solid #E5E5E5;border-radius:12px;padding:16px}
+  .big{width:100%;aspect-ratio:1;border-radius:22%;display:block}
+  .sizes{display:flex;align-items:flex-end;gap:10px;margin-top:12px}
+  .sizes svg{border-radius:22%;display:block}
+  .num{font-size:10.5px;color:#999;letter-spacing:.08em}
+  .name{font-size:13px;font-weight:600;margin:6px 0 2px}
+  .why{font-size:11.5px;line-height:16px;color:#666;margin:0}
+</style></head>
+<body>
+<h1>钢笔方向 · 10 稿</h1>
+<p class="sub">同一个 24 网格比例、同一描边逻辑；每稿都给 1024 / 60 / 29 三个尺寸——小尺寸是唯一诚实的评审。</p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- 1 笔尖描边 -->
+  <symbol id="nib-outline" viewBox="0 0 1024 1024">
+    <path d="M434 206 C 436 300 394 424 374 560 C 358 670 432 800 512 862 C 592 800 666 670 650 560 C 630 424 588 300 590 206 Z"
+          fill="none" stroke="#fff" stroke-width="30" stroke-linejoin="round"/>
+    <path d="M512 470 V650" stroke="#fff" stroke-width="26" stroke-linecap="round"/>
+    <circle cx="512" cy="420" r="38" fill="none" stroke="#fff" stroke-width="26"/>
+  </symbol>
+  <!-- 2 笔尖实心 -->
+  <symbol id="nib-solid" viewBox="0 0 1024 1024">
+    <path d="M434 206 C 436 300 394 424 374 560 C 358 670 432 800 512 862 C 592 800 666 670 650 560 C 630 424 588 300 590 206 Z" fill="#fff"/>
+    <path d="M512 470 V660" stroke="#111" stroke-width="26" stroke-linecap="round"/>
+    <circle cx="512" cy="418" r="40" fill="#111"/>
+  </symbol>
+  <!-- 3 笔尖 + 墨滴 -->
+  <symbol id="nib-drop" viewBox="0 0 1024 1024">
+    <path d="M462 236 C 464 320 428 430 410 552 C 396 648 458 760 526 812 C 594 760 658 648 644 552 C 626 430 590 320 592 236 Z"
+          fill="none" stroke="#fff" stroke-width="30" stroke-linejoin="round"/>
+    <path d="M526 470 V610" stroke="#fff" stroke-width="24" stroke-linecap="round"/>
+    <path d="M742 640 C 782 700 808 742 808 782 A 66 66 0 0 1 676 782 C 676 742 702 700 742 640 Z" fill="#fff"/>
+  </symbol>
+  <!-- 4 笔尖 + 正在写的线 -->
+  <symbol id="nib-line" viewBox="0 0 1024 1024">
+    <path d="M462 190 C 464 286 428 396 410 520 C 396 620 458 730 526 782 C 594 730 656 620 642 520 C 624 396 588 286 590 190 Z"
+          fill="none" stroke="#fff" stroke-width="30" stroke-linejoin="round"/>
+    <path d="M526 780 V560" stroke="#fff" stroke-width="24" stroke-linecap="round"/>
+    <path d="M300 860 H724" stroke="#fff" stroke-width="30" stroke-linecap="round"/>
+  </symbol>
+  <!-- 5 斜放钢笔 -->
+  <symbol id="pen-diagonal" viewBox="0 0 1024 1024">
+    <g transform="rotate(42 512 512)">
+      <rect x="466" y="150" width="92" height="440" rx="46" fill="#fff"/>
+      <rect x="466" y="590" width="92" height="34" fill="#111"/>
+      <path d="M466 624 H558 L512 800 Z" fill="#fff"/>
+      <path d="M466 250 h92" stroke="#111" stroke-width="18"/>
+    </g>
+  </symbol>
+  <!-- 6 斜放钢笔 + 折角 -->
+  <symbol id="pen-fold" viewBox="0 0 1024 1024">
+    <path d="M1024 0 V210 H814 Z" fill="#fff"/>
+    <g transform="rotate(42 512 540)">
+      <rect x="470" y="210" width="84" height="400" rx="42" fill="#fff"/>
+      <rect x="470" y="610" width="84" height="30" fill="#111"/>
+      <path d="M470 640 H554 L512 796 Z" fill="#fff"/>
+    </g>
+  </symbol>
+  <!-- 7 一笔痕（锥形笔触） -->
+  <symbol id="stroke-taper" viewBox="0 0 1024 1024">
+    <path d="M286 786 C 350 720, 430 690, 500 626 C 586 546, 668 420, 752 268 L 800 330 C 706 500, 612 626, 520 706 C 452 766, 372 810, 300 838 Z" fill="#fff"/>
+  </symbol>
+  <!-- 8 书法横画 -->
+  <symbol id="stroke-horizontal" viewBox="0 0 1024 1024">
+    <path d="M226 604 C 300 546, 430 522, 570 528 C 680 534, 748 556, 806 588 C 736 630, 636 648, 508 646 C 396 644, 288 632, 226 604 Z" fill="#fff"/>
+  </symbol>
+  <!-- 9 白底黑笔尖（反色） -->
+  <symbol id="nib-inverse" viewBox="0 0 1024 1024">
+    <rect width="1024" height="1024" fill="#fff"/>
+    <path d="M434 206 C 436 300 394 424 374 560 C 358 670 432 800 512 862 C 592 800 666 670 650 560 C 630 424 588 300 590 206 Z"
+          fill="none" stroke="#111" stroke-width="34" stroke-linejoin="round"/>
+    <path d="M512 470 V650" stroke="#111" stroke-width="30" stroke-linecap="round"/>
+    <circle cx="512" cy="420" r="40" fill="none" stroke="#111" stroke-width="30"/>
+  </symbol>
+  <!-- 10 笔尖 + 折角 -->
+  <symbol id="nib-fold" viewBox="0 0 1024 1024">
+    <path d="M1024 0 V210 H814 Z" fill="#fff"/>
+    <path d="M400 300 C 402 388 364 496 346 610 C 332 706 396 812 466 862 C 536 812 600 706 586 610 C 568 496 532 388 534 300 Z"
+          fill="none" stroke="#fff" stroke-width="34" stroke-linejoin="round"/>
+    <path d="M466 556 V700" stroke="#fff" stroke-width="26" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div class="grid">
+
+  <div class="card">
+    <svg class="big" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#nib-outline"/></svg>
+    <div class="sizes">
+      <svg width="86" height="86" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#nib-outline"/></svg>
+      <svg width="60" height="60" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#nib-outline"/></svg>
+      <svg width="29" height="29" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#nib-outline"/></svg>
+    </div>
+    <div class="num">01</div><div class="name">笔尖 · 描边</div>
+    <p class="why">最标准的钢笔尖：中线 + 呼吸孔。文化上零歧义，但描边在 29px 会变细。</p>
+  </div>
+
+  <div class="card">
+    <svg class="big" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#nib-solid"/></svg>
+    <div class="sizes">
+      <svg width="86" height="86" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#nib-solid"/></svg>
+      <svg width="60" height="60" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#nib-solid"/></svg>
+      <svg width="29" height="29" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#nib-solid"/></svg>
+    </div>
+    <div class="num">02</div><div class="name">笔尖 · 实心</div>
+    <p class="why">反过来做：白笔尖压在黑底上，镂空出墨槽。29px 轮廓最结实，是我目前最看好的一稿。</p>
+  </div>
+
+  <div class="card">
+    <svg class="big" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#nib-drop"/></svg>
+    <div class="sizes">
+      <svg width="86" height="86" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#nib-drop"/></svg>
+      <svg width="60" height="60" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#nib-drop"/></svg>
+      <svg width="29" height="29" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#nib-drop"/></svg>
+    </div>
+    <div class="num">03</div><div class="name">笔尖 + 墨滴</div>
+    <p class="why">多一个墨滴就有了“正在写”的时间感。但 29px 两团白，会读成感叹号。</p>
+  </div>
+
+  <div class="card">
+    <svg class="big" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#nib-line"/></svg>
+    <div class="sizes">
+      <svg width="86" height="86" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#nib-line"/></svg>
+      <svg width="60" height="60" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#nib-line"/></svg>
+      <svg width="29" height="29" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#nib-line"/></svg>
+    </div>
+    <div class="num">04</div><div class="name">笔尖正在写</div>
+    <p class="why">笔尖压着一条线，动作感最强。29px 时线和笔尖会粘在一起，需要再拉大间距。</p>
+  </div>
+
+  <div class="card">
+    <svg class="big" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#pen-diagonal"/></svg>
+    <div class="sizes">
+      <svg width="86" height="86" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#pen-diagonal"/></svg>
+      <svg width="60" height="60" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#pen-diagonal"/></svg>
+      <svg width="29" height="29" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#pen-diagonal"/></svg>
+    </div>
+    <div class="num">05</div><div class="name">斜放钢笔</div>
+    <p class="why">整支笔，最直白。缺点是 29px 时像一支温度计或口红的剪影。</p>
+  </div>
+
+  <div class="card">
+    <svg class="big" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#pen-fold"/></svg>
+    <div class="sizes">
+      <svg width="86" height="86" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#pen-fold"/></svg>
+      <svg width="60" height="60" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#pen-fold"/></svg>
+      <svg width="29" height="29" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#pen-fold"/></svg>
+    </div>
+    <div class="num">06</div><div class="name">钢笔 + 折角</div>
+    <p class="why">把“页”和“笔”都塞进去。60px 叙事完整，29px 两个元素互相削弱。</p>
+  </div>
+
+  <div class="card">
+    <svg class="big" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#stroke-taper"/></svg>
+    <div class="sizes">
+      <svg width="86" height="86" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#stroke-taper"/></svg>
+      <svg width="60" height="60" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#stroke-taper"/></svg>
+      <svg width="29" height="29" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#stroke-taper"/></svg>
+    </div>
+    <div class="num">07</div><div class="name">一笔痕</div>
+    <p class="why">有起笔重、收笔轻的笔锋，最像手写。但抽象，第一眼不知道是什么。</p>
+  </div>
+
+  <div class="card">
+    <svg class="big" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#stroke-horizontal"/></svg>
+    <div class="sizes">
+      <svg width="86" height="86" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#stroke-horizontal"/></svg>
+      <svg width="60" height="60" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#stroke-horizontal"/></svg>
+      <svg width="29" height="29" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#stroke-horizontal"/></svg>
+    </div>
+    <div class="num">08</div><div class="name">书法横</div>
+    <p class="why">一笔横，最中式、最有“落笔”的意味。29px 是一条干净的线，但会被读成“减号”。</p>
+  </div>
+
+  <div class="card">
+    <svg class="big" viewBox="0 0 1024 1024"><use href="#nib-inverse"/></svg>
+    <div class="sizes">
+      <svg width="86" height="86" viewBox="0 0 1024 1024"><use href="#nib-inverse"/></svg>
+      <svg width="60" height="60" viewBox="0 0 1024 1024"><use href="#nib-inverse"/></svg>
+      <svg width="29" height="29" viewBox="0 0 1024 1024"><use href="#nib-inverse"/></svg>
+    </div>
+    <div class="num">09</div><div class="name">反色：白底黑笔尖</div>
+    <p class="why">和整屏“白纸黑字”同源，放在浅色壁纸上更安静。缺点：深色壁纸上会消失。</p>
+  </div>
+
+  <div class="card">
+    <svg class="big" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#nib-fold"/></svg>
+    <div class="sizes">
+      <svg width="86" height="86" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#nib-fold"/></svg>
+      <svg width="60" height="60" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#nib-fold"/></svg>
+      <svg width="29" height="29" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><use href="#nib-fold"/></svg>
+    </div>
+    <div class="num">10</div><div class="name">笔尖 + 折角（小）</div>
+    <p class="why">折角收到 20%，给笔尖让位。比 06 平衡，29px 仍能看出“页角 + 尖”。</p>
+  </div>
+
+</div>
+</body></html>
