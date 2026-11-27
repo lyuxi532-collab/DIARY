@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>页痕 · 折角细调</title>
+<style>
+  body{margin:0;background:#F2F2F2;font-family:"Inter","PingFang SC","Microsoft YaHei",sans-serif;color:#111;padding:40px 48px}
+  h1{font-size:21px;font-weight:700;margin:0 0 6px}
+  p.sub{margin:0 0 30px;font-size:13px;color:#666}
+  .grid{display:flex;gap:40px;align-items:flex-start}
+  .card{background:#fff;border:1px solid #E5E5E5;border-radius:14px;padding:22px;width:300px}
+  .big{width:100%;aspect-ratio:1;border-radius:22%;display:block}
+  .sizes{display:flex;align-items:flex-end;gap:16px;margin-top:18px}
+  .sizes svg{border-radius:22%;display:block}
+  .name{font-size:14px;font-weight:600;margin:16px 0 4px}
+  .why{font-size:12px;line-height:18px;color:#666;margin:0}
+  .tag{display:inline-block;font-size:11px;color:#666;border:1px solid #E0E0E0;border-radius:999px;padding:2px 8px;margin-bottom:10px}
+</style></head>
+<body>
+<h1>同一枚折角，三种收法</h1>
+<p class="sub">折角占比、折痕粗细、以及要不要加一道页线。看 60 / 29px 那一行——小尺寸才是真正的战场。</p>
+
+<div class="grid">
+
+  <div class="card">
+    <span class="tag">A1 · 折角 30%</span>
+    <svg class="big" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><path d="M1024 0 V300 H724 Z" fill="#fff"/></svg>
+    <div class="sizes">
+      <svg width="120" height="120" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><path d="M1024 0 V300 H724 Z" fill="#fff"/></svg>
+      <svg width="60" height="60" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><path d="M1024 0 V300 H724 Z" fill="#fff"/></svg>
+      <svg width="29" height="29" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><path d="M1024 0 V300 H724 Z" fill="#fff"/></svg>
+    </div>
+    <p class="name">现状</p>
+    <p class="why">折角太大，像「缺了一角的方块」，而不是「翻起来的一页」。整体重心偏右上。</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">A2 · 折角 22% + 折痕</span>
+    <svg class="big" viewBox="0 0 1024 1024">
+      <rect width="1024" height="1024" fill="#111"/>
+      <path d="M1024 0 V226 H798 Z" fill="#fff"/>
+      <path d="M798 226 H1024" stroke="#111" stroke-width="10" opacity=".22"/>
+      <path d="M798 226 V0" stroke="#111" stroke-width="10" opacity=".22"/>
+    </svg>
+    <div class="sizes">
+      <svg width="120" height="120" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><path d="M1024 0 V226 H798 Z" fill="#fff"/><path d="M798 226 H1024" stroke="#111" stroke-width="10" opacity=".22"/></svg>
+      <svg width="60" height="60" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><path d="M1024 0 V226 H798 Z" fill="#fff"/><path d="M798 226 H1024" stroke="#111" stroke-width="10" opacity=".22"/></svg>
+      <svg width="29" height="29" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><path d="M1024 0 V226 H798 Z" fill="#fff"/></svg>
+    </div>
+    <p class="name">折角收小 + 折痕</p>
+    <p class="why">折痕让它读成「翻起来的纸」，而不是「缺角」。29px 时折痕消失，但白色三角仍在，识别不受影响。</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">A3 · 折角 + 一道页线</span>
+    <svg class="big" viewBox="0 0 1024 1024">
+      <rect width="1024" height="1024" fill="#111"/>
+      <path d="M1024 0 V226 H798 Z" fill="#fff"/>
+      <path d="M798 226 V0" stroke="#111" stroke-width="10" opacity=".22"/>
+      <path d="M260 470 H560" stroke="#fff" stroke-width="26" stroke-linecap="round"/>
+    </svg>
+    <div class="sizes">
+      <svg width="120" height="120" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><path d="M1024 0 V226 H798 Z" fill="#fff"/><path d="M798 226 V0" stroke="#111" stroke-width="10" opacity=".22"/><path d="M260 470 H560" stroke="#fff" stroke-width="26" stroke-linecap="round"/></svg>
+      <svg width="60" height="60" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><path d="M1024 0 V226 H798 Z" fill="#fff"/><path d="M798 226 V0" stroke="#111" stroke-width="10" opacity=".22"/><path d="M260 470 H560" stroke="#fff" stroke-width="26" stroke-linecap="round"/></svg>
+      <svg width="29" height="29" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><path d="M1024 0 V226 H798 Z" fill="#fff"/><path d="M798 226 V0" stroke="#111" stroke-width="10" opacity=".22"/><path d="M260 470 H560" stroke="#fff" stroke-width="26" stroke-linecap="round"/></svg>
+    </div>
+    <p class="name">折角 + 页线</p>
+    <p class="why">那一横直接来自应用里的报头黑线，和界面同源。60px 时最好看；29px 时横线会变糊，需要加粗到 34 再试。</p>
+  </div>
+
+</div>
+</body></html>
