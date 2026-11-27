@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>PageLog · UI 设计稿 v0.20</title>
+<title>PageLog · UI 设计稿 v0.21</title>
 <style>
 /* ============================================================
    PageLog UI 设计稿 v0.1  —— 依据 设计规范.md v1.3 §7
@@ -1122,6 +1122,33 @@ p{text-wrap:pretty}
 .app[data-w="mobile"] #s-search .search-wrap{padding-top:10px}
 .app[data-w="mobile"] #s-calendar .cal-wrap{padding-left:16px; padding-right:16px}
 
+/* =================================================================
+   v0.21 手机端：触控尺寸 + 反馈 + 空态
+   ================================================================= */
+.toast{
+  position:absolute; left:50%; bottom:calc(var(--safe-bottom) + 84px);
+  transform:translate(-50%, 8px); opacity:0; pointer-events:none;
+  padding:10px 16px; border-radius:999px; max-width:calc(100% - 48px);
+  background:rgba(17,17,17,.94); color:#fff;
+  font-size:13px; line-height:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  transition:opacity .16s ease, transform .16s ease;
+  z-index:40;
+}
+.toast.on{opacity:1; transform:translate(-50%, 0)}
+
+/* 手机端触控目标 ≥44 */
+.app[data-w="mobile"] .icon-btn{min-width:44px; min-height:44px}
+.app[data-w="mobile"] .tool{min-width:44px; min-height:44px}
+.app[data-w="mobile"] .drawer-item,
+.app[data-w="mobile"] .menu-item{min-height:44px}
+.app[data-w="mobile"] .tab-new{min-width:62px; min-height:62px}
+
+/* 空白新建的占位正文 */
+.ed-placeholder{margin:0; font-size:var(--fs-body-l); line-height:var(--lh-body-l); color:#B4B4B4}
+
+/* 日历空态 */
+.cal-day-empty{margin:14px 0 0; font-size:14px; line-height:22px; color:var(--text-2)}
+
 /* --- 手机端紧凑修正 --- */
 .app[data-w="mobile"] .mh-date{font-size:30px; line-height:40px}
 .app[data-w="mobile"] .list-head{padding-top:26px}
@@ -1223,7 +1250,7 @@ p{text-wrap:pretty}
 <!-- 评审外框（不属于产品 UI） -->
 <header class="review">
   <span class="rb-tag">DESIGN PREVIEW</span>
-  <span class="rb-title">PageLog · UI 设计稿 v0.20 · 依据 PRD v1.3 §7</span>
+  <span class="rb-title">PageLog · UI 设计稿 v0.21 · 依据 PRD v1.3 §7</span>
   <span class="rb-spacer"></span>
   <span class="rb-label">界面</span>
   <div class="seg" id="screen-tabs">
@@ -1522,7 +1549,7 @@ p{text-wrap:pretty}
               </div>
               <div class="scroll">
                 <div class="editor">
-                  <input class="ed-title" value="十一月的最后一个星期四" aria-label="标题（可留空）" />
+                  <input class="ed-title" value="十一月的最后一个星期四" placeholder="无标题" aria-label="标题（可留空）" />
                   <div class="ed-body">
                     <p>夜里把窗开了一条缝，风进来的时候带着楼下早点铺的味道——不是现在这个时间该有的味道，是清晨六点的、混着面粉和蒸汽的味道。</p>
                     <p>今天没什么特别的事。上午改了两页稿子，中午煮了一碗面，把上周没读完的那本书读完了。书里有一句话被划了线，我抄在这里：</p>
@@ -1621,7 +1648,7 @@ p{text-wrap:pretty}
                   <div class="cal-grid" id="cal-grid"></div>
                   <p class="cal-foot">圆点表示当天有记录，不表示连续或中断。点击日期查看当天全部日记。</p>
 
-                  <div class="cal-day">
+                  <div class="cal-day" data-day="26">
                     <div class="cal-day-head">
                       <span>11月26日 星期四</span>
                       <span class="cal-day-count">3 篇</span>
@@ -1630,6 +1657,7 @@ p{text-wrap:pretty}
                       <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 2.4v9.2M2.4 7h9.2"/></svg>
                       补写这一天
                     </button>
+                    <p class="cal-day-empty" hidden>这天还没有记录。</p>
 
                     <article class="entry" data-open="reader">
                       <div class="e-time">23:14</div>
@@ -2104,11 +2132,13 @@ p{text-wrap:pretty}
               搜索
             </button>
           </div>
-          <button class="tab-new" data-goto="editor" aria-label="新建日记">
+          <button class="tab-new" data-goto="editor" data-blank="1" aria-label="新建日记">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 5.6v12.8M5.6 12h12.8" stroke-width="1.6"/></svg>
           </button>
         </nav>
 
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
         <!-- ============ 浮层 ============ -->
         <div class="layer" id="layer-user">
@@ -2324,11 +2354,7 @@ p{text-wrap:pretty}
     }
 
     const back = e.target.closest('[data-back]');
-    if(back){
-      if(mode() === 'mobile'){ state.detail='0'; state.s='today'; render(); }
-      else { go('reader'); }
-      return;
-    }
+    if(back){ goBack(); return; }
 
     const goto = e.target.closest('[data-goto]');
     if(goto){ go(goto.dataset.goto); return; }
@@ -2431,10 +2457,180 @@ p{text-wrap:pretty}
   if(q.get('s')) state.s = q.get('s');
   state.detail = (NO_LIST.includes(state.s) || state.s === 'reader' || state.s === 'editor') ? '1' : '0';
   if(q.get('layer')) setTimeout(() => openLayer('layer-' + q.get('layer')), 0);
+  if(q.get('day')){
+    setTimeout(() => {
+      const cell = Array.from(document.querySelectorAll('#s-calendar .cal-grid .cell'))
+        .find(c => !c.classList.contains('out') && parseInt(c.textContent, 10) === Number(q.get('day')));
+      if(cell) cell.click();
+    }, 0);
+  }
+
   if(q.get('empty')){
     document.querySelector('.search-wrap').classList.add('no-results');
     document.querySelector('.search-field input').value = '';
   }
+
+  // ============================================================
+  //  v0.21 流程层：历史栈 / 空白新建 / 日历联动 / 所有按钮都有反馈
+  // ============================================================
+  const history = [];
+
+  function goBack(){
+    if(history.length){
+      const prev = history.pop();
+      state.s = prev.s;
+      state.detail = prev.d;
+      if(state.s === 'reader' || state.s === 'editor' || NO_LIST.includes(state.s)) state.detail = '1';
+      render();
+      return;
+    }
+    go('today');
+  }
+
+  // 记录“从哪里来”
+  app.addEventListener('click', e => {
+    if(e.target.closest('[data-nav]') || e.target.closest('#screen-tabs')){
+      history.length = 0;
+      return;
+    }
+    if(e.target.closest('[data-blank]')){
+      history.push({ s: state.s, d: state.detail });
+      return;
+    }
+    if(e.target.closest('[data-open]') || e.target.closest('[data-goto]')){
+      history.push({ s: state.s, d: state.detail });
+    }
+  }, true);
+
+  // ---- 空白新建
+  const edTitle = document.querySelector('#s-editor .ed-title');
+  const edBody  = document.querySelector('#s-editor .ed-body');
+  const edSave  = document.querySelector('#s-editor .save');
+  const edReal  = {
+    title: edTitle.value,
+    body:  edBody.innerHTML,
+    save:  edSave.innerHTML
+  };
+
+  function openBlankEditor(){
+    edTitle.value = '';
+    edBody.innerHTML = '<p class="ed-placeholder">今天发生了什么？</p>';
+    edSave.innerHTML = '<span class="dot"></span>草稿';
+    edSave.classList.remove('warn');
+    state.s = 'editor';
+    state.detail = '1';
+    render();
+    setTimeout(() => { edBody.focus && edBody.focus(); }, 30);
+  }
+
+  function restoreRealEditor(){
+    edTitle.value = edReal.title;
+    edBody.innerHTML = edReal.body;
+    edSave.innerHTML = edReal.save;
+  }
+
+  app.addEventListener('click', e => {
+    if(e.target.closest('[data-blank]')){
+      e.stopPropagation();
+      openBlankEditor();
+      return;
+    }
+    if(e.target.closest('[data-goto="editor"]') && !e.target.closest('[data-blank]')){
+      restoreRealEditor();
+    }
+  }, true);
+
+  // ---- 日历：点日期，下方联动
+  const WD = ['日','一','二','三','四','五','六'];
+  const MARKS = {3:2, 7:1, 8:3, 12:1, 15:2, 19:1, 21:4, 23:1, 25:1, 26:3, 30:1};
+
+  app.addEventListener('click', e => {
+    const cell = e.target.closest('#s-calendar .cal-grid .cell');
+    if(!cell || cell.classList.contains('out')) return;
+    const day = parseInt(cell.textContent, 10);
+    if(!day) return;
+
+    e.stopPropagation();
+    document.querySelectorAll('#s-calendar .cal-grid .cell').forEach(c => c.classList.remove('sel'));
+    cell.classList.add('sel');
+
+    const block = document.querySelector('.cal-day');
+    const head  = block.querySelector('.cal-day-head span:first-child');
+    const count = block.querySelector('.cal-day-count');
+    const entries = block.querySelectorAll('.entry');
+    const empty = block.querySelector('.cal-day-empty');
+    const n = MARKS[day] || 0;
+
+    head.textContent = '11月' + day + '日 星期' + WD[(day - 1) % 7];
+    count.textContent = n ? (n + ' 篇') : '还没有记录';
+    block.dataset.day = String(day);
+
+    entries.forEach((en, i) => { en.hidden = n === 0 || i >= n; });
+    empty.hidden = n > 0;
+  }, true);
+
+  // ---- 通用 toast
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function toast(text){
+    toastEl.textContent = text;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('on'), 1900);
+  }
+
+  // ---- 回收站：恢复 / 永久删除 / 清空
+  app.addEventListener('click', e => {
+    const row = e.target.closest('.trash-row');
+    if(!row) return;
+    const btn = e.target.closest('button');
+    if(!btn) return;
+    e.stopPropagation();
+    if(btn.textContent.includes('恢复')){
+      row.remove(); toast('已恢复到 11月26日');
+    } else {
+      row.remove(); toast('已永久删除，附件一并清除');
+    }
+    if(!document.querySelector('.trash-row')) toast('回收站已清空');
+  }, true);
+
+  const clearBtn = document.querySelector('#s-trash .btn-ghost.danger');
+  if(clearBtn){
+    clearBtn.addEventListener('click', () => {
+      document.querySelectorAll('.trash-row').forEach(r => r.remove());
+      toast('回收站已清空');
+    }, true);
+  }
+
+  // ---- 撤销条
+  app.addEventListener('click', e => {
+    const undo = e.target.closest('#layer-undo button');
+    if(undo){ closeLayers(); toast('已撤销，这篇回来了'); }
+  }, true);
+
+  // ---- 备份 / 导入 / 好友 / 关于：给出明确结果
+  app.addEventListener('click', e => {
+    const t = e.target.closest('button, .set-row');
+    if(!t) return;
+    const label = t.textContent.trim();
+
+    if(label.includes('立即备份')){
+      toast('正在打包…');
+      setTimeout(() => toast('备份完成 · 42.7 MB'), 900);
+    }
+    if(label.includes('导入 44 篇')){
+      toast('导入中…');
+      setTimeout(() => toast('导入完成 · 42 篇成功，2 篇跳过'), 900);
+    }
+    if(label.includes('开始恢复')){
+      setTimeout(() => toast('恢复完成'), 400);
+    }
+    if(label === '好友' || label === '关于'){
+      closeLayers();
+      toast(label === '好友' ? '好友功能还没做，先把日记写好' : '页痕 PageLog 0.21');
+    }
+  }, true);
+
   render();
 })();
 </script>
