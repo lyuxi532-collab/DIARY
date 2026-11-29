@@ -1,0 +1,450 @@
+{
+  "@@locale": "en",
+  "appName": "PageLog",
+  "appNameLatin": "PageLog",
+  "navToday": "Journal",
+  "navCalendar": "Calendar",
+  "actionCancel": "Cancel",
+  "actionDelete": "Delete",
+  "actionRestore": "Restore",
+  "actionRetry": "Retry",
+  "actionClear": "Clear",
+  "actionBack": "Back",
+  "actionEdit": "Edit",
+  "entryCount": "{count, plural, =1{1 entry} other{{count} entries}}",
+  "@entryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "charCount": "{count} chars",
+  "@charCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "imageCount": "{count, plural, =1{1 image} other{{count} images}}",
+  "@imageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "untitled": "Untitled",
+  "todayEmptyTitle": "Nothing written today",
+  "todayNewEntry": "Write today",
+  "todayHeaderDay": "{month}/{day} {weekday}",
+  "@todayHeaderDay": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      },
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "editorTitleHint": "Title (optional)",
+  "editorBodyHint": "Start writing…",
+  "editorSaving": "Saving…",
+  "editorSaved": "Saved",
+  "editorSaveFailed": "Save failed",
+  "editorInsertImage": "Insert image",
+  "editorBold": "Bold",
+  "editorItalic": "Italic",
+  "editorUnderline": "Underline",
+  "editorBulletList": "Bulleted list",
+  "editorOrderedList": "Numbered list",
+  "editorQuote": "Quote",
+  "editorUndo": "Undo",
+  "editorRedo": "Redo",
+  "editorMore": "More",
+  "editorDateMenu": "Entry date",
+  "draftFoundTitle": "Unsaved content found",
+  "draftFoundBody": "This entry had content that was never written last time. Restore it?",
+  "draftRecover": "Restore",
+  "draftDiscard": "Discard",
+  "deleteEntryTitle": "Delete this entry?",
+  "deleteEntryBody": "It moves to Recently deleted and can be restored for 30 days.",
+  "readerCreatedAt": "Created {time}",
+  "@readerCreatedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "readerUpdatedAt": "Edited {time}",
+  "@readerUpdatedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "readerMissingImage": "Image missing",
+  "readerEmptyBody": "This entry has no body yet.",
+  "calendarWriteForDay": "Write for this day",
+  "calendarNoEntries": "No entries on this day",
+  "calendarToday": "Today",
+  "calendarPreviousMonth": "Previous month",
+  "calendarNextMonth": "Next month",
+  "monthTitle": "{month}/{year}",
+  "@monthTitle": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "month": {
+        "type": "int"
+      }
+    }
+  },
+  "archiveTitle": "Timeline",
+  "archiveEmptyTitle": "No history yet",
+  "archiveMonthHeader": "{month}/{year}",
+  "@archiveMonthHeader": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "month": {
+        "type": "int"
+      }
+    }
+  },
+  "searchHint": "Search entries",
+  "searchResults": "{count} found",
+  "@searchResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchFailedTitle": "Search failed",
+  "trashTitle": "Recently deleted",
+  "trashHint": "Kept for 30 days. After that it is removed along with its images.",
+  "trashEmptyTitle": "Nothing deleted",
+  "trashRemainingDays": "{days} days left",
+  "@trashRemainingDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trashDeletedAt": "Deleted {time}",
+  "@trashDeletedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trashEmptyAll": "Empty trash",
+  "trashEmptyAllBody": "Entries and images in the trash are deleted permanently.",
+  "settingsTitle": "Settings",
+  "settingsAppearance": "Appearance",
+  "settingsTheme": "Theme",
+  "themeSystem": "Follow system",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "settingsBodySize": "Body text size",
+  "settingsReduceMotion": "Reduce motion",
+  "settingsEditor": "Editor",
+  "settingsWriting": "Writing",
+  "settingsDefaultDate": "Default date for new entries",
+  "settingsDefaultDateToday": "Today",
+  "settingsAutosave": "Autosave interval",
+  "settingsAutosaveValue": "{seconds} s",
+  "@settingsAutosaveValue": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsData": "Data",
+  "settingsBackup": "Backup",
+  "settingsRestore": "Restore",
+  "settingsExport": "Export",
+  "settingsImport": "Import",
+  "settingsTrash": "Trash",
+  "settingsStorage": "Location and size",
+  "settingsPrivacy": "Privacy",
+  "settingsPrivacyBody": "Stays on this device and is never uploaded. Export a backup regularly.",
+  "settingsAbout": "About",
+  "settingsVersion": "Version {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "backupNever": "No backup yet",
+  "backupLast": "Backed up {time}",
+  "@backupLast": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "storageSummary": "{size} · {count} entries",
+  "@storageSummary": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "storageLocation": "Uninstalling removes them.",
+  "backupSheetTitle": "Backup and restore",
+  "backupCreate": "Create backup",
+  "backupCreating": "Packing…",
+  "backupCreated": "Backup created",
+  "backupCreatedBody": "Keep a copy off this phone.",
+  "backupShare": "Share backup file",
+  "backupRestore": "Restore from backup",
+  "backupRestoreTitle": "Replace current data?",
+  "backupRestoreBody": "Replaces the current entries. Cannot be undone.",
+  "backupRestoreDone": "Restored {count} entries",
+  "@backupRestoreDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportMarkdown": "Export Markdown",
+  "exportJson": "Export JSON",
+  "importPickFiles": "Pick Markdown or JSON files",
+  "importDone": "Imported {count} entries",
+  "@importDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errorPersist": "Could not write to the local database",
+  "errorAttachment": "Could not process the image",
+  "errorBackup": "Backup is damaged or from an incompatible version",
+  "errorImport": "Import failed",
+  "errorNotFound": "This entry no longer exists",
+  "errorUnknown": "Something went wrong",
+  "undoDeleted": "Moved to Recently deleted",
+  "undoAction": "Undo",
+  "weekdayMon": "Monday",
+  "weekdayTue": "Tuesday",
+  "weekdayWed": "Wednesday",
+  "weekdayThu": "Thursday",
+  "weekdayFri": "Friday",
+  "weekdaySat": "Saturday",
+  "weekdaySun": "Sunday",
+  "weekdayShortMon": "M",
+  "weekdayShortTue": "T",
+  "weekdayShortWed": "W",
+  "weekdayShortThu": "T",
+  "weekdayShortFri": "F",
+  "weekdayShortSat": "S",
+  "weekdayShortSun": "S",
+  "onThisDay": "On this day",
+  "readerPrevious": "Previous",
+  "readerNext": "Next",
+  "profileTitle": "Profile",
+  "profileDays": "{count} days with entries",
+  "@profileDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileLocalOnly": "stored on this device",
+  "profileRecords": "My entries",
+  "profileData": "Data and backup",
+  "reduceMotionAlways": "Always reduce",
+  "openMenu": "Open menu",
+  "heatmapTitle": "Writing heatmap",
+  "heatmapLess": "Less",
+  "heatmapMore": "More",
+  "heatmapSemantics": "Writing heatmap: {days} days written in the last {weeks} weeks",
+  "@heatmapSemantics": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "actionCopy": "Copy text",
+  "actionCopied": "Copied",
+  "actionPin": "Pin",
+  "actionUnpin": "Unpin",
+  "actionMoveToTrash": "Move to trash",
+  "calendarLegendEntries": "Has entries",
+  "calendarLegendHoliday": "Public holiday",
+  "feedTodayBadge": "Today",
+  "dayOrdinal": "Day {n}",
+  "@dayOrdinal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "memoriesCount": "{count} memories",
+  "@memoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onThisDayDate": "On this day · {date}",
+  "@onThisDayDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "imageCountShort": "{count} img",
+  "@imageCountShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayEmptyBody": "The first line you write is today's first page.",
+  "feedOlderEntriesHint": "Latest 200 only — older ones are in the timeline",
+  "commentsHint": "A note to yourself…",
+  "commentsSend": "Send",
+  "commentsToggle": "{count} comments",
+  "@commentsToggle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarStats": "{total} entries · wrote on {days} days",
+  "@calendarStats": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "searchRecent": "Recently written",
+  "searchPrompts": "Try these",
+  "searchPrompt1": "One ordinary thing today",
+  "searchPrompt2": "A time you changed your mind",
+  "searchFilterAll": "All",
+  "searchFilterImages": "With photos",
+  "searchFilterComments": "With notes",
+  "searchNotFoundTitle": "Nothing matches “{query}”",
+  "@searchNotFoundTitle": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNotFoundHint": "Try a shorter word, or just one term.",
+  "actionFavorite": "Favorite",
+  "actionUnfavorite": "Remove favorite",
+  "actionTags": "Tags",
+  "actionComments": "Write a note",
+  "actionExportEntry": "Export entry",
+  "actionPreview": "View full image",
+  "actionMoveImageUp": "Move image up",
+  "actionMoveImageDown": "Move image down",
+  "actionDeleteImage": "Delete image",
+  "deleteImageTitle": "Delete this image?",
+  "deleteImageBody": "The image will be removed from this entry. This cannot be undone.",
+  "imageMoveBoundary": "Already at the boundary",
+  "actionInsert": "Insert",
+  "actionSave": "Save",
+  "actionClose": "Close",
+  "actionSearchEntry": "Search in entry",
+  "editorHeading1": "Heading 1",
+  "editorHeading2": "Heading 2",
+  "editorHeading3": "Heading 3",
+  "editorDivider": "Divider",
+  "editorChecklist": "Checklist",
+  "editorInsertLink": "Insert link",
+  "editorLinkHint": "https://",
+  "entrySearchHint": "Search this entry",
+  "searchPrevious": "Previous match",
+  "searchNext": "Next match",
+  "favoritesTitle": "Favorites",
+  "favoritesEmptyTitle": "No favorite entries yet",
+  "tagsTitle": "Tags",
+  "tagsSheetTitle": "Tags for this entry",
+  "tagsCreateHint": "New tag",
+  "tagsCreate": "Create",
+  "tagsEmpty": "No tags yet",
+  "tagsFilterTitle": "Filter by tag",
+  "tagsSearchHint": "Search tags",
+  "tagsManage": "Manage tags",
+  "tagsRename": "Rename tag",
+  "tagsDeleteTitle": "Delete this tag?",
+  "tagsDeleteBody": "Only the tag is removed. No entries are deleted.",
+  "tagsEmptyEntries": "No entries with this tag yet",
+  "drawerCollections": "Library",
+  "drawerJournal": "Journal",
+  "drawerOrganize": "Organize",
+  "drawerEntries": "Entries",
+  "drawerCharacters": "Characters",
+  "helpTitle": "Help",
+  "helpWritingTitle": "Writing and autosave",
+  "helpWritingBody": "Open an entry and start writing. It saves automatically after you stop typing. Titles, text, images and tags stay on this device.",
+  "helpShortcutsTitle": "Markdown shortcuts",
+  "helpShortcutsBody": "At the start of a line, type #, ##, ###, -, 1., > or [ ] followed by a space for headings, lists, quotes and tasks. Type --- followed by a space for a divider.",
+  "helpImagesTitle": "Managing images",
+  "helpImagesBody": "Tap an image to view it full screen. Long press to move it up, move it down or delete it.",
+  "helpBackupTitle": "Backup and migration",
+  "helpBackupBody": "Export JSON or Markdown from Backup, or import Markdown from other apps. A preview shows entry, image and conflict counts before importing.",
+  "importConfirmTitle": "Confirm import",
+  "importConfirmBody": "Import {entries} entries and {images} images; skip {conflicts} duplicate entries and {skipped} unsupported files.",
+  "@importConfirmBody": {
+    "placeholders": {
+      "entries": {"type": "int"},
+      "images": {"type": "int"},
+      "conflicts": {"type": "int"},
+      "skipped": {"type": "int"}
+    }
+  },
+  "importNothingToImport": "No entries to import",
+  "actionSaveTemplate": "Save as template",
+  "actionInsertTemplate": "Insert template",
+  "actionRelations": "Related entries",
+  "actionProperties": "Add properties",
+  "actionAdd": "Add",
+  "templateNameHint": "Template name",
+  "templateSaved": "Template saved",
+  "templatesEmpty": "No templates yet",
+  "propertyKeyHint": "Property",
+  "propertyValueHint": "Value"
+}

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>扉页 · 墨块折角 10 稿</title>
+<style>
+  body{margin:0;background:#EDEDED;font-family:"Inter","PingFang SC","Microsoft YaHei",sans-serif;color:#141414;padding:30px 34px 60px}
+  h1{font-size:19px;font-weight:700;margin:0 0 4px}
+  p.sub{margin:0 0 14px;font-size:12px;color:#666;line-height:17px}
+  .rules{background:#fff;border:1px solid #E0E0E0;border-radius:10px;padding:12px 16px;margin:0 0 22px;font-size:11.5px;line-height:19px;color:#444;max-width:1180px}
+  .rules b{color:#141414}
+  .rules code{background:#F4F4F4;padding:1px 5px;border-radius:4px;font-size:11px}
+  .bar{display:flex;gap:16px;align-items:center;margin:0 0 20px;font-size:12px}
+  .bar label{cursor:pointer;user-select:none}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:1180px}
+  .card{background:#fff;border:1px solid #E5E5E5;border-radius:12px;padding:16px}
+  .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+  .num{font-size:11px;color:#AAA;letter-spacing:.1em;font-weight:600}
+  .name{font-size:14px;font-weight:650;margin:0}
+  .why{font-size:11px;color:#777;margin:2px 0 0;line-height:16px}
+  .master{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+  .wp{padding:14px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:7px}
+  .wp span{font-size:9.5px;letter-spacing:.04em;opacity:.72}
+  .wp-light{background:linear-gradient(160deg,#DCE3EA,#C7D2DC)}
+  .wp-dark{background:linear-gradient(160deg,#2A2E33,#15181C)}
+  .wp-warm{background:linear-gradient(160deg,#B8A894,#8C7A66)}
+  .wp-plain{background:#F5F5F5;border:1px solid #EAEAEA}
+  .m{display:block}
+  .m-circle{clip-path:circle(50%)}
+  .m-squircle{border-radius:30%}
+  .m-round{border-radius:22%}
+  .row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+  .tag{font-size:9px;color:#999;text-align:center;margin-top:3px}
+  .geo{font-size:10px;color:#8A8A8A;margin-top:10px;line-height:16px;font-variant-numeric:tabular-nums}
+</style></head>
+<body>
+<h1>墨块 + 折角 · 10 稿</h1>
+<p class="sub">变量：折角大小与方位 / 折角背面是否上烛光橙 / 负形细节 / 页面比例 / 书脊。所有稿都在 108dp 自适应图标真实坐标下绘制，所见即所发。</p>
+<div class="rules">
+  <b>这一版换掉的做法（也是前 5 轮迭代踩的坑）：</b>
+  ① 不再画 1024 方图再交给脚本缩 88%——那会让剪影落在安全圆的哪个位置变成随机事。这里 <code>viewBox 0 0 432 432</code> 就是 108dp 画布 @4x，虚线圆是官方 66dp 安全区，页面必须整个待在里面。<br>
+  ② 不再用描边。墨块是 <b>fill</b>，折角是 <b>负形</b>（挖成背景色），所以 48dp 下它是一块实心质量，不是一圈会抖的线。<br>
+  ③ 负形细节有门槛：任何挖空线宽 <b>≥ 22px @432</b>（= 2.4dp @48dp）。低于这个数就是现在那三条 1–2px 的线，落地即消失。<br>
+  ④ 底色跟随 design.md §2.1：<b>昼 <code>#FFFFFF</code> / 夜 <code>#151310</code></b>（现在线上包是 <code>#FCFCFD</code> / <code>#121212</code>，夜底违反 §7，导出时要一起改）。<br>
+  ⑤ 烛光橙只允许出现在<b>折角背面那一小三角</b>，占整幅 ≤ 2%，符合 §2.2 白名单第 3 条。
+</div>
+<div class="bar">
+  <label><input type="checkbox" id="tGuide"> 显示 66dp 安全圆与 26dp 出血线</label>
+  <label><input type="checkbox" id="tNight"> 主图切到夜版</label>
+  <span style="color:#999">墨量占比实时算自几何，不是目测</span>
+</div>
+<div class="grid" id="grid"></div>
+
+<script>
+const S = 432, C = 216, SAFE_R = 132;   // 66dp 安全圆直径 = 264 @432
+const DAY   = { bg:'#FFFFFF', ink:'#141414', candle:'#E09A2F', label:'昼' };
+const NIGHT = { bg:'#151310', ink:'#EFEAE0', candle:'#E8B05C', label:'夜' };
+
+function pagePath({x0,y0,x1,y1,r,f,corner}){
+  if(corner==='tr') return `M${x0+r},${y0} H${x1-f} L${x1},${y0+f} V${y1-r} Q${x1},${y1} ${x1-r},${y1} H${x0+r} Q${x0},${y1} ${x0},${y1-r} V${y0+r} Q${x0},${y0} ${x0+r},${y0} Z`;
+  if(corner==='tl') return `M${x0+f},${y0} H${x1-r} Q${x1},${y0} ${x1},${y0+r} V${y1-r} Q${x1},${y1} ${x1-r},${y1} H${x0+r} Q${x0},${y1} ${x0},${y1-r} V${y0+f} L${x0+f},${y0} Z`;
+  if(corner==='br') return `M${x0+r},${y0} H${x1-r} Q${x1},${y0} ${x1},${y0+r} V${y1-f} L${x1-f},${y1} H${x0+r} Q${x0},${y1} ${x0},${y1-r} V${y0+r} Q${x0},${y0} ${x0+r},${y0} Z`;
+}
+function flapPath({x0,y0,x1,y1,f},corner){
+  if(corner==='tr') return `M${x1-f},${y0} L${x1},${y0+f} L${x1-f},${y0+f} Z`;
+  if(corner==='tl') return `M${x0+f},${y0} L${x0},${y0+f} L${x0+f},${y0+f} Z`;
+  if(corner==='br') return `M${x1},${y1-f} L${x1-f},${y1} L${x1-f},${y1-f} Z`;
+}
+// 页面几何：默认 150 x 198，半对角 124 < 安全半径 132 → 圆遮罩下四角不被咬
+const BASE = { x0:141, y0:117, x1:291, y1:315, r:22, f:52, corner:'tr' };
+
+const VARIANTS = [
+  { id:'A', name:'纯墨块 + 负形折角', why:'零细节。剪影即识别，夜版自动反相。',
+    build:(g,p)=>[
+      { t:'path', d:pagePath(g), fill:p.ink },
+      { t:'path', d:flapPath(g,g.corner), fill:p.bg },
+    ], note:'折角背面留白，最克制' },
+  { id:'B', name:'折角背面一点烛', why:'橙色三角 = 纸的背面被灯照到。全图唯一暖色。',
+    build:(g,p)=>[
+      { t:'path', d:pagePath(g), fill:p.ink },
+      { t:'path', d:flapPath(g,g.corner), fill:p.candle },
+    ], note:'推荐主选' },
+  { id:'C', name:'大折角 f=76', why:'折角升到 40% 页宽，缩到 24dp 仍读得出"折过"。',
+    build:(g,p)=>{ const h={...g,f:76}; return [
+      { t:'path', d:pagePath(h), fill:p.ink },
+      { t:'path', d:flapPath(h,h.corner), fill:p.candle },
+    ]; }, note:'识别下限最稳' },
+  { id:'D', name:'左上折角', why:'与 B 同参数换方位；左上更贴"翻开的扉页"。',
+    build:(g,p)=>{ const h={...g,corner:'tl'}; return [
+      { t:'path', d:pagePath(h), fill:p.ink },
+      { t:'path', d:flapPath(h,h.corner), fill:p.candle },
+    ]; } },
+  { id:'E', name:'负形书名线', why:'挖一条 26px 白线（2.8dp@48，过门槛）。扉页的"一行字"。',
+    build:(g,p)=>[
+      { t:'path', d:pagePath(g), fill:p.ink },
+      { t:'path', d:flapPath(g,g.corner), fill:p.candle },
+      { t:'rect', x:167, y:196, w:74, h:26, rx:13, fill:p.bg },
+    ] },
+  { id:'F', name:'对角双折', why:'右上 + 左下两枚，纸感最强，但墨量下降 8%。',
+    build:(g,p)=>{ const h={...g,f:44}; return [
+      { t:'path', d:pagePath(h), fill:p.ink },
+      { t:'path', d:flapPath(h,'tr'), fill:p.candle },
+      { t:'path', d:flapPath(h,'br'), fill:p.bg },
+    ]; } },
+  { id:'G', name:'近方页 170×170', why:'页变方，圆形遮罩下留白最少、剪影最满。',
+    build:(g,p)=>{ const h={ x0:131, y0:131, x1:301, y1:301, r:26, f:56, corner:'tr' }; return [
+      { t:'path', d:pagePath(h), fill:p.ink },
+      { t:'path', d:flapPath(h,h.corner), fill:p.candle },
+    ]; } },
+  { id:'H', name:'左脊 + 折角', why:'修掉现版"右脊"歧义：22px 负形竖条落在左边，书才是书。',
+    build:(g,p)=>[
+      { t:'path', d:pagePath(g), fill:p.ink },
+      { t:'path', d:flapPath(g,g.corner), fill:p.candle },
+      { t:'rect', x:163, y:141, w:22, h:152, rx:11, fill:p.bg },
+    ] },
+  { id:'I', name:'墨块 + 暖白内描边', why:'深色壁纸上补一圈 12px 负形内边，轮廓不丢。',
+    build:(g,p)=>{ const h={...g}; return [
+      { t:'path', d:pagePath(h), fill:p.ink },
+      { t:'path', d:flapPath(h,h.corner), fill:p.candle },
+      { t:'path', d:pagePath({...h,x0:h.x0+13,y0:h.y0+13,x1:h.x1-13,y1:h.y1-13,r:h.r-6,f:h.f-13}), fill:'none', stroke:p.bg, 'stroke-width':12 },
+    ]; } },
+  { id:'J', name:'折角 + 落款点', why:'底部一枚 17px 烛光橙圆点＝"今天"。橙出现两次，风险自负。',
+    build:(g,p)=>[
+      { t:'path', d:pagePath(g), fill:p.ink },
+      { t:'path', d:flapPath(g,g.corner), fill:p.bg },
+      { t:'circle', cx:216, cy:272, r:17, fill:p.candle },
+    ] },
+];
+
+function svgOf(v, pal, size, guide){
+  const p = pal, g = BASE;
+  let els = v.build(g, p).map(e=>{
+    if(e.t==='path') return `<path d="${e.d}" fill="${e.fill||'none'}" ${e.stroke?`stroke="${e.stroke}" stroke-width="${e['stroke-width']}" stroke-linejoin="round"`:''}/>`;
+    if(e.t==='rect') return `<rect x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}" rx="${e.rx}" fill="${e.fill}"/>`;
+    if(e.t==='circle') return `<circle cx="${e.cx}" cy="${e.cy}" r="${e.r}" fill="${e.fill}"/>`;
+  }).join('');
+  const gd = guide ? `<circle cx="${C}" cy="${C}" r="${SAFE_R}" fill="none" stroke="#E0483A" stroke-width="1.5" stroke-dasharray="6 5"/><rect x="21" y="21" width="390" height="390" fill="none" stroke="#3A7BD5" stroke-width="1" stroke-dasharray="5 5"/>` : '';
+  return `<svg class="m" width="${size}" height="${size}" viewBox="0 0 ${S} ${S}" xmlns="http://www.w3.org/2000/svg"><rect width="${S}" height="${S}" fill="${p.bg}"/>${els}${gd}</svg>`;
+}
+
+function inkRatio(v){
+  const g = BASE, p = { bg:'#000', ink:'#111', candle:'#222' };
+  // 解析式面积：页矩形 - 折角三角 + 负形挖空
+  let area = (g.x1-g.x0)*(g.y1-g.y0) - g.f*g.f/2;
+  const cut = (v.build(g,p).filter(e=>e.fill===p.bg||e.stroke===p.bg).length)? 1:0;
+  if(v.id==='E') area -= 74*26;
+  if(v.id==='H') area -= 22*152;
+  if(v.id==='F') area -= 44*44/2;
+  if(v.id==='G') { area = 170*170 - 56*56/2; }
+  if(v.id==='I') area -= ((150-26)*(198-26));
+  const circle = Math.PI*SAFE_R*SAFE_R;
+  return (area/circle*100);
+}
+
+function card(v){
+  const pal = document.getElementById('tNight').checked ? NIGHT : DAY;
+  const guide = document.getElementById('tGuide').checked;
+  const big = svgOf(v, pal, 148, guide);
+  const n = NIGHT, d = DAY;
+  return `<div class="card">
+    <div class="head"><div><p class="name">${v.name}</p><p class="why">${v.why}${v.note?' · <b>'+v.note+'</b>':''}</p></div><span class="num">${v.id}</span></div>
+    <div class="master">
+      <div class="wp wp-plain"><div class="m-circle">${svgOf(v,d,140,guide)}</div><span>108dp · 昼</span></div>
+      <div class="wp wp-plain"><div class="m-circle">${svgOf(v,n,140,guide)}</div><span>108dp · 夜</span></div>
+    </div>
+    <div class="row">
+      <div><div class="wp wp-light"><div class="m-circle">${svgOf(v,d,48,false)}</div></div><div class="tag">48dp 圆 · 浅壁纸</div></div>
+      <div><div class="wp wp-dark"><div class="m-circle">${svgOf(v,d,48,false)}</div></div><div class="tag">48dp 圆 · 深壁纸</div></div>
+      <div><div class="wp wp-warm"><div class="m-squircle">${svgOf(v,d,48,false)}</div></div><div class="tag">48dp 方圆形 · 暖壁纸</div></div>
+      <div><div class="wp wp-dark"><div class="m-circle">${svgOf(v,n,48,false)}</div></div><div class="tag">48dp 夜 · 深壁纸</div></div>
+      <div><div class="wp wp-light"><div class="m-round">${svgOf(v,d,28,false)}</div></div><div class="tag">28dp 通知</div></div>
+      <div><div class="wp wp-light"><div class="m-round">${svgOf(v,d,16,false)}</div></div><div class="tag">16dp App info</div></div>
+    </div>
+    <div class="geo">墨块占安全圆 <b>${inkRatio(v).toFixed(0)}%</b> · 折角 f=${v.id==='C'?76:v.id==='F'?44:v.id==='G'?56:52} · 折角背面 ${v.id==='A'||v.id==='H'||v.id==='I'?'留白':v.id==='J'?'留白+橙点':'烛光橙'}</div>
+  </div>`;
+}
+
+function render(){ document.getElementById('grid').innerHTML = VARIANTS.map(card).join(''); }
+document.getElementById('tGuide').onchange = render;
+document.getElementById('tNight').onchange = render;
+render();
+</script>
+</body></html>

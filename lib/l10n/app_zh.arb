@@ -1,0 +1,450 @@
+{
+  "@@locale": "zh",
+  "appName": "扉页",
+  "appNameLatin": "PageLog",
+  "navToday": "日记",
+  "navCalendar": "日历",
+  "actionCancel": "取消",
+  "actionDelete": "删除",
+  "actionRestore": "恢复",
+  "actionRetry": "重试",
+  "actionClear": "清空",
+  "actionBack": "返回",
+  "actionEdit": "编辑",
+  "entryCount": "{count} 篇",
+  "@entryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "charCount": "{count} 字",
+  "@charCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "imageCount": "{count} 张图片",
+  "@imageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "untitled": "无题",
+  "todayEmptyTitle": "今天还没有记录",
+  "todayNewEntry": "写今天",
+  "todayHeaderDay": "{month}月{day}日 {weekday}",
+  "@todayHeaderDay": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      },
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "editorTitleHint": "标题（可选）",
+  "editorBodyHint": "写点什么…",
+  "editorSaving": "保存中…",
+  "editorSaved": "已保存",
+  "editorSaveFailed": "保存失败",
+  "editorInsertImage": "插入图片",
+  "editorBold": "粗体",
+  "editorItalic": "斜体",
+  "editorUnderline": "下划线",
+  "editorBulletList": "无序列表",
+  "editorOrderedList": "有序列表",
+  "editorQuote": "引用",
+  "editorUndo": "撤销",
+  "editorRedo": "重做",
+  "editorMore": "更多",
+  "editorDateMenu": "归属日期",
+  "draftFoundTitle": "发现未保存的内容",
+  "draftFoundBody": "上次退出时这篇日记有内容没有写入。要恢复它吗？",
+  "draftRecover": "恢复",
+  "draftDiscard": "放弃",
+  "deleteEntryTitle": "删除这篇日记？",
+  "deleteEntryBody": "会移到「最近删除」，30 天内可以恢复。",
+  "readerCreatedAt": "创建于 {time}",
+  "@readerCreatedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "readerUpdatedAt": "最后修改 {time}",
+  "@readerUpdatedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "readerMissingImage": "图片缺失",
+  "readerEmptyBody": "这篇日记还没有正文。",
+  "calendarWriteForDay": "补写这一天",
+  "calendarNoEntries": "这一天还没有日记",
+  "calendarToday": "今天",
+  "calendarPreviousMonth": "上个月",
+  "calendarNextMonth": "下个月",
+  "monthTitle": "{year}年{month}月",
+  "@monthTitle": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "month": {
+        "type": "int"
+      }
+    }
+  },
+  "archiveTitle": "时间轴",
+  "archiveEmptyTitle": "还没有历史记录",
+  "archiveMonthHeader": "{year}年{month}月",
+  "@archiveMonthHeader": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "month": {
+        "type": "int"
+      }
+    }
+  },
+  "searchHint": "搜索日记",
+  "searchResults": "找到 {count} 篇",
+  "@searchResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchFailedTitle": "搜索出错了",
+  "trashTitle": "最近删除",
+  "trashHint": "保留 30 天。到期后连同图片一起清除，无法恢复。",
+  "trashEmptyTitle": "没有删除的日记",
+  "trashRemainingDays": "还剩 {days} 天",
+  "@trashRemainingDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trashDeletedAt": "{time} 删除",
+  "@trashDeletedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trashEmptyAll": "清空回收站",
+  "trashEmptyAllBody": "回收站里的日记与图片会被永久删除，无法恢复。",
+  "settingsTitle": "设置",
+  "settingsAppearance": "外观",
+  "settingsTheme": "主题",
+  "themeSystem": "跟随系统",
+  "themeLight": "浅色",
+  "themeDark": "深色",
+  "settingsBodySize": "正文字号",
+  "settingsReduceMotion": "减少动态效果",
+  "settingsEditor": "编辑器",
+  "settingsWriting": "写作",
+  "settingsDefaultDate": "新建时默认日期",
+  "settingsDefaultDateToday": "今天",
+  "settingsAutosave": "自动保存间隔",
+  "settingsAutosaveValue": "{seconds} 秒",
+  "@settingsAutosaveValue": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsData": "数据管理",
+  "settingsBackup": "备份",
+  "settingsRestore": "恢复",
+  "settingsExport": "导出",
+  "settingsImport": "导入",
+  "settingsTrash": "回收站",
+  "settingsStorage": "数据位置与占用",
+  "settingsPrivacy": "隐私",
+  "settingsPrivacyBody": "只保存在这台设备上，不默认上传。建议定期导出备份。",
+  "settingsAbout": "应用信息",
+  "settingsVersion": "版本 {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "backupNever": "还没有备份",
+  "backupLast": "{time} 备份",
+  "@backupLast": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "storageSummary": "{size} · 共 {count} 篇",
+  "@storageSummary": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "storageLocation": "卸载应用会一并删除。",
+  "backupSheetTitle": "备份与恢复",
+  "backupCreate": "创建备份",
+  "backupCreating": "正在打包…",
+  "backupCreated": "备份已生成",
+  "backupCreatedBody": "建议保存到手机以外的地方。",
+  "backupShare": "分享备份文件",
+  "backupRestore": "从备份恢复",
+  "backupRestoreTitle": "覆盖当前数据？",
+  "backupRestoreBody": "会用备份替换当前日记，无法撤销。",
+  "backupRestoreDone": "恢复完成，共 {count} 篇",
+  "@backupRestoreDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportMarkdown": "导出 Markdown",
+  "exportJson": "导出 JSON",
+  "importPickFiles": "选择 Markdown 或 JSON 文件",
+  "importDone": "导入完成，共 {count} 篇",
+  "@importDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errorPersist": "写入本地数据库失败",
+  "errorAttachment": "图片处理失败",
+  "errorBackup": "备份文件损坏或版本不兼容",
+  "errorImport": "导入失败",
+  "errorNotFound": "这篇日记不存在了",
+  "errorUnknown": "出了点问题",
+  "undoDeleted": "已移到最近删除",
+  "undoAction": "撤销",
+  "weekdayMon": "星期一",
+  "weekdayTue": "星期二",
+  "weekdayWed": "星期三",
+  "weekdayThu": "星期四",
+  "weekdayFri": "星期五",
+  "weekdaySat": "星期六",
+  "weekdaySun": "星期日",
+  "weekdayShortMon": "一",
+  "weekdayShortTue": "二",
+  "weekdayShortWed": "三",
+  "weekdayShortThu": "四",
+  "weekdayShortFri": "五",
+  "weekdayShortSat": "六",
+  "weekdayShortSun": "日",
+  "onThisDay": "往年的今天",
+  "readerPrevious": "上一篇",
+  "readerNext": "下一篇",
+  "profileTitle": "个人中心",
+  "profileDays": "{count} 天有记录",
+  "@profileDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileLocalOnly": "仅保存在本机",
+  "profileRecords": "我的记录",
+  "profileData": "数据与备份",
+  "reduceMotionAlways": "始终减少",
+  "openMenu": "打开菜单",
+  "heatmapTitle": "写作热力图",
+  "heatmapLess": "少",
+  "heatmapMore": "多",
+  "heatmapSemantics": "写作热力图，最近 {weeks} 周有 {days} 天记录",
+  "@heatmapSemantics": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "actionCopy": "复制内容",
+  "actionCopied": "已复制",
+  "actionPin": "置顶",
+  "actionUnpin": "取消置顶",
+  "actionMoveToTrash": "移入回收站",
+  "calendarLegendEntries": "有记录",
+  "calendarLegendHoliday": "法定假日",
+  "feedTodayBadge": "今天",
+  "dayOrdinal": "第 {n} 天",
+  "@dayOrdinal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "memoriesCount": "{count} 条回忆",
+  "@memoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onThisDayDate": "那年今日 · {date}",
+  "@onThisDayDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "imageCountShort": "{count} 图",
+  "@imageCountShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayEmptyBody": "写下的第一行，就是今天的第一页。",
+  "feedOlderEntriesHint": "只看最近 200 篇，更早在时间轴",
+  "commentsHint": "写给自己的一句话…",
+  "commentsSend": "发送",
+  "commentsToggle": "评论 {count} 条",
+  "@commentsToggle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarStats": "共 {total} 条 · 坚持记录 {days} 天",
+  "@calendarStats": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "searchRecent": "最近写过",
+  "searchPrompts": "试试这些",
+  "searchPrompt1": "今天最普通的一件小事",
+  "searchPrompt2": "最近一次改变主意",
+  "searchFilterAll": "全部",
+  "searchFilterImages": "有图片",
+  "searchFilterComments": "有留言",
+  "searchNotFoundTitle": "没有找到「{query}」",
+  "@searchNotFoundTitle": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNotFoundHint": "换个词试试，或者只搜其中一个词。",
+  "actionFavorite": "收藏",
+  "actionUnfavorite": "取消收藏",
+  "actionTags": "标签",
+  "actionComments": "写批注",
+  "actionExportEntry": "导出这篇",
+  "actionPreview": "查看大图",
+  "actionMoveImageUp": "图片上移",
+  "actionMoveImageDown": "图片下移",
+  "actionDeleteImage": "删除图片",
+  "deleteImageTitle": "删除这张图片？",
+  "deleteImageBody": "图片会从这篇日记中移除，无法撤销。",
+  "imageMoveBoundary": "已经到边界了",
+  "actionInsert": "插入",
+  "actionSave": "保存",
+  "actionClose": "关闭",
+  "actionSearchEntry": "篇内搜索",
+  "editorHeading1": "一级标题",
+  "editorHeading2": "二级标题",
+  "editorHeading3": "三级标题",
+  "editorDivider": "分割线",
+  "editorChecklist": "待办",
+  "editorInsertLink": "插入链接",
+  "editorLinkHint": "https://",
+  "entrySearchHint": "搜索这篇日记",
+  "searchPrevious": "上一处",
+  "searchNext": "下一处",
+  "favoritesTitle": "收藏",
+  "favoritesEmptyTitle": "还没有收藏的日记",
+  "tagsTitle": "标签",
+  "tagsSheetTitle": "这篇日记的标签",
+  "tagsCreateHint": "新建标签",
+  "tagsCreate": "创建",
+  "tagsEmpty": "还没有标签",
+  "tagsFilterTitle": "按标签筛选",
+  "tagsSearchHint": "搜索标签",
+  "tagsManage": "管理标签",
+  "tagsRename": "重命名标签",
+  "tagsDeleteTitle": "删除这个标签？",
+  "tagsDeleteBody": "只会解除标签关联，不会删除任何日记。",
+  "tagsEmptyEntries": "这个标签下还没有日记",
+  "drawerCollections": "内容",
+  "drawerJournal": "记录",
+  "drawerOrganize": "整理",
+  "drawerEntries": "笔记",
+  "drawerCharacters": "字数",
+  "helpTitle": "帮助",
+  "helpWritingTitle": "记录与自动保存",
+  "helpWritingBody": "打开一篇日记即可开始记录，停止输入后会自动保存。标题、正文、图片和标签都保存在这台设备上。",
+  "helpShortcutsTitle": "Markdown 快捷输入",
+  "helpShortcutsBody": "在行首输入 #、##、###、-、1.、> 或 [ ] 后跟空格，即可快速创建标题、列表、引用和待办。输入 --- 后跟空格可插入分割线。",
+  "helpImagesTitle": "图片管理",
+  "helpImagesBody": "点击图片查看大图；长按图片可以上移、下移或删除。",
+  "helpBackupTitle": "备份与迁移",
+  "helpBackupBody": "可以在备份页导出 JSON 或 Markdown，也可以导入其他应用生成的 Markdown。导入前会显示日记、图片与冲突数量供你确认。",
+  "importConfirmTitle": "确认导入",
+  "importConfirmBody": "将导入 {entries} 篇日记、{images} 张图片；跳过 {conflicts} 篇重复日记和 {skipped} 个不支持的文件。",
+  "@importConfirmBody": {
+    "placeholders": {
+      "entries": {"type": "int"},
+      "images": {"type": "int"},
+      "conflicts": {"type": "int"},
+      "skipped": {"type": "int"}
+    }
+  },
+  "importNothingToImport": "没有可导入的日记",
+  "actionSaveTemplate": "保存为模板",
+  "actionInsertTemplate": "插入模板",
+  "actionRelations": "关联日记",
+  "actionProperties": "添加属性",
+  "actionAdd": "添加",
+  "templateNameHint": "模板名称",
+  "templateSaved": "模板已保存",
+  "templatesEmpty": "还没有模板",
+  "propertyKeyHint": "属性名",
+  "propertyValueHint": "属性值"
+}

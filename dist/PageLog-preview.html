@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>页痕 · PageLog — 应用预览</title>
+<style>
+/* ============================================================
+   页痕 PageLog · 应用预览
+   与 Flutter 版共用同一套 Token（PRD §7.3 / §7.4 / §7.5）：
+   仅灰度、无阴影、无卡片墙、层级靠字号与留白。
+   本文件是把已实现的 9 个屏幕做成可点击的手机预览，不是截图。
+   ============================================================ */
+:root{
+  --bg:#ffffff; --surface:#f5f5f5; --text:#111111; --text2:#555555;
+  --muted:#888888; --border:#e5e5e5; --accent:#000000; --on-accent:#ffffff;
+  --page:#f0f0f0; --panel:#121212; --panel-text:#e8e8e8; --panel-muted:#8a8a8a;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px;
+  --s7:32px; --s8:40px; --r1:4px; --r2:8px; --r3:12px;
+  --fs-page:28px; --lh-page:38px; --fs-card:18px; --lh-card:28px;
+  --fs-body:16px; --lh-body:26px; --fs-small:14px; --lh-small:22px;
+  --fs-caption:12px; --lh-caption:18px;
+}
+[data-theme="dark"]{
+  --bg:#111111; --surface:#1a1a1a; --text:#f5f5f5; --text2:#b0b0b0;
+  --muted:#8a8a8a; --border:#2e2e2e; --accent:#ffffff; --on-accent:#111111;
+  --page:#0a0a0a; --panel:#181818;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--page); color:var(--text);
+  font-family:"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  display:flex; min-height:100vh;
+}
+/* ---------------- 左侧说明面板 ---------------- */
+.panel{
+  width:320px; flex:none; background:var(--panel); color:var(--panel-text);
+  padding:32px 28px; display:flex; flex-direction:column; gap:20px;
+  position:sticky; top:0; height:100vh; overflow:auto;
+}
+.panel h1{font-size:20px;line-height:28px;margin:0;font-weight:700;letter-spacing:.5px}
+.panel h1 small{display:block;font-size:12px;font-weight:400;color:var(--panel-muted);letter-spacing:1px;margin-top:4px}
+.panel .rule{height:1px;background:#2a2a2a}
+.screens{display:flex;flex-direction:column;gap:2px}
+.screens button{
+  all:unset; cursor:pointer; padding:9px 10px; border-radius:6px;
+  font-size:13px; line-height:20px; color:var(--panel-muted);
+  display:flex; justify-content:space-between; gap:8px;
+}
+.screens button:hover{background:#1f1f1f;color:#fff}
+.screens button.active{background:#242424;color:#fff;font-weight:600}
+.screens button span{color:#5f5f5f;font-size:11px}
+.panel .hint{font-size:12px;line-height:20px;color:var(--panel-muted)}
+.panel .hint b{color:#c9c9c9;font-weight:600}
+.theme-toggle{
+  all:unset; cursor:pointer; border:1px solid #333; border-radius:6px;
+  padding:8px 12px; font-size:12px; color:#ddd; text-align:center;
+}
+.theme-toggle:hover{border-color:#666}
+/* ---------------- 舞台与手机（iPhone 15 Pro：393 × 852 pt） ---------------- */
+.stage{
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:12px; padding:18px; min-height:100vh; overflow:auto;
+}
+.device-scale{
+  position:relative; width:calc(393px + 26px); height:calc(852px + 26px); flex:none;
+}
+.phone{
+  position:absolute; inset:0; width:calc(393px + 26px); height:calc(852px + 26px);
+  transform-origin:top left;
+  background:linear-gradient(145deg,#1b1b1b,#050505 45%,#151515);
+  border-radius:60px; padding:13px;
+  box-shadow:
+    0 30px 70px rgba(0,0,0,.34),
+    0 0 0 1px rgba(0,0,0,.55),
+    inset 0 0 0 1px #2f2f2f;
+}
+.phone .side{position:absolute;background:#242424;border-radius:2px}
+.phone .side.mute{left:-3px;top:126px;width:3px;height:28px}
+.phone .side.volup{left:-3px;top:172px;width:3px;height:58px}
+.phone .side.voldn{left:-3px;top:240px;width:3px;height:58px}
+.phone .side.power{right:-3px;top:196px;width:3px;height:92px}
+.screen{
+  position:relative; width:100%; height:100%; background:var(--bg);
+  border-radius:47px; overflow:hidden; color:var(--text);
+  display:flex; flex-direction:column;
+}
+/* iPhone 状态栏：左时间，右 信号 / Wi-Fi / 电池 */
+.statusbar{
+  height:54px; flex:none; display:flex; align-items:flex-end; justify-content:space-between;
+  padding:0 30px 8px; position:relative; z-index:3;
+}
+.statusbar .time{font-size:15px;font-weight:700;letter-spacing:.2px}
+.statusbar .right{display:flex;align-items:center;gap:6px;color:var(--text)}
+.statusbar svg{display:block}
+.island{
+  position:absolute; top:11px; left:50%; transform:translateX(-50%);
+  width:124px; height:36px; border-radius:999px; background:#000; z-index:5;
+}
+.home-indicator{
+  position:absolute; bottom:8px; left:50%; transform:translateX(-50%);
+  width:140px; height:5px; border-radius:3px; background:var(--text); opacity:.9; z-index:6;
+}
+.device-caption{font-size:12px;line-height:18px;color:var(--muted);letter-spacing:.3px;text-align:center}
+[data-theme="dark"] .device-caption{color:#6f6f6f}
+
+/* 屏幕内容 */
+.view{display:none; flex:1; overflow-y:auto; overflow-x:hidden; padding:0 20px 110px}
+.view.active{display:block}
+.view::-webkit-scrollbar{width:0}
+/* 文字排版 */
+.wordmark{display:flex;align-items:center;gap:0;padding:6px 0 12px}
+.topbar{position:relative;display:flex;align-items:center;justify-content:space-between;padding:6px 0 12px}
+.topbar .brand{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center}
+.top-actions{display:flex;align-items:center;gap:2px}
+.mini-icon{width:36px;height:36px;border:0;background:none;color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.topbar .brand .cn{font-size:19px}
+.topbar .brand .en{font-size:12px}
+.topbar .brand .bar{margin:0 10px}
+.hamburger{width:36px;height:36px;padding:0;border:0;background:none;color:var(--text);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;border-radius:50%}
+.wordmark .cn{font-size:20px;font-weight:700;letter-spacing:1px}
+.wordmark .bar{width:1px;height:16px;background:var(--border);margin:0 8px}
+.wordmark .en{font-size:13px;color:var(--text2);letter-spacing:.5px}
+.avatar{
+  width:36px;height:36px;border-radius:50%;padding:0;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  background:none;border:0;color:var(--text);font-family:inherit;
+}
+/* 热力图 */
+.heat-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;
+  font-size:12px;color:var(--text2);font-weight:600;letter-spacing:.5px}
+.heat-head span:last-child{color:var(--muted);font-weight:400}
+.heat-grid{display:flex;gap:3px}
+.heat-col{display:flex;flex-direction:column;gap:3px}
+.heat-cell{width:8px;height:8px;border-radius:2px;background:var(--surface);border:.5px solid var(--border)}
+.heat-cell.l0{background:var(--surface)}
+.heat-cell.l1{background:var(--border);border-color:var(--border)}
+.heat-cell.l2{background:var(--muted);border-color:var(--muted)}
+.heat-cell.l3{background:var(--text);border-color:var(--text)}
+.heat-legend{display:flex;align-items:center;gap:4px;margin-top:8px;font-size:11px;color:var(--muted)}
+.heat-legend i{display:inline-block}
+
+/* 抽屉 */
+.drawer-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;
+  color:var(--text);font-family:inherit;font-size:16px;padding:16px 20px;cursor:pointer}
+.drawer-row .ic{font-size:16px;color:var(--text2);width:20px;display:inline-flex;justify-content:center}
+/* 个人中心 */
+.me{display:flex;align-items:center;gap:16px;padding:6px 0 20px}
+.mono{width:62px;height:62px;flex:none;border-radius:50%;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+.me .name{font-size:var(--fs-card);line-height:var(--lh-card);font-weight:600;color:var(--text)}
+.me .sub{font-size:var(--fs-small);line-height:var(--lh-small);color:var(--text2);margin-top:2px}
+.me .sub.dim{font-size:var(--fs-caption);color:var(--muted);margin-top:1px}
+h2.page{font-size:var(--fs-page);line-height:var(--lh-page);font-weight:700;margin:4px 0 8px}
+.meta-row{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--fs-small);color:var(--text2);margin-top:6px}
+.rule{height:1px;background:var(--border);margin:8px 0}
+.caption{font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--text2);letter-spacing:.2px}
+/* 按下即反馈：不等到 click 完成才有变化 */
+button,a,.cell,.res,.entry{transition:opacity 120ms ease,transform 120ms ease}
+button:active,a:active,.cell:active,.res:active,.entry:active{opacity:.72}
+/* 往年的今天 */
+.otd{padding-top:18px}
+.otd-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;
+  font-size:var(--fs-caption);color:var(--text2);font-weight:600;letter-spacing:.5px}
+.otd-head span:last-child{color:var(--muted);font-weight:400;letter-spacing:.2px}
+.otd-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.otd-card{width:208px;flex:none;text-align:left;border:1px solid var(--border);border-radius:8px;
+  background:var(--bg);color:inherit;font-family:inherit;padding:12px;height:104px;cursor:pointer;
+  display:flex;flex-direction:column;gap:4px}
+.otd-card .y{font-size:var(--fs-caption);color:var(--muted)}
+.otd-card .t{font-size:var(--fs-small);line-height:var(--lh-small);font-weight:500;color:var(--text);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.chars{font-size:var(--fs-caption);color:var(--text2);margin-left:8px}
+.muted{color:var(--muted)}
+/* 今天：信息流 */
+.entry{padding:20px 0;cursor:pointer;border:0;background:none;width:100%;text-align:left;color:inherit;font:inherit;display:block}
+.entry:hover .entry-title{text-decoration:underline;text-underline-offset:3px}
+.entry-head{display:flex;justify-content:space-between;font-size:var(--fs-caption);color:var(--muted)}
+.entry-title{font-size:20px;line-height:30px;font-weight:700;margin:10px 0 4px}
+.entry-body{font-size:14px;line-height:22px;margin:0;color:var(--text2);
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.thumbs{display:flex;gap:8px;margin-top:10px}
+.thumb{width:94px;height:94px;border-radius:4px;overflow:hidden;flex:none;background:var(--surface)}
+.thumb.grow{flex:1}
+.rule-row{height:1px;background:var(--border);margin-top:12px}
+/* 图片占位：用极简灰度光斑模拟照片 */
+.photo{background:
+  radial-gradient(120% 90% at 68% 18%, #fdfdfd 0%, #e9e9e9 38%, #cfcfcf 62%, #b4b4b4 100%),
+  linear-gradient(180deg,#efefef,#dcdcdc);}
+.photo.b{background:
+  radial-gradient(90% 70% at 30% 25%, #ffffff 0%, #ededed 30%, #d2d2d2 60%, #a9a9a9 100%);}
+.photo.c{background:
+  radial-gradient(100% 80% at 50% 80%, #f6f6f6 0%, #dedede 45%, #bdbdbd 100%);}
+/* 空状态 */
+.empty{padding:44px 4px}
+.empty h3{font-size:var(--fs-card);line-height:var(--lh-card);margin:0 0 8px;font-weight:600}
+.empty p{font-size:var(--fs-small);line-height:var(--lh-small);color:var(--text2);margin:0 0 16px}
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:10px 16px;border-radius:var(--r2);font-size:14px;font-weight:500;
+  border:1px solid var(--text);background:transparent;color:var(--text);cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn.block{width:100%}
+.btn.ghost{border-color:transparent;padding-left:8px;padding-right:8px}
+.btn.small{min-height:34px;padding:6px 10px;font-size:12px;border-radius:4px}
+.iconbtn{width:44px;height:44px;border:0;background:none;cursor:pointer;color:var(--text2);
+  display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:17px}
+.iconbtn:hover{background:var(--surface)}
+/* 底栏 */
+.navpill-wrap{position:absolute;left:20px;right:20px;bottom:26px;display:none;align-items:center;gap:12px;z-index:4}
+.navpill-wrap.show{display:flex}
+.navpill{flex:1;height:66px;border-radius:999px;border:1px solid var(--border);background:var(--bg);
+  display:flex;align-items:center;padding:0 4px}
+.navpill button{flex:1;border:0;background:none;cursor:pointer;height:56px;border-radius:999px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  color:var(--text2);font-family:inherit;font-size:var(--fs-caption)}
+.navpill button.active{background:var(--surface);color:var(--text);font-weight:600}
+.navpill button .ic{font-size:17px;line-height:17px}
+.fab{width:66px;height:66px;border-radius:50%;border:0;background:var(--accent);color:var(--on-accent);
+  font-size:26px;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
+/* 编辑器 */
+.editor-head{display:flex;align-items:center;gap:8px;padding:4px 0 8px}
+.datepill{border:1px solid var(--border);border-radius:var(--r2);padding:7px 10px;font-size:13px;color:var(--text)}
+.save{display:flex;align-items:center;gap:4px;font-size:var(--fs-caption);color:var(--text2);margin-left:auto}
+.title-input{font-size:var(--fs-page);line-height:var(--lh-page);font-weight:700;margin:8px 0 6px}
+.body-copy{font-size:var(--fs-body);line-height:var(--lh-body);margin:0 0 14px;white-space:pre-wrap}
+.body-copy.lg{font-size:18px;line-height:30px}
+blockquote{margin:14px 0;padding-left:12px;border-left:2px solid var(--border);color:var(--text2);
+  font-style:italic;font-size:var(--fs-body);line-height:var(--lh-body)}
+.toolbar{position:absolute;left:0;right:0;bottom:0;height:76px;background:var(--bg);
+  border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-around;
+  padding:0 6px 20px;z-index:4}
+.toolbar .iconbtn{width:40px;height:44px;font-size:16px}
+/* 日历 */
+.cal-head{display:flex;align-items:center;gap:4px;margin:6px 0 10px}
+.cal-head h2{font-size:24px;line-height:32px;font-weight:700;margin:0;flex:1}
+.week{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:4px}
+.week div{text-align:center;font-size:var(--fs-caption);color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--border);border-radius:2px;overflow:hidden}
+.cell{aspect-ratio:1;border-right:1px solid var(--border);border-bottom:1px solid var(--border);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:var(--fs-small);cursor:pointer;background:none;color:var(--text);font-family:inherit;position:relative}
+.cell:nth-child(7n){border-right:0}
+.cell.dim{color:var(--muted)}
+.cell.today{box-shadow:inset 0 0 0 1px var(--accent)}
+.cell.sel{background:var(--accent);color:var(--on-accent);font-weight:600}
+.cell .dot{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.85}
+.sheet{margin-top:14px;border:1px solid var(--border);border-radius:12px 12px 0 0;padding:12px 14px 16px}
+.sheet .grab{width:34px;height:4px;border-radius:2px;background:var(--border);margin:0 auto 10px}
+/* 搜索 */
+.searchbox{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:var(--r1);
+  padding:0 10px;height:46px;margin:6px 0 10px}
+.searchbox input{flex:1;border:0;outline:0;background:none;color:var(--text);font-size:var(--fs-body);font-family:inherit}
+mark{background:var(--surface);color:inherit;font-weight:600;border-radius:2px}
+.res{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--border);
+  cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;text-align:left;color:inherit;font-family:inherit;width:100%}
+.res .d{font-size:var(--fs-caption);color:var(--text2);padding-top:2px}
+.res h4{font-size:var(--fs-card);line-height:26px;font-weight:600;margin:0}
+.res p{font-size:var(--fs-small);line-height:var(--lh-small);color:var(--text2);margin:2px 0 0}
+/* 设置 */
+.section{font-size:var(--fs-caption);color:var(--muted);font-weight:600;letter-spacing:1px;margin:22px 0 4px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);cursor:default}
+.row.action{cursor:pointer}
+.row .label{flex:1}
+.row .label b{display:block;font-size:var(--fs-body);line-height:26px;font-weight:400}
+.row .label i{display:block;font-size:var(--fs-caption);line-height:18px;color:var(--text2);font-style:normal}
+.row .value{font-size:var(--fs-small);color:var(--muted)}
+.stepper{display:flex;align-items:center;gap:2px}
+/* 备份 */
+.listcard{border:1px solid var(--border);border-radius:var(--r2);padding:14px;margin:10px 0}
+/* 阅读 */
+.reader-meta{display:flex;flex-wrap:wrap;gap:12px;font-size:var(--fs-caption);color:var(--text2);margin:10px 0}
+.reader-end{border-top:1px solid var(--border);margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;align-items:center}
+.reader-end a{color:var(--text2);font-size:var(--fs-small);text-decoration:none}
+/* 移动端提示 */
+/* 窄窗口：只隐藏侧栏，手机由 fitDevice() 等比缩放，不再改写尺寸 */
+@media (max-width: 900px){
+  .panel{display:none}
+  .stage{padding:10px}
+  .device-caption{font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<aside class="panel">
+  <h1>页痕 · PageLog<small>APP PREVIEW · ANDROID v1.0.10</small></h1>
+  <div class="rule"></div>
+  <div class="screens" id="screenList">
+    <button data-screen="today" class="active">今天 <span>01</span></button>
+    <button data-screen="reader">阅读一篇 <span>02</span></button>
+    <button data-screen="editor">编辑 <span>03</span></button>
+    <button data-screen="calendar">日历 <span>04</span></button>
+    <button data-screen="search">搜索 <span>05</span></button>
+    <button data-screen="archive">归档 <span>06</span></button>
+    <button data-screen="trash">回收站 <span>07</span></button>
+    <button data-screen="settings">设置 <span>08</span></button>
+    <button data-screen="backup">备份与恢复 <span>09</span></button>
+    <button data-screen="profile">个人中心 <span>10</span></button>
+    <button data-screen="drawer">抽屉菜单 <span>11</span></button>
+  </div>
+  <div class="rule"></div>
+  <button class="theme-toggle" id="themeBtn">切换深色灰阶主题</button>
+  <p class="hint">
+    点击左侧切换屏幕，或用手机框内的底栏 / 条目 / 返回。<br>
+    预览里直接点 <b>日记条目</b> 进入阅读，<b>编辑</b> 进编辑器，日历<b>点日期</b>换当天列表，搜索框可输入。
+  </p>
+  <p class="hint">配色、字号、间距与 Flutter 版共用同一套 Token：仅灰度、无阴影、无卡片墙。</p>
+</aside>
+
+<main class="stage">
+  <div class="device-scale">
+  <div class="phone">
+    <span class="side mute"></span><span class="side volup"></span>
+    <span class="side voldn"></span><span class="side power"></span>
+    <div class="screen">
+      <div class="island"></div>
+      <div class="statusbar">
+        <span class="time" id="clock">9:41</span>
+        <span class="right">
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true">
+            <rect x="0" y="8" width="3" height="4" rx="1"/>
+            <rect x="5" y="6" width="3" height="6" rx="1"/>
+            <rect x="10" y="3.5" width="3" height="8.5" rx="1"/>
+            <rect x="15" y="1" width="3" height="11" rx="1"/>
+          </svg>
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true">
+            <path d="M8 11.4 5.4 8.6a3.7 3.7 0 0 1 5.2 0L8 11.4Z"/>
+            <path d="M8 6.6c-1.7 0-3.2.6-4.4 1.7l1.3 1.3A4.4 4.4 0 0 1 8 8.5c1.2 0 2.3.4 3.1 1.1l1.3-1.3A6.2 6.2 0 0 0 8 6.6Z" opacity=".9"/>
+            <path d="M8 3.2c-2.7 0-5.1 1-6.9 2.7l1.3 1.3A8 8 0 0 1 8 4.9c2.2 0 4.2.8 5.6 2.3l1.3-1.3A9.8 9.8 0 0 0 8 3.2Z" opacity=".9"/>
+          </svg>
+          <svg width="26" height="13" viewBox="0 0 26 13" fill="none" aria-hidden="true">
+            <rect x="0.6" y="0.6" width="21" height="11.8" rx="3.4" stroke="currentColor" stroke-opacity=".38"/>
+            <rect x="2.3" y="2.3" width="16.4" height="8.4" rx="2.2" fill="currentColor"/>
+            <path d="M23.4 4.3v4.4c1.1-.3 1.7-1.1 1.7-2.2s-.6-1.9-1.7-2.2Z" fill="currentColor" fill-opacity=".45"/>
+          </svg>
+        </span>
+      </div>
+
+      <!-- ================= 01 今天 ================= -->
+      <section class="view active" id="view-today">
+        <div class="topbar">
+          <button class="hamburger" data-open="drawer" aria-label="打开菜单">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="brand"><span class="cn">页痕</span><span class="bar"></span><span class="en">PageLog</span></div>
+          <div class="top-actions"><button class="avatar" data-open="search" aria-label="搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></div>
+        </div>
+        <div class="meta-row"><span>11月27日 星期四</span><span>3 篇</span></div>
+        <div class="rule"></div>
+
+        <div class="otd">
+          <div class="otd-head"><span>往年的今天</span><span>2 篇</span></div>
+          <div class="otd-row">
+            <button class="otd-card" data-open="reader">
+              <span class="y">2025</span>
+              <span class="t">那天下午我们在河边走了很久，回来时鞋底全是泥。</span>
+            </button>
+            <button class="otd-card" data-open="reader">
+              <span class="y">2024</span>
+              <span class="t">把第一本手账写满了。</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="entry" data-open="reader">
+          <div class="entry-head"><span>23:14</span><span>1,240 字</span></div>
+          <div class="entry-title">十一月的最后一个星期四</div>
+          <p class="entry-body">夜里把窗开了一条缝，风进来的时候带着楼下早点铺的味道——不是现在这个时间该有的味道，是清晨六点的。今天没什么特别的事，只是把书读完了。</p>
+          <div class="thumbs">
+            <div class="thumb photo"></div><div class="thumb photo b"></div><div class="thumb photo c"></div>
+          </div>
+          <div class="rule-row"></div>
+        </button>
+
+        <button class="entry" data-open="reader">
+          <div class="entry-head"><span>14:30</span><span>186 字</span></div>
+          <p class="entry-body">阳光斜进来了半小时，正好落在桌角那摞没拆的信上。我没有拆，只是看着。</p>
+          <div class="rule-row"></div>
+        </button>
+
+        <button class="entry" data-open="reader">
+          <div class="entry-head"><span>08:02</span><span>1 张图片</span></div>
+          <div class="entry-title">清晨</div>
+          <p class="entry-body">六点半醒，天还没亮透。煮了咖啡，豆子是上周在旧书店旁边那家买的，有点酸。</p>
+          <div class="thumbs"><div class="thumb grow photo b" style="height:110px"></div></div>
+          <div class="rule-row"></div>
+        </button>
+      </section>
+
+      <!-- ================= 02 阅读 ================= -->
+      <section class="view" id="view-reader">
+        <div class="editor-head">
+          <button class="iconbtn" data-back>‹</button>
+          <span style="flex:1"></span>
+          <button class="btn small" data-open="editor">编辑</button>
+          <button class="iconbtn">⋯</button>
+        </div>
+        <h2 class="page">十一月的最后一个星期四</h2>
+        <div class="reader-meta"><span>11月27日 星期四</span><span>1,240 字</span><span>最后修改 23:10</span></div>
+        <div class="rule"></div>
+        <p class="body-copy lg">夜里把窗开了一条缝，风进来的时候带着楼下早点铺的味道——不是现在这个时间该有的味道，是清晨六点的、混着面粉和蒸汽的味道。</p>
+        <p class="body-copy lg">今天没什么特别的事。上午改了两页稿子，中午煮了一碗面，把上周没读完的那本书读完了。书里有一句话被划了线，我抄在这里：</p>
+        <blockquote>人不是靠记住活下来的，是靠反复回到同一个地方。</blockquote>
+        <p class="body-copy lg">下午三点多的时候阳光斜进来，落在桌角那摞没拆的信上。</p>
+        <div class="thumbs" style="margin:18px 0">
+          <div class="thumb grow photo" style="height:172px"></div>
+        </div>
+        <div class="reader-meta"><span>创建于 11月27日 08:02</span></div>
+        <div class="reader-end">
+          <a href="#" data-open="reader">‹ 上一篇</a>
+          <a href="#" data-open="reader">下一篇 ›</a>
+        </div>
+      </section>
+
+      <!-- ================= 03 编辑 ================= -->
+      <section class="view" id="view-editor" style="padding-bottom:96px">
+        <div class="editor-head">
+          <button class="iconbtn" data-back>‹</button>
+          <span class="datepill">11月27日 星期四</span>
+          <span class="save">● 已保存</span><span class="chars">386 字</span>
+          <button class="iconbtn">⋯</button>
+        </div>
+        <div class="title-input">十一月的最后一个星期四</div>
+        <p class="body-copy">夜里把窗开了一条缝，风进来的时候带着楼下早点铺的味道——不是现在这个时间该有的味道，是清晨六点的、混着面粉和蒸汽的味道。</p>
+        <p class="body-copy">今天没什么特别的事。上午改了两页稿子，中午煮了一碗面，把上周没读完的那本书读完了。书里有一句话被划了线，我抄在这里：</p>
+        <blockquote>人不是靠记住活下来的，是靠反复回到同一个地方。</blockquote>
+        <p class="body-copy">下午三点多的时候阳光斜进来，落在桌角那摞没拆的信上。<span style="color:var(--muted)">|</span></p>
+        <div class="toolbar">
+          <button class="iconbtn"><b>B</b></button>
+          <button class="iconbtn"><i>I</i></button>
+          <button class="iconbtn"><u>U</u></button>
+          <button class="iconbtn">≔</button>
+          <button class="iconbtn">☰</button>
+          <button class="iconbtn">❝</button>
+          <button class="iconbtn">▣</button>
+          <button class="iconbtn">↶</button>
+          <button class="iconbtn">↷</button>
+        </div>
+      </section>
+
+      <!-- ================= 04 日历 ================= -->
+      <section class="view" id="view-calendar">
+        <div class="topbar">
+          <button class="hamburger" data-open="drawer" aria-label="打开菜单">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="brand"><span class="cn">页痕</span><span class="bar"></span><span class="en">PageLog</span></div>
+          <div class="top-actions"><button class="avatar" data-open="search" aria-label="搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></div>
+        </div>
+        <div class="cal-head">
+          <h2 id="calTitle">2026年11月</h2>
+          <button class="iconbtn" id="calPrev">‹</button>
+          <button class="iconbtn" id="calNext">›</button>
+          <button class="btn small" id="calToday">今天</button>
+        </div>
+        <div class="week"><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div></div>
+        <div class="grid" id="calGrid"></div>
+        <p class="caption" style="margin-top:10px">圆点表示当天有记录，不表示连续或中断。点击日期查看当天全部日记。</p>
+
+        <div class="sheet">
+          <div class="grab"></div>
+          <div class="meta-row" style="margin-top:0"><span id="sheetDate">11月27日 星期四</span><span id="sheetCount">3 篇</span></div>
+          <div class="rule"></div>
+          <button class="entry" data-open="reader">
+            <div class="entry-head"><span>23:14</span><span>1,240 字</span></div>
+            <div class="entry-title" style="font-size:16px;line-height:24px;margin:4px 0 2px">十一月的最后一个星期四</div>
+          </button>
+          <button class="entry" data-open="reader">
+            <div class="entry-head"><span>14:30</span><span>186 字</span></div>
+            <p class="entry-body" style="font-size:14px;line-height:22px">阳光斜进来了半小时，正好落在桌角那摞没拆的信上。</p>
+          </button>
+          <button class="btn block" style="margin-top:10px">＋ 补写这一天</button>
+        </div>
+      </section>
+
+      <!-- ================= 05 搜索 ================= -->
+      <section class="view" id="view-search">
+        <div class="topbar">
+          <button class="hamburger" data-open="drawer" aria-label="打开菜单">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="brand"><span class="cn">页痕</span><span class="bar"></span><span class="en">PageLog</span></div>
+          <div class="top-actions"><button class="avatar" data-open="search" aria-label="搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></div>
+        </div>
+        <div class="searchbox">
+          <span class="muted">⌕</span>
+          <input id="searchInput" placeholder="搜索日记" value="咖啡" autocomplete="off" />
+          <span class="muted">✕</span>
+        </div>
+        <div class="meta-row" style="margin:0 0 6px"><span id="resultCount">找到 3 篇</span><span class="muted">最新优先</span></div>
+
+        <div id="results">
+          <button class="res" data-open="reader">
+            <span class="d">11月26日</span>
+            <span><h4>清晨</h4><p>六点半醒，天还没亮透。煮了<mark>咖啡</mark>，豆子是上周在旧书店旁边那家买的，有点酸。</p></span>
+          </button>
+          <button class="res" data-open="reader">
+            <span class="d">11月19日</span>
+            <span><h4>咖啡与信</h4><p>把<mark>咖啡</mark>放在窗台上，热气很快被风吹散。信没有拆，邮票是旧的。</p></span>
+          </button>
+          <button class="res" data-open="reader">
+            <span class="d">10月08日</span>
+            <span><h4>无题</h4><p>下午三点，<mark>咖啡</mark>凉了，我才想起还没吃午饭。</p></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= 06 归档 ================= -->
+      <section class="view" id="view-archive">
+        <div class="editor-head">
+          <button class="iconbtn" data-back>‹</button>
+          <h2 class="page" style="margin:0">归档</h2>
+        </div>
+        <div class="meta-row" style="margin-top:2px"><span>2026年11月</span><span>3 篇</span></div>
+        <div class="rule"></div>
+        <button class="entry" data-open="reader">
+          <div class="entry-head"><span>11月27日</span><span>1,240 字</span></div>
+          <div class="entry-title" style="font-size:16px;line-height:24px">十一月的最后一个星期四</div>
+          <p class="entry-body" style="font-size:14px;line-height:22px">夜里把窗开了一条缝，风进来的时候带着楼下早点铺的味道。</p>
+        </button>
+        <button class="entry" data-open="reader">
+          <div class="entry-head"><span>11月26日</span><span>1 张图片</span></div>
+          <div class="entry-title" style="font-size:16px;line-height:24px">清晨</div>
+          <div class="thumbs"><div class="thumb photo b" style="width:64px;height:64px"></div></div>
+        </button>
+
+        <div class="meta-row" style="margin-top:18px"><span>2026年10月</span><span>2 篇</span></div>
+        <div class="rule"></div>
+        <button class="entry" data-open="reader">
+          <div class="entry-head"><span>10月31日</span><span>742 字</span></div>
+          <div class="entry-title" style="font-size:16px;line-height:24px">十月的最后一天</div>
+        </button>
+        <button class="entry" data-open="reader">
+          <div class="entry-head"><span>10月08日</span><span>96 字</span></div>
+          <p class="entry-body" style="font-size:14px;line-height:22px">下午三点，咖啡凉了，我才想起还没吃午饭。</p>
+        </button>
+      </section>
+
+      <!-- ================= 07 回收站 ================= -->
+      <section class="view" id="view-trash">
+        <div class="editor-head">
+          <button class="iconbtn" data-back>‹</button>
+          <h2 class="page" style="margin:0">最近删除</h2>
+          <span style="flex:1"></span>
+          <button class="btn small">清空</button>
+        </div>
+        <p class="caption" style="margin-top:6px">保留 30 天。到期后连同图片一起清除，无法恢复。</p>
+
+        <div class="row" style="align-items:flex-start">
+          <div class="label">
+            <b>十月的最后一天</b>
+            <i>10月31日 23:40 删除 · 还剩 4 天</i>
+          </div>
+          <button class="btn small">恢复</button>
+          <button class="btn small" style="border-width:2px">永久删除</button>
+        </div>
+        <div class="row" style="align-items:flex-start">
+          <div class="label">
+            <b>无题</b>
+            <i>11月12日 09:02 删除 · 还剩 16 天</i>
+          </div>
+          <button class="btn small">恢复</button>
+          <button class="btn small" style="border-width:2px">永久删除</button>
+        </div>
+        <p class="caption" style="margin-top:16px">删除只是标记，附件在此期间不会失效。清空后不可撤销。</p>
+      </section>
+
+      <!-- ================= 08 设置 ================= -->
+      <section class="view" id="view-settings">
+        <div class="editor-head">
+          <button class="iconbtn" data-back>‹</button>
+          <h2 class="page" style="margin:0">设置</h2>
+        </div>
+
+        <div class="section">外观</div>
+        <div class="row action"><span class="label"><b>主题</b></span><span class="value">跟随系统</span><span class="muted">›</span></div>
+        <div class="row"><span class="label"><b>正文字号</b></span><span class="value">16 px</span>
+          <span class="stepper"><button class="iconbtn" style="width:34px">－</button><button class="iconbtn" style="width:34px">＋</button></span>
+        </div>
+        <div class="row"><span class="label"><b>减少动态效果</b><i>跟随系统设置</i></span><span class="value">跟随系统</span></div>
+
+        <div class="section">编辑器</div>
+        <div class="row"><span class="label"><b>新建时默认日期</b></span><span class="value">今天</span></div>
+        <div class="row"><span class="label"><b>自动保存间隔</b><i>停止输入后写入本地数据库</i></span><span class="value">0.7 秒</span></div>
+
+        <div class="section">数据管理</div>
+        <div class="row action" data-open="backup"><span class="label"><b>备份</b></span><span class="value">11月26日 23:10</span><span class="muted">›</span></div>
+        <div class="row action" data-open="backup"><span class="label"><b>恢复</b></span><span class="value">从备份文件…</span><span class="muted">›</span></div>
+        <div class="row action" data-open="backup"><span class="label"><b>导出</b></span><span class="value">Markdown / JSON</span><span class="muted">›</span></div>
+        <div class="row action" data-open="backup"><span class="label"><b>导入</b></span><span class="value">Markdown / JSON</span><span class="muted">›</span></div>
+        <div class="row action" data-open="trash"><span class="label"><b>回收站</b></span><span class="value">2 篇</span><span class="muted">›</span></div>
+        <div class="row"><span class="label"><b>数据位置与占用</b><i>数据与图片保存在应用的私有目录，卸载应用会一并删除。</i></span><span class="value">12.4 MB · 5 篇</span></div>
+
+        <div class="section">隐私</div>
+        <p class="caption">第一版日记正文与图片只保存在这台设备上，不默认上传。请在系统设置中备份设备，或定期导出备份。</p>
+
+        <div class="section">应用信息</div>
+        <p class="caption" style="margin-bottom:10px">版本 1.0.10</p>
+      </section>
+
+      <!-- ================= 09 备份 ================= -->
+      <section class="view" id="view-backup">
+        <div class="editor-head">
+          <button class="iconbtn" data-back>‹</button>
+          <h2 class="page" style="margin:0">备份与恢复</h2>
+        </div>
+        <div style="margin-top:14px">
+          <button class="btn primary block">▣ 创建备份</button>
+          <div style="height:10px"></div>
+          <button class="btn block">↺ 从备份恢复</button>
+          <div style="height:10px"></div>
+          <button class="btn block">导出 JSON</button>
+          <div style="height:10px"></div>
+          <button class="btn block">导出 Markdown</button>
+          <div style="height:10px"></div>
+          <button class="btn block">选择 Markdown 或 JSON 文件</button>
+        </div>
+
+        <div class="listcard" style="margin-top:18px">
+          <div class="caption" style="color:var(--text)">备份已生成</div>
+          <p class="caption" style="margin:6px 0 12px">包含日记、图片和校验清单。建议保存到手机以外的地方。</p>
+          <button class="btn small">分享备份文件</button>
+        </div>
+
+        <p class="caption" style="margin-top:16px">第一版日记正文与图片只保存在这台设备上，不默认上传。</p>
+      </section>
+
+      <!-- ================= 10 个人中心 ================= -->
+      <section class="view" id="view-profile">
+        <div class="editor-head">
+          <button class="iconbtn" data-back>‹</button>
+          <h2 class="page" style="margin:0">个人中心</h2>
+        </div>
+
+        <div class="me">
+          <div>
+            <div class="sub" style="font-size:16px;color:var(--text)">15 篇 · 9 天有记录</div>
+            <div class="sub dim">12.4 MB · 仅保存在本机</div>
+          </div>
+        </div>
+
+        <div class="section">我的记录</div>
+        <div class="row action" data-open="archive"><span class="label"><b>归档</b></span><span class="value">15 篇</span><span class="muted">›</span></div>
+        <div class="row action" data-open="trash"><span class="label"><b>回收站</b></span><span class="value">2 篇</span><span class="muted">›</span></div>
+
+        <div class="section">数据与备份</div>
+        <div class="row action" data-open="backup"><span class="label"><b>备份与恢复</b></span><span class="value">11月26日 23:10</span><span class="muted">›</span></div>
+        <div class="row"><span class="label"><b>数据位置与占用</b><i>日记与图片保存在应用私有目录，卸载会删除</i></span><span class="value">12.4 MB</span></div>
+
+        <div class="section">外观</div>
+        <div class="row action" data-open="settings"><span class="label"><b>主题</b></span><span class="value">跟随系统</span><span class="muted">›</span></div>
+        <div class="row action" data-open="settings"><span class="label"><b>正文字号</b></span><span class="value">16 px</span><span class="muted">›</span></div>
+
+        <div class="section">关于</div>
+        <div class="row action" data-open="settings"><span class="label"><b>隐私说明</b></span><span class="muted">›</span></div>
+        <div class="row"><span class="label"><b>版本 1.0.10</b><i>PageLog</i></span></div>
+
+        <p class="caption" style="margin-top:18px">日记与图片保存在这台设备的应用私有目录，卸载应用会一并删除。建议隔一段时间导出一次备份。</p>
+      </section>
+
+      <!-- ================= 11 抽屉 ================= -->
+      <section class="view" id="view-drawer" style="padding:0 0 110px">
+        <div style="width:320px;height:100%;border-right:1px solid var(--border);display:flex;flex-direction:column">
+          <div style="display:flex;align-items:flex-start;gap:8px;padding:18px 10px 8px 20px">
+            <div style="flex:1">
+              <div style="font-size:18px;font-weight:600">页痕 · PageLog</div>
+              <div class="caption" style="color:var(--muted);margin-top:2px">仅保存在本机</div>
+            </div>
+            <button class="mini-icon" data-open="settings" aria-label="设置"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg></button>
+            <button class="mini-icon" data-open="profile" aria-label="个人中心"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button>
+          </div>
+          <div style="padding:0 20px 16px">
+            <div class="heat-head"><span>写作热力图</span><span>96 篇</span></div>
+            <div class="heat-grid" id="heatGrid"></div>
+            <div class="heat-legend">少 <i class="heat-cell l0"></i><i class="heat-cell l1"></i><i class="heat-cell l2"></i><i class="heat-cell l3"></i> 多</div>
+          </div>
+          <div class="rule" style="margin:0"></div>
+          <button class="drawer-row" data-open="archive"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg></span>归档</button>
+          <button class="drawer-row" data-open="trash"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></span>回收站</button>
+          <button class="drawer-row" data-open="backup"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></span>备份与恢复</button>
+          <div style="flex:1"></div>
+          <div class="caption" style="color:var(--muted);padding:0 20px 24px">版本 1.0.10</div>
+        </div>
+      </section>
+
+      <!-- 底栏（仅三个标签页显示） -->
+      <div class="navpill-wrap show" id="nav">
+        <div class="navpill">
+          <button data-screen="today" class="active"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span>今天</button>
+          <button data-screen="calendar"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>日历</button>
+          <button data-screen="search"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>搜索</button>
+        </div>
+        <button class="fab" data-open="editor">＋</button>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+  </div>
+  </div>
+  <p class="device-caption">iPhone 15 Pro · 393 × 852 pt · 灵动岛 · 安全区 59 / 34</p>
+</main>
+
+<script>
+/* ---------------- 屏幕切换 ---------------- */
+const NAV_SCREENS = new Set(['today','calendar','search']);
+let current = 'today';
+const history = [];
+
+function setScreen(id, push=true){
+  const target = document.getElementById('view-' + id);
+  if(!target) return;
+  if(push && current !== id) history.push(current);
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  target.classList.add('active');
+  target.scrollTop = 0;
+  current = id;
+  document.querySelectorAll('#screenList button').forEach(b => {
+    b.classList.toggle('active', b.dataset.screen === id);
+  });
+  document.querySelectorAll('.navpill button').forEach(b => {
+    b.classList.toggle('active', b.dataset.screen === id);
+  });
+  document.getElementById('nav').classList.toggle('show', NAV_SCREENS.has(id));
+}
+
+document.querySelectorAll('[data-screen]').forEach(el => {
+  el.addEventListener('click', e => { e.preventDefault(); setScreen(el.dataset.screen); });
+});
+document.querySelectorAll('[data-open]').forEach(el => {
+  el.addEventListener('click', e => { e.preventDefault(); setScreen(el.dataset.open); });
+});
+document.querySelectorAll('[data-back]').forEach(el => {
+  el.addEventListener('click', () => {
+    const back = history.pop();
+    setScreen(back || 'today', false);
+  });
+});
+
+/* ---------------- 深色主题（默认跟随系统，可用 ?theme=dark 强制） ---------------- */
+const root = document.documentElement;
+const params = new URLSearchParams(location.search);
+const forced = params.get('theme');
+if(forced === 'dark' || forced === 'light'){
+  root.dataset.theme = forced;
+} else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){
+  root.dataset.theme = 'dark';
+}
+document.getElementById('themeBtn').textContent =
+  root.dataset.theme === 'dark' ? '切换浅色主题' : '切换深色灰阶主题';
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const dark = root.dataset.theme === 'dark';
+  root.dataset.theme = dark ? 'light' : 'dark';
+  document.getElementById('themeBtn').textContent = dark ? '切换深色灰阶主题' : '切换浅色主题';
+});
+
+/* ---------------- 日历 ---------------- */
+const TODAY = {y:2026, m:11, d:27};
+const COUNTS = {'2026-11-3':2, '2026-11-5':1, '2026-11-10':1, '2026-11-15':1,
+                '2026-11-18':1, '2026-11-21':1, '2026-11-24':2, '2026-11-26':1,
+                '2026-11-27':3, '2026-11-30':1, '2026-10-31':1, '2026-10-8':1};
+const WEEKDAYS = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+let view = {y:2026, m:11};
+let selected = {...TODAY};
+
+function renderCalendar(){
+  const title = document.getElementById('calTitle');
+  title.textContent = view.y + '年' + view.m + '月';
+  const grid = document.getElementById('calGrid');
+  grid.innerHTML = '';
+  const first = new Date(view.y, view.m - 1, 1);
+  const leading = (first.getDay() + 6) % 7;          // 周一起始
+  const days = new Date(view.y, view.m, 0).getDate();
+  const prevDays = new Date(view.y, view.m - 1, 0).getDate();
+
+  const push = (day, dim, meta) => {
+    const b = document.createElement('button');
+    b.className = 'cell' + (dim ? ' dim' : '');
+    const key = meta.y + '-' + meta.m + '-' + day;
+    if(!dim && key === TODAY.y + '-' + TODAY.m + '-' + TODAY.d) b.classList.add('today');
+    if(!dim && day === selected.d && view.m === selected.m && view.y === selected.y) b.classList.add('sel');
+    b.innerHTML = '<span>' + day + '</span>';
+    if(COUNTS[key]) b.insertAdjacentHTML('beforeend', '<i class="dot"></i>');
+    if(!dim){
+      b.addEventListener('click', () => {
+        selected = {y:meta.y, m:meta.m, d:day};
+        renderCalendar();
+        renderSheet();
+      });
+    }
+    grid.appendChild(b);
+  };
+
+  for(let i = leading; i > 0; i--){
+    const d = prevDays - i + 1;
+    push(d, true, {y: view.m === 1 ? view.y - 1 : view.y, m: view.m === 1 ? 12 : view.m - 1});
+  }
+  for(let d = 1; d <= days; d++) push(d, false, {y:view.y, m:view.m});
+  const tail = (7 - ((leading + days) % 7)) % 7;
+  for(let d = 1; d <= tail; d++){
+    push(d, true, {y: view.m === 12 ? view.y + 1 : view.y, m: view.m === 12 ? 1 : view.m + 1});
+  }
+  renderSheet();
+}
+
+function renderSheet(){
+  const date = new Date(selected.y, selected.m - 1, selected.d);
+  const key = selected.y + '-' + selected.m + '-' + selected.d;
+  document.getElementById('sheetDate').textContent =
+    selected.m + '月' + selected.d + '日 ' + WEEKDAYS[date.getDay()];
+  document.getElementById('sheetCount').textContent = (COUNTS[key] || 0) + ' 篇';
+}
+
+document.getElementById('calPrev').addEventListener('click', () => {
+  view = view.m === 1 ? {y:view.y-1, m:12} : {y:view.y, m:view.m-1};
+  renderCalendar();
+});
+document.getElementById('calNext').addEventListener('click', () => {
+  view = view.m === 12 ? {y:view.y+1, m:1} : {y:view.y, m:view.m+1};
+  renderCalendar();
+});
+document.getElementById('calToday').addEventListener('click', () => {
+  view = {y:TODAY.y, m:TODAY.m};
+  selected = {...TODAY};
+  renderCalendar();
+});
+renderCalendar();
+
+/* 支持用 #屏幕名 直接打开某屏，方便分享与截图 */
+function applyHash(){
+  const id = decodeURIComponent(location.hash.replace('#',''));
+  if(id) setScreen(id, false);
+}
+window.addEventListener('hashchange', applyHash);
+applyHash();
+
+/* ---------------- 搜索过滤 ---------------- */
+const searchInput = document.getElementById('searchInput');
+const results = Array.from(document.querySelectorAll('#results .res'));
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.trim();
+  let shown = 0;
+  results.forEach(r => {
+    const text = r.textContent.toLowerCase();
+    const hit = q === '' || text.includes(q.toLowerCase());
+    r.style.display = hit ? '' : 'none';
+    if(hit) shown++;
+  });
+  document.getElementById('resultCount').textContent =
+    q === '' ? '输入关键词' : '找到 ' + shown + ' 篇';
+});
+
+/* ---------------- 热力图渲染 ---------------- */
+(function renderHeatmap(){
+  const grid = document.getElementById('heatGrid');
+  if(!grid) return;
+  const weeks = 24;
+  for(let w = 0; w < weeks; w++){
+    const col = document.createElement('div');
+    col.className = 'heat-col';
+    for(let d = 0; d < 7; d++){
+      const cell = document.createElement('i');
+      const seed = Math.sin((w * 7 + d) * 12.9898) * 43758.5453;
+      const r = seed - Math.floor(seed);
+      const level = r > 0.82 ? 3 : r > 0.62 ? 2 : r > 0.42 ? 1 : 0;
+      cell.className = 'heat-cell l' + level;
+      col.appendChild(cell);
+    }
+    grid.appendChild(col);
+  }
+})();
+
+/* ---------------- 时间 ---------------- */
+function tick(){
+  const now = new Date();
+  document.getElementById('clock').textContent =
+    now.getHours() + ':' + String(now.getMinutes()).padStart(2,'0');
+}
+tick(); setInterval(tick, 20000);
+
+/* ---------------- 键盘 ---------------- */
+const ORDER = ['today','reader','editor','calendar','search','archive','trash','settings','backup'];
+/* ---------------- 等比缩放到视口 ---------------- */
+function fitDevice(){
+  const wrapW = 393 + 26;
+  const wrapH = 852 + 26;
+  const panel = window.innerWidth > 900 ? 320 : 0;
+  const availW = window.innerWidth - panel - 56;
+  const availH = window.innerHeight - 148;   /* 留出 caption、上下边距 */
+  const k = Math.max(0.45, Math.min(1, availW / wrapW, availH / wrapH));
+  const slot = document.querySelector('.device-scale');
+  const phone = slot.querySelector('.phone');
+  slot.style.width = (wrapW * k) + 'px';
+  slot.style.height = (wrapH * k) + 'px';
+  phone.style.transform = 'scale(' + k + ')';
+}
+window.addEventListener('resize', fitDevice);
+fitDevice();
+
+window.addEventListener('keydown', e => {
+  if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+    const i = ORDER.indexOf(current);
+    const next = e.key === 'ArrowRight'
+      ? ORDER[(i + 1) % ORDER.length]
+      : ORDER[(i - 1 + ORDER.length) % ORDER.length];
+    setScreen(next);
+  }
+  if(e.key === 'Escape'){ setScreen('today'); }
+});
+</script>
+</body>
+</html>
